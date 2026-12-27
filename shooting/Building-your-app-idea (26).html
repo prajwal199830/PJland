@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zombie Shooter - Free Zombie Shooting Game | Rise2King</title>
+<meta name="description" content="Play Zombie Shooter free online. Shoot zombies before they cross the line. No download.">
+<meta name="keywords" content="zombie shooter,zombie game,zombie shooting,survival shooting,free shooting games">
+<style>body{margin:0;background:#0a0f14;color:#fff;font-family:Arial;text-align:center;padding:14px}h1{color:#69f0ae;font-family:Georgia}canvas{width:min(960px,100%);background:#101820;border:2px solid #69f0ae;border-radius:16px;cursor:crosshair;touch-action:none}button{padding:12px 24px;border:0;border-radius:99px;background:linear-gradient(135deg,#43a047,#b71c1c);color:#fff;font-weight:900;cursor:pointer}a{color:#ffca28}</style></head>
+<body><a href="index.html">⬅ Shooting Games</a><h1>🧟 Zombie Shooter</h1>
+<p>Click / tap zombies before they cross the red line!</p>
+<p><b>Score:</b> <span id="s">0</span> &nbsp; <b>Lives:</b> <span id="l">3</span> &nbsp; <b>Time:</b> <span id="t">60</span> &nbsp; <span id="m">Tap START</span></p>
+<canvas id="g" width="960" height="540"></canvas><br><br><button onclick="start()">▶ START</button>
+<script>
+const c=g,x=c.getContext('2d');let score=0,lives=3,time=60,play=false,zombies=[],spawnT=0,mouse={x:480,y:270},last=0;
+function start(){score=0;lives=3;time=60;play=true;zombies=[];last=performance.now();requestAnimationFrame(loop)}
+function pos(e){let r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;mouse={x:(p.clientX-r.left)*960/r.width,y:(p.clientY-r.top)*540/r.height}}
+c.onpointermove=pos;c.onpointerdown=e=>{pos(e);if(!play)return;let hit=false;
+zombies=zombies.filter(z=>{if(!hit&&Math.hypot(mouse.x-z.x,mouse.y-z.y)<44){hit=true;z.hp--;
+if(z.hp<=0){score+=Math.abs(mouse.y-(z.y-28))<24?30:15;m.textContent='💥 Zombie down!';return false}}return true});
+if(!hit)m.textContent='❌ Miss!'};
+function loop(now){if(!play)return;let dt=Math.min(.05,(now-last)/1000);last=now;time-=dt;spawnT-=dt;
+if(spawnT<=0){spawnT=Math.max(.45,1.1-score/1000);zombies.push({x:990,y:90+Math.random()*400,hp:Math.random()<.25?2:1,sp:60+Math.random()*80+score/25})}
+zombies=zombies.filter(z=>{z.x-=z.sp*dt;if(z.x<85){lives--;m.textContent='🧟 Crossed! -1 life';return false}return true});
+if(time<=0||lives<=0){play=false;m.textContent='🏆 Final Score: '+score}
+x.fillStyle='#101820';x.fillRect(0,0,960,540);x.font='70px serif';x.fillText('🌕',830,90);x.fillText('🏰',5,300);
+x.strokeStyle='#ff1744';x.lineWidth=5;x.beginPath();x.moveTo(85,0);x.lineTo(85,540);x.stroke();
+zombies.forEach(z=>{x.font='72px serif';x.fillText(z.hp>1?'👹':'🧟',z.x-36,z.y+28)});
+x.strokeStyle='#ffca28';x.lineWidth=3;x.beginPath();x.arc(mouse.x,mouse.y,24,0,7);x.stroke();
+s.textContent=score;l.textContent=lives;t.textContent=Math.max(0,Math.ceil(time));requestAnimationFrame(loop)}
+x.font='60px serif';x.fillText('🧟 Zombie Shooter',265,280);
+</script></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wild West Duel - Free Cowboy Shooting Game | Rise2King</title>
+<meta name="description" content="Play Wild West Duel free online. Wait for DRAW and shoot the cowboy fast. No download.">
+<meta name="keywords" content="wild west duel,cowboy game,cowboy shooting,reaction game,free shooting games">
+<style>body{margin:0;background:#2b1608;color:#fff;font-family:Arial;text-align:center;padding:14px}h1{color:#ffca28;font-family:Georgia}canvas{width:min(960px,100%);background:#c96f2e;border:2px solid #ffca28;border-radius:16px;cursor:crosshair;touch-action:none}button{padding:12px 24px;border:0;border-radius:99px;background:linear-gradient(135deg,#e65100,#b71c1c);color:#fff;font-weight:900;cursor:pointer}a{color:#ffca28}</style></head>
+<body><a href="index.html">⬅ Shooting Games</a><h1>🤠 Wild West Duel</h1>
+<p>Wait for <b>DRAW!</b> Then click / tap cowboy FAST. Early shot = lose life.</p>
+<p><b>Score:</b> <span id="s">0</span> &nbsp; <b>Lives:</b> <span id="l">3</span> &nbsp; <b>Time:</b> <span id="t">60</span> &nbsp; <span id="m">Tap START</span></p>
+<canvas id="g" width="960" height="540"></canvas><br><br><button onclick="start()">▶ START</button>
+<script>
+const c=g,x=c.getContext('2d');let score=0,lives=3,time=60,play=false,state='ready',timer=0,enemyX=700,mouse={x:480,y:270},last=0;
+function start(){score=0;lives=3;time=60;play=true;state='wait';timer=1.2+Math.random()*2.5;m.textContent='🤠 Wait...';last=performance.now();requestAnimationFrame(loop)}
+function pos(e){let r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;mouse={x:(p.clientX-r.left)*960/r.width,y:(p.clientY-r.top)*540/r.height}}
+c.onpointermove=pos;c.onpointerdown=e=>{pos(e);if(!play)return;
+if(state==='wait'){lives--;m.textContent='😱 Too early! -1 life';timer=1.5+Math.random()*2}
+else if(state==='draw'){let reaction=Math.max(0,1.2-timer);
+if(Math.hypot(mouse.x-enemyX,mouse.y-330)<100){score+=Math.max(20,Math.round(120-reaction*70));m.textContent='🔥 You win duel!'}
+else{lives--;m.textContent='❌ Missed!'}state='wait';timer=1.4+Math.random()*2.2}};
+function loop(now){if(!play)return;let dt=Math.min(.05,(now-last)/1000);last=now;time-=dt;timer-=dt;
+if(state==='wait'&&timer<=0){state='draw';timer=1.2;enemyX=620+Math.random()*220;m.textContent='💥 DRAW! SHOOT!'}
+else if(state==='draw'&&timer<=0){lives--;m.textContent='🤠 Cowboy shot first!';state='wait';timer=1.6+Math.random()*2}
+if(time<=0||lives<=0){play=false;m.textContent='🏆 Final Score: '+score}
+let gr=x.createLinearGradient(0,0,0,540);gr.addColorStop(0,'#ff9e57');gr.addColorStop(1,'#7a3d16');
+x.fillStyle=gr;x.fillRect(0,0,960,540);x.font='76px serif';x.fillText('☀️',820,95);x.fillText('🌵',70,430);x.fillText('🌵',855,455);
+x.font='92px serif';x.fillText('🤠',180,390);x.fillText(state==='draw'?'😠':'🤠',enemyX-46,390);
+x.font='bold 54px Georgia';x.fillStyle=state==='draw'?'#ff1744':'#fff';x.textAlign='center';
+x.fillText(state==='draw'?'💥 DRAW!':'⏳ WAIT...',480,105);x.textAlign='left';
+x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(mouse.x,mouse.y,24,0,7);x.stroke();
+s.textContent=score;l.textContent=lives;t.textContent=Math.max(0,Math.ceil(time));requestAnimationFrame(loop)}
+x.font='56px serif';x.fillText('🤠 Wild West Duel',255,280);
+</script></body></html>

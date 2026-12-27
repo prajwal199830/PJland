@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sniper King - Free Sniper Shooting Game | Rise2King</title>
+<meta name="description" content="Play Sniper King free online. Aim and shoot moving targets. Best sniper shooting game, no download.">
+<meta name="keywords" content="sniper game,sniper king,target shooting,aim game,free shooting games">
+<style>body{margin:0;background:#07120c;color:#fff;font-family:Arial;text-align:center;padding:14px}h1{color:#ffca28;font-family:Georgia}canvas{width:min(960px,100%);background:#18351f;border:2px solid #69f0ae;border-radius:16px;cursor:crosshair;touch-action:none}button{padding:12px 24px;border:0;border-radius:99px;background:linear-gradient(135deg,#43a047,#b71c1c);color:#fff;font-weight:900;cursor:pointer}a{color:#ffca28}</style></head>
+<body><a href="index.html">⬅ Shooting Games</a><h1>🎯 Sniper King</h1>
+<p>Move to aim • Click / tap to shoot • Bullseye = 50</p>
+<p><b>Score:</b> <span id="s">0</span> &nbsp; <b>Time:</b> <span id="t">60</span> &nbsp; <span id="m">Tap START</span></p>
+<canvas id="g" width="960" height="540"></canvas><br><br><button onclick="start()">▶ START</button>
+<script>
+const c=g,x=c.getContext('2d');let score=0,time=60,play=false,targets=[],mouse={x:480,y:270},last=0;
+function spawn(){targets.push({x:80+Math.random()*800,y:80+Math.random()*380,r:36+Math.random()*20,vx:(Math.random()*2-1)*140,vy:(Math.random()*2-1)*95})}
+function start(){score=0;time=60;play=true;targets=[];for(let i=0;i<5;i++)spawn();last=performance.now();requestAnimationFrame(loop)}
+function pos(e){let r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;mouse={x:(p.clientX-r.left)*960/r.width,y:(p.clientY-r.top)*540/r.height}}
+c.onpointermove=pos;c.onpointerdown=e=>{pos(e);if(!play)return;let hit=false;
+targets=targets.filter(t=>{let d=Math.hypot(mouse.x-t.x,mouse.y-t.y);
+if(!hit&&d<t.r){hit=true;score+=d<12?50:d<t.r*.55?25:10;m.textContent='💥 Hit!';spawn();return false}return true});
+if(!hit){score=Math.max(0,score-5);m.textContent='❌ Miss -5'}};
+function loop(now){if(!play)return;let dt=Math.min(.05,(now-last)/1000);last=now;time-=dt;
+if(time<=0){play=false;m.textContent='🏆 Final Score: '+score}
+targets.forEach(t=>{t.x+=t.vx*dt;t.y+=t.vy*dt;if(t.x<50||t.x>910)t.vx*=-1;if(t.y<50||t.y>490)t.vy*=-1});
+x.fillStyle='#18351f';x.fillRect(0,0,960,540);x.font='56px serif';x.fillText('🏰',432,105);
+targets.forEach(t=>{[[1,'#fff'],[.72,'#c62828'],[.45,'#fff'],[.22,'#ffca28']].forEach(a=>{x.fillStyle=a[1];x.beginPath();x.arc(t.x,t.y,t.r*a[0],0,7);x.fill()})});
+x.strokeStyle='#ff1744';x.lineWidth=3;x.beginPath();x.arc(mouse.x,mouse.y,28,0,7);x.stroke();
+x.beginPath();x.moveTo(mouse.x-42,mouse.y);x.lineTo(mouse.x+42,mouse.y);x.moveTo(mouse.x,mouse.y-42);x.lineTo(mouse.x,mouse.y+42);x.stroke();
+s.textContent=score;t.textContent=Math.max(0,Math.ceil(time));requestAnimationFrame(loop)}
+x.font='60px serif';x.fillText('🎯 Sniper King',300,280);
+</script></body></html>

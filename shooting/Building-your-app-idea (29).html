@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tank Strike - Free Tank Shooting Game | Rise2King</title>
+<meta name="description" content="Play Tank Strike free online. Drive your tank and strike enemy tanks. No download.">
+<meta name="keywords" content="tank strike,tank game,tank shooting,war game,free shooting games">
+<style>body{margin:0;background:#0d1a0d;color:#fff;font-family:Arial;text-align:center;padding:14px}h1{color:#a5d6a7;font-family:Georgia}canvas{width:min(960px,100%);background:#24351f;border:2px solid #69f0ae;border-radius:16px;touch-action:none}button{padding:12px 24px;border:0;border-radius:99px;background:linear-gradient(135deg,#43a047,#b71c1c);color:#fff;font-weight:900;cursor:pointer}a{color:#ffca28}</style></head>
+<body><a href="index.html">⬅ Shooting Games</a><h1>🛡️ Tank Strike</h1>
+<p>Move: mouse / finger / A-D • Fire: click hold or SPACE</p>
+<p><b>Score:</b> <span id="s">0</span> &nbsp; <b>Lives:</b> <span id="l">3</span> &nbsp; <b>Time:</b> <span id="t">60</span> &nbsp; <span id="m">Tap START</span></p>
+<canvas id="g" width="960" height="540"></canvas><br><br><button onclick="start()">▶ START</button>
+<script>
+const c=g,x=c.getContext('2d');let score=0,lives=3,time=60,play=false,tank={x:480,y:475},enemies=[],bullets=[],ebullets=[],boom=[],keys={},down=false,spawnT=0,last=0;
+function start(){score=0;lives=3;time=60;play=true;enemies=[];bullets=[];ebullets=[];last=performance.now();requestAnimationFrame(loop)}
+function pos(e){let r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;tank.x=(p.clientX-r.left)*960/r.width}
+c.onpointermove=pos;c.onpointerdown=e=>{pos(e);down=true};addEventListener('pointerup',()=>down=false);
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')e.preventDefault()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function drawTank(px,py,enemy){x.fillStyle=enemy?'#8e2424':'#2e7d32';x.fillRect(px-42,py-18,84,38);
+x.fillStyle='#263238';x.fillRect(px-48,py+14,96,18);x.fillStyle=enemy?'#c62828':'#43a047';
+x.beginPath();x.arc(px,py-20,25,Math.PI,0);x.fill();x.fillRect(px-4,enemy?py+18:py-72,8,52)}
+function loop(now){if(!play)return;let dt=Math.min(.05,(now-last)/1000);last=now;time-=dt;spawnT-=dt;
+if(keys.a||keys.arrowleft)tank.x-=430*dt;if(keys.d||keys.arrowright)tank.x+=430*dt;
+tank.x=Math.max(55,Math.min(905,tank.x));
+if((down||keys[' '])&&Math.random()<.25)bullets.push({x:tank.x,y:tank.y-72});
+if(spawnT<=0){spawnT=1.05;enemies.push({x:70+Math.random()*820,y:-45,sp:55+Math.random()*70,fire:1+Math.random()*2})}
+bullets.forEach(b=>b.y-=620*dt);ebullets.forEach(b=>b.y+=330*dt);
+enemies.forEach(e=>{e.y+=e.sp*dt;e.fire-=dt;if(e.fire<=0){e.fire=2.2;ebullets.push({x:e.x,y:e.y+70})}});
+bullets=bullets.filter(b=>b.y>-20);
+enemies=enemies.filter(e=>{let i=bullets.findIndex(b=>Math.hypot(b.x-e.x,b.y-e.y)<46);
+if(i>=0){bullets.splice(i,1);score+=25;boom.push({x:e.x,y:e.y,t:.35});return false}
+if(e.y>560){lives--;m.textContent='🛡️ Enemy crossed!';return false}return true});
+ebullets=ebullets.filter(b=>{if(Math.hypot(b.x-tank.x,b.y-tank.y)<48){lives--;m.textContent='💥 Tank hit!';return false}return b.y<560});
+boom=boom.filter(b=>(b.t-=dt)>0);
+if(time<=0||lives<=0){play=false;m.textContent='🏆 Final Score: '+score}
+x.fillStyle='#24351f';x.fillRect(0,0,960,540);x.fillStyle='#31492a';
+for(let i=0;i<8;i++)x.fillRect(i*125,0,62,540);
+x.font='44px serif';x.fillText('🌲',40,90);x.fillText('🌲',875,120);x.fillText('🏰',445,72);
+enemies.forEach(e=>drawTank(e.x,e.y,true));drawTank(tank.x,tank.y,false);
+x.fillStyle='#ffca28';bullets.forEach(b=>{x.beginPath();x.arc(b.x,b.y,7,0,7);x.fill()});
+x.fillStyle='#ff5252';ebullets.forEach(b=>{x.beginPath();x.arc(b.x,b.y,7,0,7);x.fill()});
+boom.forEach(b=>{x.font='54px serif';x.fillText('💥',b.x-27,b.y+18)});
+s.textContent=score;l.textContent=lives;t.textContent=Math.max(0,Math.ceil(time));requestAnimationFrame(loop)}
+x.font='60px serif';x.fillText('🛡️ Tank Strike',300,280);
+</script></body></html>
