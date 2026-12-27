@@ -1,0 +1,31 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#0d2b45,#000 78%);color:#e3f2fd;text-align:center;min-height:100vh}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;background:#0009}
+.logo{font-size:24px;font-weight:900;color:#81d4fa}main{max-width:960px;margin:auto;padding:14px 12px 40px}
+button{cursor:pointer;border:2px solid #29b6f6;background:#06283d;color:#fff;padding:11px 15px;border-radius:12px;font-weight:800}
+button:disabled{opacity:.35}.primary{background:#01579b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:8px}
+.card{padding:12px 6px}.card span{font-size:36px;display:block}
+.card small{opacity:.78;display:block;margin-top:4px;line-height:1.45}
+.card.selected{outline:3px solid #ffca28;background:#332600}
+.healthBars{display:grid;grid-template-columns:1fr 55px 1fr;gap:10px;align-items:center;margin-top:16px}
+.bar{height:22px;background:#333;border:2px solid #fff;border-radius:20px;overflow:hidden;margin:6px 0}
+.bar div{height:100%;width:100%;transition:.3s;background:linear-gradient(90deg,#00e5ff,#76ff03)}
+.bar.enemy div{background:linear-gradient(90deg,#ff1744,#ff9100)}
+.vs{font-size:28px;font-weight:900;color:#ffca28}
+#arena{position:relative;height:290px;margin:16px 0;border-radius:22px;overflow:hidden;border:2px solid #29b6f655;
+background:linear-gradient(#102a43 0 52%,#263238 52%)}
+#arena:before{content:"🌃 🚀 🛸 🌃";position:absolute;top:16px;left:0;right:0;font-size:42px}
+.fighter{position:absolute;bottom:40px;font-size:96px;filter:drop-shadow(0 12px 8px #000)}
+#player{left:17%}#enemy{right:17%;transform:scaleX(-1)}
+.fighter.hit{animation:hit .3s}.fighter.attack{animation:attack .3s}.fighter.dodge{animation:dodge .45s}
+@keyframes hit{50%{transform:translateX(-14px) rotate(-5deg);filter:brightness(2.2)}}
+@keyframes attack{50%{transform:translateX(32px) scale(1.12)}}
+@keyframes dodge{50%{transform:translate(-55px,-35px);opacity:.5}}
+#enemy.attack{animation:enemyAttack .3s}
+@keyframes enemyAttack{50%{transform:scaleX(-1) translateX(32px) scale(1.12)}}
+#effect{position:absolute;top:40%;left:0;right:0;font-size:46px;font-weight:900;color:#ffca28;text-shadow:0 0 18px #00e5ff}
+#message{font-size:19px;font-weight:800;color:#ffecb3;min-height:28px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:13px 0}
+.hidden{display:none}
+#ladder{background:#ffffff12;border-radius:14px;padding:14px;line-height:2;text-align:left}
+@media(max-width:600px){.fighter{font-size:72px}#arena{height:235px}}

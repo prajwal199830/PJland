@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mech Warriors – Robot Rumble</title>
+<meta name="description" content="Control fighting robots, customize armor, unlock weapons, upgrade speed strength defense and defeat powerful machines.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🤖 Mech Warriors</div>
+<div>🔩 Scrap <b id="scrap">0</b> &nbsp; 🏆 Wins <b id="wins">0</b> &nbsp; 🤖 Enemy <b id="stage">1</b>/6
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>🛡️ Customize Robot Armor</h2>
+<div id="armors" class="cards"></div>
+
+<h2>🔫 Weapons & Abilities <small>(unlock by winning)</small></h2>
+<div id="weapons" class="cards"></div>
+
+<h2>⬆️ Upgrade Robot <small>(cost: 30 🔩 each)</small></h2>
+<div class="actions">
+<button id="upSpeed">⚡ Speed Lv.<span id="speedLv">1</span></button>
+<button id="upStrength">💪 Strength Lv.<span id="strengthLv">1</span></button>
+<button id="upDefense">🛡️ Defense Lv.<span id="defenseLv">1</span></button>
+</div>
+
+<div class="healthBars">
+<div><b id="playerName">🤖 Your Mech</b><div class="bar"><div id="playerHp"></div></div><span id="playerHpText"></span></div>
+<div class="vs">VS</div>
+<div><b id="enemyName">Enemy Mech</b><div class="bar enemy"><div id="enemyHp"></div></div><span id="enemyHpText"></span></div>
+</div>
+
+<div id="arena">
+<div id="player" class="fighter">🤖</div>
+<div id="effect"></div>
+<div id="enemy" class="fighter">🦾</div>
+</div>
+
+<p id="message">Customize mech, then fight!</p>
+<p>🔋 Energy <b id="energy">0</b>/100 &nbsp; | &nbsp; Keys: J Punch, K Weapon, L Shield, Space Special</p>
+
+<div class="actions">
+<button id="punchBtn" class="primary">🦾 Mech Punch</button>
+<button id="weaponBtn">🔫 Fire Weapon</button>
+<button id="shieldBtn">🛡️ Energy Shield</button>
+<button id="dodgeBtn">🚀 Thruster Dodge</button>
+<button id="specialBtn">💥 Special Ability</button>
+</div>
+<div class="actions">
+<button id="nextBtn" class="hidden">🤖 Next Machine</button>
+<button id="resetBtn">Reset Robot</button>
+</div>
+
+<h2>🤖 Enemy Machines</h2>
+<div id="ladder"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
