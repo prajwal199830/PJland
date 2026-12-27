@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Nation – 30 Days to Survive</title>
+<meta name="description" content="Lead survivors for 30 days. Collect food and water, assign jobs, build shelters and make difficult survival decisions.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🏕️ Survival Nation</div>
+<div>📅 Day <b id="day">1</b>/30 &nbsp; 👥 Alive <b id="alive">5</b>
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<section class="resources">
+<div>🍞 Food<br><b id="food">0</b></div>
+<div>💧 Water<br><b id="water">0</b></div>
+<div>🪵 Wood<br><b id="wood">0</b></div>
+<div>💊 Medicine<br><b id="medicine">0</b></div>
+<div>🏠 Shelters<br><b id="shelters">1</b></div>
+<div>😊 Morale<br><b id="morale">70</b>%</div>
+<div>🛡️ Defense<br><b id="defense">0</b></div>
+</section>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="message">Assign jobs to survivors, then click End Day. Everyone needs 1 food + 1 water daily.</p>
+
+<h2>👥 Survivors & Jobs</h2>
+<p>Click a survivor's job button to change job: 🍞 Gather Food → 💧 Collect Water → 🪵 Chop Wood → 🏗️ Build → 🛡️ Guard → 💊 Heal/Rest</p>
+<div id="survivors" class="cards"></div>
+
+<div class="actions">
+<button id="endDayBtn" class="primary">🌙 End Day</button>
+<button id="shelterBtn">🏠 Build Shelter<br><small>30 Wood • Protects 3 people</small></button>
+<button id="rationBtn">🍞 Half Rations Today<br><small>Save food/water, -Morale</small></button>
+<button id="resetBtn">Reset Game</button>
+</div>
+
+<section id="eventBox" class="hidden">
+<h2 id="eventTitle">⚠️ Event</h2>
+<p id="eventText"></p>
+<div class="actions">
+<button id="choiceABtn"></button>
+<button id="choiceBBtn"></button>
+</div>
+</section>
+
+<h2>📜 Survival Log</h2>
+<div id="log"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
