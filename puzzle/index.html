@@ -1,1 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle Games — Play Free Online Puzzle Games | Rise2King</title>
+<meta name="description" content="Play free online puzzle games on Rise2King: memory match game, sliding puzzle, word puzzle, number puzzle, block puzzle, sudoku, maze game, color match and brain puzzle games. No download, play free puzzle games for kids and adults.">
+<meta name="keywords" content="puzzle games, free puzzle games, online puzzle games, play puzzle games free, brain puzzle games, memory match game, memory game, sliding puzzle game, word puzzle game, number puzzle game, block puzzle game, sudoku game, maze game, color match game, pattern puzzle, jigsaw puzzle online, logic puzzle games, brain teaser games, mind puzzle games, puzzle games for kids, puzzle games for adults, best puzzle games, new puzzle games, html5 puzzle games, browser puzzle games, no download puzzle games, free brain games, iq puzzle game, king puzzle game, rise2king puzzle">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Puzzle Games — Play Free Online | Rise2King">
+<meta property="og:description" content="10 free brain puzzle games: memory, sliding, word, number, block, sudoku, maze and more. No download.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080705">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Free Online Puzzle Games",
+"description":"Play free brain puzzle games online on Rise2King, no download.",
+"itemListElement":[
+{"@type":"ListItem","position":1,"name":"Memory Match"},
+{"@type":"ListItem","position":2,"name":"Sliding Puzzle"},
+{"@type":"ListItem","position":3,"name":"Word Puzzle"},
+{"@type":"ListItem","position":4,"name":"Number Puzzle"},
+{"@type":"ListItem","position":5,"name":"Block Puzzle"},
+{"@type":"ListItem","position":6,"name":"Sudoku King"},
+{"@type":"ListItem","position":7,"name":"Maze Escape"},
+{"@type":"ListItem","position":8,"name":"Color Match"},
+{"@type":"ListItem","position":9,"name":"Pattern Master"},
+{"@type":"ListItem","position":10,"name":"Jigsaw Kingdom"}]}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;padding:0 22px;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden;
+background:linear-gradient(#0d1b3e 0%,#12224d 40%,#0a1024 75%,#04060f 100%)}
 
+/* ===== PUZZLE BACKGROUND ===== */
+.puzzle-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.puzzle-bg svg{width:100%;height:100%;display:block}
+.piece{position:absolute;font-size:52px;opacity:.5;animation:pieceFloat 7s ease-in-out infinite;
+filter:drop-shadow(0 10px 16px #000a)}
+.piece.p1{left:5%;top:16%}
+.piece.p2{right:6%;top:24%;animation-delay:1.4s;font-size:64px}
+.piece.p3{left:10%;top:56%;animation-delay:2.6s;font-size:42px}
+.piece.p4{right:11%;top:64%;animation-delay:.8s;font-size:46px}
+.piece.p5{left:44%;top:8%;animation-delay:3.4s;font-size:38px}
+@keyframes pieceFloat{0%,100%{transform:translateY(0) rotate(-8deg)}
+50%{transform:translateY(-26px) rotate(10deg)}}
+.qmark{position:absolute;font:bold 40px Georgia,serif;color:#7fd4f7;opacity:.35;
+animation:qPulse 3s ease-in-out infinite}
+.qmark.q1{left:20%;top:34%}.qmark.q2{right:21%;top:44%;animation-delay:1.2s;color:#ffca28}
+.qmark.q3{left:30%;top:74%;animation-delay:2s;color:#ce93d8}
+@keyframes qPulse{0%,100%{transform:scale(.85);opacity:.2}50%{transform:scale(1.2);opacity:.55}}
+.bulb{position:absolute;top:12%;right:16%;font-size:44px;animation:bulbGlow 2.6s ease-in-out infinite}
+@keyframes bulbGlow{0%,100%{filter:drop-shadow(0 0 4px #ffca28);transform:scale(1)}
+50%{filter:drop-shadow(0 0 26px #ffca28);transform:scale(1.12)}}
+.num{position:absolute;font:bold 26px Georgia,serif;opacity:.3;animation:numDrift 11s linear infinite}
+.num.n1{left:8%;top:-40px;color:#7fd4f7}.num.n2{left:52%;top:-40px;animation-delay:4s;color:#ffca28}
+.num.n3{left:84%;top:-40px;animation-delay:7s;color:#a5d6a7}
+@keyframes numDrift{to{transform:translateY(112vh) rotate(120deg)}}
+
+#scrollProgress{position:fixed;top:0;left:0;height:5px;width:0;z-index:50;
+background:linear-gradient(90deg,#29b6f6,#ab47bc,#ffca28);box-shadow:0 0 14px #ab47bc}
+.king-guide{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;
+align-items:flex-end;gap:10px;max-width:min(340px,82vw)}
+.king-face{font-size:58px;line-height:1;filter:drop-shadow(0 8px 14px #000c);
+animation:kingBob 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes kingBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.king-bubble{position:relative;background:#fff8e1;color:#3a270e;border:2px solid #c49a4e;
+border-radius:16px;padding:12px 14px;font:600 14px/1.45 Arial;box-shadow:0 12px 28px #000a;transition:.25s}
+.king-bubble::before{content:"";position:absolute;left:-11px;bottom:16px;
+border:6px solid transparent;border-right-color:#fff8e1}
+.king-bubble b{color:#8b642b}
+.king-bubble.pop{transform:scale(1.06) rotate(-1deg)}
+.king-close{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border:none;
+border-radius:50%;background:#8b642b;color:#fff;cursor:pointer;font-weight:bold}
+.wrap{width:min(1120px,100%);margin:0 auto;position:relative;z-index:1}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid rgba(213,174,96,.2)}
+.logo{color:#e4c77f;font:bold 28px Georgia,serif;letter-spacing:2px;text-decoration:none;text-shadow:0 0 18px #ffca2866}
+.logo span{color:#fff}
+.crown{display:inline-block;margin-right:9px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+.back-btn{padding:11px 18px;border-radius:999px;border:2px solid #ffca28;color:#ffca28;
+font-size:12px;font-weight:900;letter-spacing:1px;text-decoration:none;transition:.2s;background:#0008}
+.back-btn:hover{background:#ffca28;color:#3a270e;transform:translateX(-4px)}
+.intro{text-align:center;padding:52px 10px 20px;position:relative}
+.float{position:absolute;font-size:34px;opacity:.85;animation:floaty 4s ease-in-out infinite}
+.float:nth-child(1){left:4%;top:35px}.float:nth-child(2){right:5%;top:55px;animation-delay:1s}
+.float:nth-child(3){left:13%;bottom:8px;animation-delay:1.8s;font-size:26px}
+.float:nth-child(4){right:14%;bottom:18px;animation-delay:.5s;font-size:26px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.eyebrow{color:#90caf9;font-size:11px;letter-spacing:5px;margin-bottom:15px}
+h1{font:bold clamp(38px,7vw,64px) Georgia,serif;line-height:1.05;
+background:linear-gradient(90deg,#e3f2fd,#64b5f6,#ab47bc,#ffca28,#e3f2fd);
+background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shineText 4s linear infinite}
+@keyframes shineText{to{background-position:220% center}}
+.intro p{color:#d7e3f5;font:16px/1.8 Georgia,serif;margin:16px auto 0;max-width:680px;text-shadow:0 2px 8px #000}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:#0009;border:1px solid rgba(100,181,246,.4);border-radius:14px;padding:13px 20px}
+.stat b{display:block;font-size:24px;color:#ffca28}.stat small{color:#bdb09a;letter-spacing:1px}
+.searchbar{max-width:560px;margin:28px auto 0;position:relative}
+.searchbar input{width:100%;padding:16px 20px 16px 50px;border-radius:999px;
+border:2px solid rgba(100,181,246,.5);background:#000c;color:#fff;font-size:16px;outline:none}
+.searchbar input:focus{border-color:#ab47bc;box-shadow:0 0 22px #ab47bc55}
+.searchbar span{position:absolute;left:19px;top:15px;font-size:19px}
+/* keyword chips */
+.keywords{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:820px;margin:18px auto 0}
+.keywords button{padding:8px 14px;border-radius:999px;border:1px solid rgba(144,202,249,.45);
+background:#0d1b3ecc;color:#bbdefb;font-size:12px;font-weight:bold;cursor:pointer;transition:.2s}
+.keywords button:hover{background:#ab47bc;color:#fff;transform:translateY(-2px)}
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 0 32px;
+position:sticky;top:0;background:rgba(8,7,5,.94);z-index:5}
+.cat-nav a{padding:11px 16px;border:1px solid rgba(203,162,83,.45);border-radius:999px;
+background:#171108;color:#e7cc91;font-weight:bold;font-size:13px;text-decoration:none;transition:.2s}
+.cat-nav a:hover{transform:translateY(-2px)}
+.cat-nav a.active{background:linear-gradient(135deg,#1976d2,#ab47bc);color:#fff;border-color:#64b5f6}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:20px}
+.game-card{position:relative;overflow:hidden;min-height:235px;padding:26px 22px;display:flex;
+flex-direction:column;align-items:center;justify-content:center;text-align:center;
+border:1px solid rgba(100,181,246,.32);border-radius:16px;
+background:linear-gradient(145deg,rgba(18,38,84,.94),rgba(12,14,34,.96));
+box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.25s;opacity:0;transform:translateY(24px)}
+.game-card.show{opacity:1;transform:translateY(0)}
+.game-card::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+background:linear-gradient(100deg,transparent,#ffffff2e,transparent);transform:skewX(-20deg);transition:.55s}
+.game-card:hover{transform:translateY(-7px) scale(1.02);border-color:#ab47bc;
+box-shadow:0 18px 38px #000a,0 0 24px #ab47bc38}
+.game-card:hover::after{left:125%}
+.badge{position:absolute;top:13px;right:-30px;transform:rotate(38deg);background:#e91e63;color:#fff;
+font-size:10px;font-weight:900;letter-spacing:1px;padding:5px 34px}
+.badge.new{background:#00bfa5}
+.game-icon{font-size:48px;margin-bottom:14px;filter:drop-shadow(0 8px 12px #0009);transition:.25s}
+.game-card:hover .game-icon{transform:scale(1.18) rotate(-5deg)}
+.game-card h3{color:#bbdefb;font:bold 22px Georgia,serif}
+.game-card p{color:#bccbe6;font:13px/1.6 Georgia,serif;margin-top:9px}
+.tags{margin-top:11px;font-size:10px;letter-spacing:.5px;color:#90a4c4}
+.play{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;
+background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff8e1;font-size:11px;font-weight:900;
+letter-spacing:1.5px;text-decoration:none;box-shadow:0 7px 16px #0008;transition:.2s}
+.play:hover{transform:scale(1.07)}
+.no-result{display:none;text-align:center;color:#bdb09a;padding:45px 10px;font:18px Georgia,serif}
+.seo-box{max-width:860px;margin:34px auto 0;padding:26px;background:#0009;
+border:1px solid rgba(100,181,246,.3);border-radius:16px}
+.seo-box h2{color:#90caf9;font:bold 24px Georgia,serif;margin-bottom:14px}
+.seo-box h3{color:#ffca28;font:bold 17px Georgia,serif;margin:18px 0 7px}
+.seo-box p{color:#c6d4ec;font:14px/1.85 Georgia,serif}
+.next-cat{text-align:center;padding:26px 0 10px}
+.next-cat a{display:inline-block;padding:15px 28px;border-radius:999px;text-decoration:none;background:#0009;
+border:2px solid #ffca28;color:#ffca28;font-weight:900;letter-spacing:1px;transition:.2s}
+.next-cat a:hover{background:#ffca28;color:#3a270e;box-shadow:0 0 24px #ffca2866}
+footer{border-top:1px solid rgba(213,174,96,.16);margin-top:30px;padding:24px 0 90px;
+color:#c9bda0;text-align:center;font-size:12px;text-shadow:0 2px 6px #000}
+footer a{color:#e7cc91}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:9;width:50px;height:50px;border:none;border-radius:50%;
+background:linear-gradient(135deg,#1976d2,#ab47bc);color:#fff;font-size:21px;cursor:pointer;display:none}
+@media(max-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.float,.piece.p5{display:none}}
+@media(max-width:700px){.king-face{font-size:44px}.king-bubble{font-size:13px}}
+@media(max-width:500px){body{padding:0 14px}header{height:70px}.logo{font-size:22px}
+.games{gap:12px}.game-card{min-height:205px;padding:18px 12px}.game-card h3{font-size:18px}.game-icon{font-size:37px}}
+</style>
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+
+<!-- 🧩 PUZZLE BACKGROUND : giant pieces + maze -->
+<div class="puzzle-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- giant soft puzzle pieces -->
+    <g opacity=".16">
+      <path fill="#29b6f6" d="M120 180 h90 a34 34 0 1 1 68 0 h90 v90 a34 34 0 1 0 0 68 v90 h-248z"/>
+      <path fill="#ab47bc" d="M1050 120 h90 a34 34 0 1 1 68 0 h90 v248 h-90 a34 34 0 1 0-68 0 h-90z"/>
+      <path fill="#ffca28" d="M180 580 h80 a30 30 0 1 1 60 0 h80 v220 h-220z"/>
+      <path fill="#00bfa5" d="M1080 560 h220 v90 a34 34 0 1 0 0 68 v82 h-220z"/>
+    </g>
+    <!-- maze lines bottom -->
+    <g fill="none" stroke="#64b5f6" stroke-width="5" opacity=".22" stroke-linecap="round">
+      <path d="M470 900 V790 H600 V850 H720 V770 H850 V900"/>
+      <path d="M530 900 V830 H660"/>
+      <path d="M790 900 V820 H660"/>
+    </g>
+    <!-- brain glow center -->
+    <circle cx="720" cy="430" r="230" fill="#ab47bc" opacity=".08"/>
+    <circle cx="720" cy="430" r="150" fill="#29b6f6" opacity=".07"/>
+    <!-- dotted connect path -->
+    <path d="M90 820 C340 720 520 860 760 760 S1180 660 1360 750" fill="none"
+      stroke="#ffca28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 18" opacity=".5"/>
+  </svg>
+  <div class="piece p1">🧩</div><div class="piece p2">🧩</div>
+  <div class="piece p3">🧩</div><div class="piece p4">🧩</div><div class="piece p5">🧩</div>
+  <div class="qmark q1">?</div><div class="qmark q2">?</div><div class="qmark q3">?</div>
+  <div class="bulb">💡</div>
+  <div class="num n1">7</div><div class="num n2">3</div><div class="num n3">9</div>
+</div>
+
+<div class="king-guide" id="kingGuide">
+  <div class="king-face" id="kingFace">🫅</div>
+  <div class="king-bubble" id="kingBubble">
+    <button class="king-close" id="kingClose">×</button>
+    <span id="kingText">🧩 <b>Puzzle Kingdom!</b> A king needs a sharp brain. Scroll ⬇️</span>
+  </div>
+</div>
+
+<div class="wrap">
+<header>
+  <a class="logo" href="../index.html"><span class="crown">👑</span>RISE<span>2</span>KING</a>
+  <a class="back-btn" href="../index.html">⬅ ALL GAMES</a>
+</header>
+
+<main>
+<section class="intro">
+  <div class="float">🧩</div><div class="float">🧠</div><div class="float">🔢</div><div class="float">💡</div>
+  <div class="eyebrow">✦ FREE ONLINE PUZZLE GAMES ✦</div>
+  <h1>🧩 Puzzle Games</h1>
+  <p>Play free online puzzle games and brain teaser games — memory match, sliding puzzle, word puzzle, number puzzle, block puzzle, sudoku and maze games. No download, just play.</p>
+  <div class="stats">
+    <div class="stat"><b>10</b><small>PUZZLE GAMES</small></div>
+    <div class="stat"><b>100%</b><small>FREE TO PLAY</small></div>
+    <div class="stat"><b>0</b><small>DOWNLOAD</small></div>
+  </div>
+  <div class="searchbar"><span>🔍</span>
+    <input id="search" type="search" placeholder="Search puzzle games... memory, sudoku, maze">
+  </div>
+  <!-- 🔑 KEYWORD CHIPS : click = search -->
+  <div class="keywords" id="keywords">
+    <button data-k="memory">memory game</button>
+    <button data-k="sliding">sliding puzzle</button>
+    <button data-k="word">word puzzle</button>
+    <button data-k="number">number puzzle</button>
+    <button data-k="block">block puzzle</button>
+    <button data-k="sudoku">sudoku</button>
+    <button data-k="maze">maze game</button>
+    <button data-k="color">color match</button>
+    <button data-k="pattern">pattern puzzle</button>
+    <button data-k="jigsaw">jigsaw puzzle</button>
+    <button data-k="">all puzzle games</button>
+  </div>
+</section>
+
+<nav class="cat-nav">
+  <a href="../index.html">🏠 All Games</a>
+  <a href="../royal/index.html">👑 Royal</a>
+  <a href="../adventure/index.html">🗺️ Adventure</a>
+  <a href="../education/index.html">🎓 Education</a>
+  <a href="../strategy/index.html">♟️ Strategy</a>
+  <a href="../horror/index.html">👻 Horror</a>
+  <a href="../fighting/index.html">🥊 Fighting</a>
+  <a href="../racing/index.html">🏎️ Racing</a>
+  <a href="index.html" class="active">🧩 Puzzle</a>
+</nav>
+
+<div class="games" id="games">
+  <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🃏</div><h3>Memory Match</h3><p>Flip cards and match pairs. Best memory game.</p><div class="tags">memory game • brain game • matching puzzle</div><a class="play" href="memory-match.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🔲</div><h3>Sliding Puzzle</h3><p>Slide tiles into the correct order.</p><div class="tags">sliding puzzle • tile puzzle • logic game</div><a class="play" href="sliding-puzzle.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🔤</div><h3>Word Puzzle</h3><p>Find hidden words and build vocabulary.</p><div class="tags">word puzzle • word game • brain teaser</div><a class="play" href="word-puzzle.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🔢</div><h3>Number Puzzle</h3><p>Solve number logic and math puzzles.</p><div class="tags">number puzzle • math puzzle • iq game</div><a class="play" href="number-puzzle.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🧱</div><h3>Block Puzzle</h3><p>Fit blocks and clear the board.</p><div class="tags">block puzzle • block game • puzzle arcade</div><a class="play" href="block-puzzle.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">9️⃣</div><h3>Sudoku King</h3><p>Classic sudoku with royal levels.</p><div class="tags">sudoku • sudoku online • number logic</div><a class="play" href="sudoku-king.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🌀</div><h3>Maze Escape</h3><p>Find the exit from the royal maze.</p><div class="tags">maze game • maze puzzle • escape game</div><a class="play" href="maze-escape.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🎨</div><h3>Color Match</h3><p>Match colors fast, train your focus.</p><div class="tags">color match • color puzzle • focus game</div><a class="play" href="color-match.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🔷</div><h3>Pattern Master</h3><p>Spot the pattern, complete the sequence.</p><div class="tags">pattern puzzle • logic puzzle • iq test game</div><a class="play" href="pattern-master.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="badge new">NEW</div><div class="game-icon">🏰</div><h3>Jigsaw Kingdom</h3><p>Complete the kingdom jigsaw picture.</p><div class="tags">jigsaw puzzle • jigsaw online • picture puzzle</div><a class="play" href="jigsaw-kingdom.html">▶ PLAY NOW</a></article>
+</div>
+
+<div class="no-result" id="noResult">🧩 No puzzle game found. Try: memory, sudoku, maze...</div>
+
+<!-- 🔑 SEO KEYWORD CONTENT + FAQ -->
+<section class="seo-box">
+  <h2>Free Online Puzzle Games for Brain Training</h2>
+  <p>Rise2King puzzle games are free browser puzzle games for kids and adults. Play brain puzzle games, logic puzzle games and mind puzzle games online with no download and no install. Train memory, focus, logic and problem solving with our best puzzle games collection.</p>
+  <h3>Which puzzle game is best for brain?</h3>
+  <p>Memory Match, Sudoku King and Pattern Master are the best brain training puzzle games. They improve memory, concentration and logical thinking.</p>
+  <h3>Are these puzzle games free?</h3>
+  <p>Yes, all 10 online puzzle games are 100% free to play on mobile and desktop. No download, no sign up needed.</p>
+  <h3>Puzzle games for kids and adults?</h3>
+  <p>Yes. Easy levels for kids puzzle games and hard levels for adults who love brain teaser games and iq puzzle games.</p>
+</section>
+
+<div class="next-cat">
+  <a href="../royal/index.html">NEXT CATEGORY: 👑 ROYAL GAMES ➜</a>
+</div>
+</main>
+
+<footer>👑 <a href="../index.html">Rise2King</a> — Free puzzle games, brain games and king games online.</footer>
+</div>
+
+<button id="topBtn">⬆️</button>
+
+<script>
+const searchInput=document.getElementById("search");
+function filterGames(q){
+  q=q.trim().toLowerCase();let visible=0;
+  document.querySelectorAll(".game-card").forEach(card=>{
+    const show=card.textContent.toLowerCase().includes(q);
+    card.style.display=show?"":"none";
+    if(show){visible++;card.classList.add("show")}
+  });
+  document.getElementById("noResult").style.display=visible?"none":"block";
+}
+searchInput.addEventListener("input",()=>filterGames(searchInput.value));
+
+/* keyword chips click = search that keyword */
+document.querySelectorAll("#keywords button").forEach(btn=>{
+  btn.onclick=()=>{
+    searchInput.value=btn.dataset.k;
+    filterGames(btn.dataset.k);
+    document.getElementById("games").scrollIntoView({behavior:"smooth"});
+  };
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
+},{threshold:.12});
+document.querySelectorAll(".game-card").forEach(c=>observer.observe(c));
+
+const topBtn=document.getElementById("topBtn");
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+const kingText=document.getElementById("kingText");
+const kingBubble=document.getElementById("kingBubble");
+const progress=document.getElementById("scrollProgress");
+function setKingLine(html){
+  if(kingText.innerHTML===html)return;
+  kingText.innerHTML=html;
+  kingBubble.classList.add("pop");
+  setTimeout(()=>kingBubble.classList.remove("pop"),260);
+}
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const pct=max>0?scrollY/max:0;
+  progress.style.width=(pct*100)+"%";
+  topBtn.style.display=scrollY>600?"block":"none";
+  if(scrollY<250)
+    setKingLine("🧩 <b>Puzzle Kingdom!</b> A king needs a sharp brain. Scroll ⬇️");
+  else if(pct>.9)
+    setKingLine("🧠 <b>All 10 puzzles seen!</b> Brain ready? Tap PLAY 👑");
+  else if(pct>.45)
+    setKingLine("💡 Hint: tap a keyword chip, I filter games for you!");
+},{passive:true});
+
+const TAP_LINES=[
+  "🧩 Every piece fits somewhere. Find yours!",
+  "🃏 Memory Match is HOT right now 🔥",
+  "9️⃣ Sudoku King... only smart kings finish it.",
+  "🌀 Lost in maze? Follow the dotted path!",
+  "🧠 Brain training daily = king thinking!"
+];
+document.getElementById("kingFace").onclick=()=>
+  setKingLine(TAP_LINES[Math.floor(Math.random()*TAP_LINES.length)]);
+document.getElementById("kingClose").onclick=()=>
+  document.getElementById("kingGuide").style.display="none";
+</script>
+</body>
+</html>
