@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --ink:#1d2440;
+  --paper:#fff8e7;
+  --gold:#f5b93f;
+  --gold-deep:#c47f12;
+  --sky:#7ec8f7;
+  --panel:rgba(20,26,54,.72);
+  --panel-line:rgba(255,232,170,.45);
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:#79bdf0;overflow:hidden}
+.font-display{font-family:'Cinzel',Georgia,serif}
+canvas{display:block;touch-action:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floaty{animation:floaty 3s ease-in-out infinite}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.popin{animation:popin .35s ease both}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+.toastin{animation:toastin .3s ease both}
+.hud-panel{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;color:#fff;backdrop-filter:blur(6px);box-shadow:0 6px 24px rgba(10,16,48,.35)}
+.btn-gold{background:linear-gradient(180deg,#ffd873,#f0a92e);color:#4a2c00;border:2px solid #fff3cf;box-shadow:0 6px 0 #a96a0d,0 12px 24px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 0 #a96a0d,0 16px 28px rgba(0,0,0,.35)}
+.btn-gold:active{transform:translateY(3px);box-shadow:0 2px 0 #a96a0d}
+.touch-btn{user-select:none;-webkit-user-select:none;touch-action:none}
+.touch-btn:active{transform:scale(.93)}
