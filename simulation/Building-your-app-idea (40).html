@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Mayor Simulator - Free City Building Game Online | Rise2King</title>
+<meta name="description" content="Play City Mayor Simulator free online. Build houses, schools, hospitals, parks and roads, collect tax, keep citizens happy and grow your city population. Best free city building and mayor simulator game, no download.">
+<meta name="keywords" content="city mayor simulator, city mayor game, city building game, mayor simulator, build city game, city simulator online, free city game, town building game, city tycoon game, rise2king city">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="City Mayor Simulator - Play Free City Building Game">
+<meta property="og:description" content="Build your city, collect tax, make citizens happy. No download.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Arial,sans-serif;color:#fff;text-align:center;padding:16px 14px 70px;overflow-x:hidden;
+background:linear-gradient(#87ceeb 0%,#b3e5fc 34%,#a5d6a7 68%,#2e7d32 100%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;right:6%;top:5%;font-size:60px;animation:spin 16s linear infinite;filter:drop-shadow(0 0 24px #ffca28)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;font-size:50px;opacity:.9;animation:drift 28s linear infinite}
+.cloud.c1{top:8%;left:-90px}.cloud.c2{top:20%;left:-90px;animation-delay:11s;font-size:38px}
+@keyframes drift{to{transform:translateX(125vw)}}
+.plane{position:absolute;left:-80px;top:14%;font-size:36px;animation:drift 18s linear infinite}
+.building-bg{position:absolute;bottom:4%;font-size:82px;filter:drop-shadow(0 12px 14px #0006)}
+.building-bg.b1{left:3%}.building-bg.b2{right:3%}
+.wrap{width:min(980px,100%);margin:0 auto;position:relative;z-index:1}
+a.back{color:#14532d;font-weight:900;text-decoration:none;background:#fffb;padding:9px 16px;border-radius:999px;display:inline-block}
+h1{font:bold clamp(32px,6vw,54px) Georgia,serif;color:#0d47a1;margin:16px 0 6px;text-shadow:0 3px 0 #fff9,0 8px 20px #0004}
+.sub{color:#15406b;font-weight:bold;text-shadow:0 1px 0 #fff8}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.hud span{background:#0d2b45e8;border:2px solid #4fc3f7;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:0 8px 18px #0006}
+#msg{color:#ffca28}
+.stage{position:relative;max-width:760px;margin:0 auto;border:6px solid #1565c0;border-radius:28px;padding:26px 16px 20px;overflow:hidden;
+background:linear-gradient(#b3e5fc 0 58%,#66bb6a 58% 100%);box-shadow:0 24px 48px #0007}
+.stage::before{content:"🏢        🚁        🏢";position:absolute;top:14px;left:0;right:0;font-size:38px;letter-spacing:34px}
+#city{position:relative;z-index:2;min-height:150px;margin-top:48px;font-size:52px;line-height:1.25;letter-spacing:6px;word-break:break-all}
+#mayor{position:relative;z-index:2;font-size:74px;cursor:pointer;user-select:none;display:inline-block;filter:drop-shadow(0 12px 12px #0006);transition:transform .25s}
+#mayor:hover{transform:scale(1.07)}
+#mayor.jump{animation:jump .6s ease}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-34px) scale(1.18)}}
+#mayor.shake{animation:shake .55s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}50%{transform:translateX(12px)}75%{transform:translateX(-8px)}}
+#bubble{display:inline-block;position:relative;z-index:3;background:#fff;color:#0d47a1;border:3px solid #4fc3f7;border-radius:18px;padding:11px 16px;font-weight:900;box-shadow:0 10px 22px #0005;max-width:92%}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#4fc3f7}
+.city-name{margin-top:10px;color:#0d47a1;font:bold 22px Georgia,serif;text-shadow:0 1px 0 #fff8}
+.city-name input{width:160px;padding:8px 10px;border:2px solid #4fc3f7;border-radius:999px;text-align:center;font-weight:900;color:#0d47a1;outline:none}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:860px;margin:18px auto 0}
+.meter{background:#0d2b45e8;border:1px solid #4fc3f788;border-radius:16px;padding:13px 11px;box-shadow:0 12px 24px #0006}
+.meter b{display:block;margin-bottom:8px}
+.bar{height:13px;background:#000a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .45s}
+#happyBar{background:linear-gradient(90deg,#ec407a,#ff80ab)}
+#popBar{background:linear-gradient(90deg,#42a5f5,#90caf9)}
+#powerBar{background:linear-gradient(90deg,#fdd835,#ffee58)}
+#cleanBar{background:linear-gradient(90deg,#66bb6a,#b2ff59)}
+.meter small{display:block;margin-top:7px;color:#bbdefb;font-weight:bold}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px auto 0;max-width:920px}
+.action{border:3px solid #fff;background:linear-gradient(135deg,#1976d2,#0d2b45);color:#fff;padding:14px 18px;border-radius:18px;font-weight:900;cursor:pointer;font-size:16px;box-shadow:0 10px 20px #0006;transition:.18s}
+.action:hover{transform:translateY(-4px) scale(1.04)}
+.action small{display:block;font-size:11px;margin-top:4px;color:#e3f2fd}
+.action.orange{background:linear-gradient(135deg,#fb8c00,#bf360c)}
+.action.green{background:linear-gradient(135deg,#43a047,#14532d)}
+.action.red{background:linear-gradient(135deg,#e53935,#7f0000)}
+.action.purple{background:linear-gradient(135deg,#8e24aa,#4a148c)}
+.action.pink{background:linear-gradient(135deg,#ec407a,#880e4f)}
+.action.teal{background:linear-gradient(135deg,#00897b,#004d40)}
+.tax-box{max-width:860px;margin:22px auto 0;background:#0d2b45e8;border:2px solid #4fc3f788;border-radius:22px;padding:20px;box-shadow:0 18px 36px #0007}
+.tax-box h2{font-family:Georgia,serif;color:#81d4fa}
+.tax-box p{color:#bbdefb;margin:8px 0 14px;font-size:14px}
+#taxArea{position:relative;height:230px;border-radius:18px;overflow:hidden;cursor:crosshair;border:3px solid #1565c0;touch-action:none;
+background:repeating-linear-gradient(0deg,#90caf9 0 36px,#64b5f6 36px 72px)}
+#citizen{position:absolute;font-size:54px;cursor:pointer;user-select:none;filter:drop-shadow(0 8px 8px #0008);transition:left .16s,top .16s;z-index:2}
+.road{position:absolute;left:0;right:0;bottom:18px;font-size:28px;letter-spacing:10px}
+.level{max-width:640px;margin:20px auto 0;background:#000a;border:1px solid #4fc3f788;border-radius:16px;padding:15px}
+.level .bar{margin-top:10px}
+#xpBar{background:linear-gradient(90deg,#4fc3f7,#ffca28)}
+.seo{max-width:820px;margin:30px auto 0;background:#0d2b45d9;border:1px solid #4fc3f755;border-radius:18px;padding:24px;text-align:left}
+.seo h2{color:#81d4fa;font-family:Georgia,serif;margin-bottom:10px}
+.seo p{color:#bbdefb;font:14px/1.8 Georgia,serif}
+.float{position:fixed;z-index:20;font-size:30px;font-weight:900;pointer-events:none;text-shadow:0 3px 8px #000;animation:floatUp 1.15s ease forwards}
+@keyframes floatUp{to{transform:translateY(-95px) scale(1.3);opacity:0}}
+@media(max-width:680px){.meters{grid-template-columns:repeat(2,1fr)}.building-bg{font-size:50px}.action{padding:12px 14px;font-size:14px}.stage::before{font-size:28px;letter-spacing:16px}#city{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="sun">☀️</div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
+<div class="plane">✈️</div>
+<div class="building-bg b1">🏙️</div><div class="building-bg b2">🌆</div>
+</div>
+
+<div class="wrap">
+<a class="back" href="index.html">⬅ Simulation Games</a>
+<h1>🏙️ City Mayor Simulator</h1>
+<p class="sub">Build 🏠 • Tax 💰 • Happy 😊 • Power ⚡ • Clean 🧹 • Grow 👥</p>
+
+<div class="hud">
+<span>💰 Money: <b id="coins">500</b></span>
+<span>⭐ Mayor Level: <b id="level">1</b></span>
+<span>👥 Population: <b id="population">120</b></span>
+<span>🏠 Buildings: <b id="buildings">3</b></span>
+<span id="msg">Tap Mayor for speech 🎤</span>
+</div>
+
+<div class="stage">
+<div><span id="bubble">Welcome to my city! 🏙️👨‍💼</span></div>
+<div id="city">🏠🏠🏪</div>
+<div id="mayor" title="Tap Mayor">👨‍💼</div>
+<div class="city-name">🏙️ My City: <input id="cityName" value="PJ City" maxlength="14"></div>
+</div>
+
+<div class="meters">
+<div class="meter"><b>😊 Citizen Happy</b><div class="bar"><i id="happyBar"></i></div><small id="happyText"></small></div>
+<div class="meter"><b>👥 Population</b><div class="bar"><i id="popBar"></i></div><small id="popText"></small></div>
+<div class="meter"><b>⚡ Power / Bijli</b><div class="bar"><i id="powerBar"></i></div><small id="powerText"></small></div>
+<div class="meter"><b>🧹 Clean City</b><div class="bar"><i id="cleanBar"></i></div><small id="cleanText"></small></div>
+</div>
+
+<div class="actions">
+<button class="action orange" onclick="build('house',event)">🏠 Build House<small>-100 💰 • Pop +80</small></button>
+<button class="action purple" onclick="build('school',event)">🏫 Build School<small>-180 💰 • Happy +20</small></button>
+<button class="action red" onclick="build('hospital',event)">🏥 Build Hospital<small>-220 💰 • Happy +26</small></button>
+<button class="action green" onclick="build('park',event)">🌳 Build Park<small>-120 💰 • Happy +18, Clean +14</small></button>
+<button class="action" onclick="build('mall',event)">🏬 Build Mall<small>-300 💰 • Tax income badhega</small></button>
+<button class="action teal" onclick="build('power',event)">⚡ Power Plant<small>-200 💰 • Power +35</small></button>
+<button class="action pink" onclick="cleanCity(event)">🧹 Clean City<small>-60 💰 • Clean +30</small></button>
+<button class="action orange" onclick="collectTax(event)">💰 Collect Tax<small>Population se paisa</small></button>
+</div>
+
+<div class="tax-box">
+<h2>👥 Citizen Tax Game</h2>
+<p>Tap / click citizens to collect tax! Har citizen = <b>+30 money</b> 💰<br>⚠️ Happy low hoga to citizen tax nahi dega, pehle Park / School banao!</p>
+<div id="taxArea">
+<div class="road">🚗 🚌 🚕 🚙 🏍️</div>
+<div id="citizen">🧑</div>
+</div>
+</div>
+
+<div class="level">
+<b>⭐ Mayor Level Progress</b>
+<div class="bar"><i id="xpBar"></i></div>
+<p id="xpText" style="margin-top:8px;font-size:13px">0 / 100 XP</p>
+</div>
+
+<section class="seo">
+<h2>Free City Mayor Simulator &amp; City Building Game</h2>
+<p>Play the best free city mayor simulator online. Build houses, schools, hospitals, parks, malls and power plants, collect tax from citizens, keep your city clean and happy, grow population and become the best mayor. Works on mobile and desktop with no download.</p>
+</section>
+</div>
+
+<script>
+let coins=500,level=1,xp=0,population=120,buildings=3,malls=0;
+let happy=60,popMeter=20,power=65,clean=55;
+let cityIcons=["🏠","🏠","🏪"];
+const mayor=document.getElementById("mayor"),bubble=document.getElementById("bubble"),
+msg=document.getElementById("msg"),citizen=document.getElementById("citizen"),
+taxArea=document.getElementById("taxArea"),cityEl=document.getElementById("city");
+const clamp=v=>Math.max(0,Math.min(100,v));
+const cityName=()=>document.getElementById("cityName").value.trim()||"PJ City";
+const CITIZENS=["🧑","👩","👨","👵","👴","🧒","👧","👦"];
+const SPEECH=["My city, my pride! 🏙️","Sabko ghar milega 🏠","Clean city, happy city 🧹","Bijli sabke liye ⚡","School har bacche ke liye 🏫"];
+function setMsg(t){msg.textContent=t}
+function say(t){bubble.textContent=t}
+function update(){
+happy=clamp(happy);power=clamp(power);clean=clamp(clean);
+popMeter=clamp(population/20);
+cityEl.textContent=cityIcons.slice(-18).join("");
+document.getElementById("coins").textContent=coins;
+document.getElementById("level").textContent=level;
+document.getElementById("population").textContent=population;
+document.getElementById("buildings").textContent=buildings;
+[["happy",happy],["pop",popMeter],["power",power],["clean",clean]].forEach(([id,v])=>{
+document.getElementById(id+"Bar").style.width=v+"%";
+document.getElementById(id+"Text").textContent=Math.round(v)+"%";});
+const need=level*100;
+document.getElementById("xpBar").style.width=Math.min(100,xp/need*100)+"%";
+document.getElementById("xpText").textContent=xp+" / "+need+" XP";
+}
+function addXP(a){xp+=a;const need=level*100;
+if(xp>=need){xp-=need;level++;coins+=250;say("⭐ LEVEL UP! Mayor Level "+level+" 👨‍💼");setMsg("⭐ Level "+level+"! Bonus +250 money");}}
+function floatIcon(x,y,t){const el=document.createElement("div");el.className="float";el.textContent=t;el.style.left=x+"px";el.style.top=y+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1180);}
+function animate(c){mayor.classList.remove("jump","shake");void mayor.offsetWidth;mayor.classList.add(c);}
+mayor.onclick=e=>{
+happy+=3;addXP(4);animate("jump");
+floatIcon(e.clientX,e.clientY,"🎤");
+say(SPEECH[Math.floor(Math.random()*SPEECH.length)]);
+setMsg("🎤 Mayor speech! Happy +3");update();
+};
+const BUILD={
+house:{icon:"🏠",cost:100,pop:80,happy:6,power:-6,clean:-4,text:"New house ready! Families aa gayi 🏠"},
+school:{icon:"🏫",cost:180,pop:30,happy:20,power:-8,clean:2,text:"School open! Bacche khush 🏫"},
+hospital:{icon:"🏥",cost:220,pop:40,happy:26,power:-10,clean:4,text:"Hospital open! Sab healthy 🏥"},
+park:{icon:"🌳",cost:120,pop:20,happy:18,power:0,clean:14,text:"Park ready! Hawa saaf 🌳"},
+mall:{icon:"🏬",cost:300,pop:60,happy:14,power:-14,clean:-6,text:"Mall open! Shopping time 🏬"},
+power:{icon:"⚡",cost:200,pop:10,happy:10,power:35,clean:-5,text:"Power plant on! Bijli aa gayi ⚡"}
+};
+function build(type,e){
+const b=BUILD[type];
+if(coins<b.cost){setMsg("❌ Money kam hai! Collect Tax 💰");say("Paisa kam hai 🥺 Tax collect karo");return}
+if(type!=="power"&&power<15){setMsg("⚡ Power low hai! Pehle Power Plant banao");say("Bijli nahi hai 🥺⚡");return}
+coins-=b.cost;population+=b.pop;happy+=b.happy;power+=b.power;clean+=b.clean;
+buildings++;cityIcons.push(b.icon);
+if(type==="mall")malls++;
+addXP(16);animate("jump");floatIcon(e.clientX,e.clientY,b.icon);
+say(b.text);setMsg(b.icon+" Built! Pop +"+b.pop);update();
+}
+function cleanCity(e){
+if(coins<60){setMsg("❌ Need 60 money! Collect Tax 💰");return}
+coins-=60;clean+=30;happy+=12;addXP(12);animate("shake");
+floatIcon(e.clientX,e.clientY,"🧹");say("City chamak gayi ✨🏙️");
+setMsg("🧹 Clean done! Clean +30, Happy +12");update();
+}
+function collectTax(e){
+const tax=Math.round(population/4)+malls*60;
+coins+=tax;happy-=6;addXP(12);animate("jump");
+floatIcon(e.clientX,e.clientY,"+"+tax+" 💰");
+say("Tax collected! City ke liye paisa 💰");
+setMsg("💰 Tax +"+tax+" money, Happy -6");update();
+}
+function moveCitizen(){
+citizen.textContent=CITIZENS[Math.floor(Math.random()*CITIZENS.length)];
+const maxX=taxArea.clientWidth-75,maxY=taxArea.clientHeight-95;
+citizen.style.left=Math.random()*Math.max(10,maxX)+"px";
+citizen.style.top=Math.random()*Math.max(10,maxY)+"px";
+}
+citizen.onclick=e=>{
+e.stopPropagation();
+if(happy<20){say("Citizen naraz hai 😡 Happy badhao");setMsg("😡 Happy low! Park / School banao");moveCitizen();return}
+coins+=30;happy-=2;addXP(10);animate("jump");
+floatIcon(e.clientX,e.clientY,"+30 💰");
+say("Thank you Mayor sahab 🙏");setMsg("👥 Citizen tax +30 money");
+moveCitizen();update();
+};
+taxArea.onclick=()=>{setMsg("❌ Citizen bhaag gaya! Tap fast 👥");moveCitizen();};
+setInterval(moveCitizen,1250);moveCitizen();
+setInterval(()=>{
+const income=Math.round(population/20)+malls*15;
+coins+=income;power-=2;clean-=2;
+if(happy>60)population+=8;
+if(happy<30)population=Math.max(50,population-6);
+if(power<20)say("Bijli ja rahi hai 🥺⚡ Power Plant banao");
+else if(clean<25)say("City gandi hai 🗑️ Clean karo");
+else if(happy<30)say("Citizen khush nahi 😢 Park banao");
+else setMsg("🏙️ City income +"+income+" money");
+update();
+},6000);
+document.getElementById("cityName").addEventListener("input",()=>say("Welcome to "+cityName()+" 🏙️"));
+update();
+</script>
+</body>
+</html>

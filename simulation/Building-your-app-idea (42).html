@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Train Simulator - Free Train Driving Game Online | Rise2King</title>
+<meta name="description" content="Play Train Simulator free online. Drive train, blow horn, stop at stations, carry passengers, collect coins on track and become best loco pilot. Best free train simulator and railway game, no download.">
+<meta name="keywords" content="train simulator, train game, train games online, free train game, train driving game, railway simulator, loco pilot game, indian train game, train horn game, station game, rise2king train">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Train Simulator - Play Free Train Driving Game">
+<meta property="og:description" content="Drive train, horn bajao, station pe roko, passengers le jao. No download.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Arial,sans-serif;color:#fff;text-align:center;padding:16px 14px 70px;overflow-x:hidden;
+background:linear-gradient(#ffe0b2 0%,#ffcc80 30%,#a5d6a7 68%,#2e7d32 100%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;right:6%;top:5%;font-size:60px;animation:spin 16s linear infinite;filter:drop-shadow(0 0 24px #ff9800)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;font-size:50px;opacity:.9;animation:drift 28s linear infinite}
+.cloud.c1{top:8%;left:-90px}.cloud.c2{top:20%;left:-90px;animation-delay:11s;font-size:38px}
+@keyframes drift{to{transform:translateX(125vw)}}
+.tree{position:absolute;bottom:5%;font-size:84px;filter:drop-shadow(0 12px 14px #0006)}
+.tree.t1{left:3%}.tree.t2{right:3%}
+.signal{position:absolute;left:10%;bottom:22%;font-size:44px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.wrap{width:min(980px,100%);margin:0 auto;position:relative;z-index:1}
+a.back{color:#4e342e;font-weight:900;text-decoration:none;background:#fffb;padding:9px 16px;border-radius:999px;display:inline-block}
+h1{font:bold clamp(32px,6vw,54px) Georgia,serif;color:#4e342e;margin:16px 0 6px;text-shadow:0 3px 0 #fff9,0 8px 20px #0004}
+.sub{color:#5d4037;font-weight:bold;text-shadow:0 1px 0 #fff8}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.hud span{background:#2b1a12e8;border:2px solid #ffb74d;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:0 8px 18px #0006}
+#msg{color:#ffca28}
+.stage{position:relative;max-width:760px;margin:0 auto;border:6px solid #6d4c41;border-radius:28px;padding:26px 16px 20px;overflow:hidden;
+background:linear-gradient(#ffe0b2 0 58%,#8d6e63 58% 78%,#66bb6a 78% 100%);box-shadow:0 24px 48px #0007}
+.stage::before{content:"🌳        🚉        🌳";position:absolute;top:14px;left:0;right:0;font-size:38px;letter-spacing:34px}
+.track{position:relative;z-index:1;font-size:20px;letter-spacing:6px;font-weight:900;color:#3e2723}
+#train{position:relative;z-index:2;font-size:clamp(96px,22vw,150px);line-height:1.15;margin-top:42px;cursor:pointer;user-select:none;display:inline-block;filter:drop-shadow(0 16px 16px #0006);transition:transform .3s}
+#train:hover{transform:scale(1.05)}
+#train.running{animation:runBob .45s ease-in-out infinite}
+@keyframes runBob{0%,100%{transform:translate(-26px,0)}50%{transform:translate(26px,-8px)}}
+#train.horn{animation:hornShake .55s ease}
+@keyframes hornShake{0%,100%{transform:scale(1)}40%{transform:scale(1.16) rotate(-3deg)}}
+#train.brake{animation:brake .7s ease}
+@keyframes brake{0%{transform:translateX(52px)}60%{transform:translateX(-18px)}100%{transform:translateX(0)}}
+#bubble{display:inline-block;position:relative;z-index:3;background:#fff;color:#4e342e;border:3px solid #ffb74d;border-radius:18px;padding:11px 16px;font-weight:900;box-shadow:0 10px 22px #0005;max-width:92%}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#ffb74d}
+.train-name{margin-top:10px;color:#4e342e;font:bold 22px Georgia,serif;text-shadow:0 1px 0 #fff8;position:relative;z-index:2}
+.train-name input{width:180px;padding:8px 10px;border:2px solid #ffb74d;border-radius:999px;text-align:center;font-weight:900;color:#4e342e;outline:none}
+.station{margin-top:8px;font-weight:900;color:#fff;background:#2b1a12cc;display:inline-block;padding:7px 16px;border-radius:999px;position:relative;z-index:2}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:860px;margin:18px auto 0}
+.meter{background:#2b1a12e8;border:1px solid #ffb74d88;border-radius:16px;padding:13px 11px;box-shadow:0 12px 24px #0006}
+.meter b{display:block;margin-bottom:8px}
+.bar{height:13px;background:#000a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .45s}
+#fuelBar{background:linear-gradient(90deg,#ff9800,#ffca28)}
+#speedBar{background:linear-gradient(90deg,#ef5350,#ff8a80)}
+#happyBar{background:linear-gradient(90deg,#ec407a,#ff80ab)}
+#engineBar{background:linear-gradient(90deg,#66bb6a,#b2ff59)}
+.meter small{display:block;margin-top:7px;color:#ffe0b2;font-weight:bold}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px auto 0;max-width:920px}
+.action{border:3px solid #fff;background:linear-gradient(135deg,#ef6c00,#4e2c14);color:#fff;padding:14px 18px;border-radius:18px;font-weight:900;cursor:pointer;font-size:16px;box-shadow:0 10px 20px #0006;transition:.18s}
+.action:hover{transform:translateY(-4px) scale(1.04)}
+.action small{display:block;font-size:11px;margin-top:4px;color:#fff3e0}
+.action.green{background:linear-gradient(135deg,#43a047,#14532d)}
+.action.red{background:linear-gradient(135deg,#e53935,#7f0000)}
+.action.blue{background:linear-gradient(135deg,#29b6f6,#01579b)}
+.action.purple{background:linear-gradient(135deg,#8e24aa,#4a148c)}
+.action.pink{background:linear-gradient(135deg,#ec407a,#880e4f)}
+.action.teal{background:linear-gradient(135deg,#00897b,#004d40)}
+.track-box{max-width:860px;margin:22px auto 0;background:#2b1a12e8;border:2px solid #ffb74d88;border-radius:22px;padding:20px;box-shadow:0 18px 36px #0007}
+.track-box h2{font-family:Georgia,serif;color:#ffcc80}
+.track-box p{color:#ffe0b2;margin:8px 0 14px;font-size:14px}
+#trackArea{position:relative;height:230px;border-radius:18px;overflow:hidden;cursor:crosshair;border:3px solid #6d4c41;touch-action:none;
+background:linear-gradient(#a5d6a7 0 62%,#8d6e63 62% 100%)}
+#coin{position:absolute;font-size:54px;cursor:pointer;user-select:none;filter:drop-shadow(0 8px 8px #0008);transition:left .16s,top .16s;z-index:2}
+.track-line{position:absolute;left:0;right:0;bottom:26px;font-size:26px;letter-spacing:8px;color:#3e2723;font-weight:900}
+.level{max-width:640px;margin:20px auto 0;background:#000a;border:1px solid #ffb74d88;border-radius:16px;padding:15px}
+.level .bar{margin-top:10px}
+#xpBar{background:linear-gradient(90deg,#ffb74d,#ffca28)}
+.seo{max-width:820px;margin:30px auto 0;background:#2b1a12d9;border:1px solid #ffb74d55;border-radius:18px;padding:24px;text-align:left}
+.seo h2{color:#ffcc80;font-family:Georgia,serif;margin-bottom:10px}
+.seo p{color:#ffe0b2;font:14px/1.8 Georgia,serif}
+.float{position:fixed;z-index:20;font-size:30px;font-weight:900;pointer-events:none;text-shadow:0 3px 8px #000;animation:floatUp 1.15s ease forwards}
+@keyframes floatUp{to{transform:translateY(-95px) scale(1.3);opacity:0}}
+@media(max-width:680px){.meters{grid-template-columns:repeat(2,1fr)}.tree{font-size:50px}.action{padding:12px 14px;font-size:14px}.stage::before{font-size:28px;letter-spacing:16px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="sun">☀️</div>
+<div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
+<div class="signal">🚦</div>
+<div class="tree t1">🌳</div><div class="tree t2">🌴</div>
+</div>
+
+<div class="wrap">
+<a class="back" href="index.html">⬅ Simulation Games</a>
+<h1>🚂 Train Simulator</h1>
+<p class="sub">Start ▶️ • Horn 📣 • Speed 🚀 • Station 🚉 • Brake 🛑 • Passengers 👥</p>
+
+<div class="hud">
+<span>🪙 Coins: <b id="coins">200</b></span>
+<span>⭐ Loco Pilot Level: <b id="level">1</b></span>
+<span>👥 Passengers: <b id="passengers">0</b></span>
+<span>🚉 Stations: <b id="stations">0</b></span>
+<span id="msg">Pehle Start Train karo ▶️</span>
+</div>
+
+<div class="stage">
+<div><span id="bubble">Chai garam! Train ready hai 🚂☕</span></div>
+<div id="train" title="Tap train for horn">🚂</div>
+<div class="track">╬═╬═╬═╬═╬═╬═╬</div>
+<div class="train-name">🚂 Train: <input id="trainName" value="PJ Express" maxlength="16"></div>
+<div><span class="station" id="stationName">🚉 Station: Mumbai Central</span></div>
+</div>
+
+<div class="meters">
+<div class="meter"><b>⛽ Fuel / Coal</b><div class="bar"><i id="fuelBar"></i></div><small id="fuelText"></small></div>
+<div class="meter"><b>🚀 Speed</b><div class="bar"><i id="speedBar"></i></div><small id="speedText"></small></div>
+<div class="meter"><b>😊 Passenger Happy</b><div class="bar"><i id="happyBar"></i></div><small id="happyText"></small></div>
+<div class="meter"><b>🔧 Engine Health</b><div class="bar"><i id="engineBar"></i></div><small id="engineText"></small></div>
+</div>
+
+<div class="actions">
+<button class="action green" onclick="startTrain(event)">▶️ START TRAIN<small>Fuel -12 • Passengers onboard</small></button>
+<button class="action red" onclick="stopStation(event)">🚉 STOP AT STATION<small>Ticket se paisa milega</small></button>
+<button class="action purple" onclick="speedUp(event)">🚀 Speed Up<small>Speed +25 • Fuel -8</small></button>
+<button class="action blue" onclick="horn(event)">📣 HORN BAJAO<small>Happy +8 • +5 🪙</small></button>
+<button class="action pink" onclick="serveChai(event)">☕ Chai Serve<small>-30 🪙 • Happy +25</small></button>
+<button class="action teal" onclick="repair(event)">🔧 Repair + Fuel<small>-70 🪙 • Sirf station pe</small></button>
+</div>
+
+<div class="track-box">
+<h2>🪙 Collect Coins On Track Game</h2>
+<p>Tap / click coins, stars and gifts on track! Har coin = <b>+25 coins</b> 🪙<br>⚠️ Train ruki hogi to coin nahi milega, pehle Start Train karo!</p>
+<div id="trackArea">
+<div class="track-line">╬═╬═╬═╬═╬═╬═╬═╬</div>
+<div id="coin">🪙</div>
+</div>
+</div>
+
+<div class="level">
+<b>⭐ Loco Pilot Level Progress</b>
+<div class="bar"><i id="xpBar"></i></div>
+<p id="xpText" style="margin-top:8px;font-size:13px">0 / 100 XP</p>
+</div>
+
+<section class="seo">
+<h2>Free Train Simulator &amp; Railway Driving Game</h2>
+<p>Play the best free train simulator online. Become a loco pilot, start your train, blow horn, speed up, stop at stations like Mumbai, Delhi, Jaipur and Kolkata, serve chai to passengers, collect coins on track and earn money. Works on mobile and desktop with no download.</p>
+</section>
+</div>
+
+<script>
+let coins=200,level=1,xp=0,passengers=0,stationsDone=0,stationIndex=0,trackCoins=0;
+let fuel=80,speed=0,happy=65,engine=85,running=false;
+const STATIONS=["Mumbai Central","Pune Junction","Nashik Road","Bhusawal","Jalgaon","Surat","Vadodara","Ahmedabad","Jaipur","Delhi","Agra","Lucknow","Patna","Kolkata","Chennai","Bengaluru","Hyderabad","Nagpur","Indore","Goa"];
+const train=document.getElementById("train"),bubble=document.getElementById("bubble"),
+msg=document.getElementById("msg"),coin=document.getElementById("coin"),
+trackArea=document.getElementById("trackArea");
+const clamp=v=>Math.max(0,Math.min(100,v));
+const name=()=>document.getElementById("trainName").value.trim()||"PJ Express";
+const ITEMS=["🪙","⭐","🎁","💎","🌟"];
+function setMsg(t){msg.textContent=t}
+function say(t){bubble.textContent=t}
+function update(){
+fuel=clamp(fuel);speed=clamp(speed);happy=clamp(happy);engine=clamp(engine);
+train.classList.toggle("running",running);
+document.getElementById("coins").textContent=coins;
+document.getElementById("level").textContent=level;
+document.getElementById("passengers").textContent=passengers;
+document.getElementById("stations").textContent=stationsDone;
+document.getElementById("stationName").textContent="🚉 "+(running?"Next Station: ":"Station: ")+STATIONS[stationIndex%STATIONS.length];
+[["fuel",fuel],["speed",speed],["happy",happy],["engine",engine]].forEach(([id,v])=>{
+document.getElementById(id+"Bar").style.width=v+"%";
+document.getElementById(id+"Text").textContent=Math.round(v)+"%";});
+const need=level*100;
+document.getElementById("xpBar").style.width=Math.min(100,xp/need*100)+"%";
+document.getElementById("xpText").textContent=xp+" / "+need+" XP";
+}
+function addXP(a){xp+=a;const need=level*100;
+if(xp>=need){xp-=need;level++;coins+=150;say("⭐ LEVEL UP! Loco Pilot Level "+level+" 🚂");setMsg("⭐ Level "+level+"! Bonus +150 coins");}}
+function floatIcon(x,y,t){const el=document.createElement("div");el.className="float";el.textContent=t;el.style.left=x+"px";el.style.top=y+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1180);}
+function animate(c){train.classList.remove("horn","brake");void train.offsetWidth;train.classList.add(c);}
+train.onclick=e=>horn(e);
+function horn(e){
+happy+=8;coins+=5;addXP(6);animate("horn");
+floatIcon(e.clientX,e.clientY,"📣 POOO!");
+say("POOO POOO! Horn bajao 📣🚂");
+setMsg("📣 Horn done! Happy +8, +5 coins");update();
+}
+function startTrain(e){
+if(running){say("Train chal rahi hai 🚂💨");return}
+if(fuel<12){say("Fuel kam hai 🥺 Repair + Fuel karo");setMsg("⛽ Fuel low! Repair dabao");return}
+if(engine<15){say("Engine kharab hai 🔧 Repair karo");return}
+running=true;fuel-=12;speed=45;
+passengers=60+Math.floor(Math.random()*140);
+happy=65;addXP(16);
+floatIcon(e.clientX,e.clientY,"▶️");
+say("Chalo chalo! "+passengers+" passengers onboard 👥🚂");
+setMsg("🚂 Train running! Next: "+STATIONS[(stationIndex+1)%STATIONS.length]);update();
+}
+function stopStation(e){
+if(!running){say("Train ruki hui hai 🚉");return}
+stationIndex++;stationsDone++;
+const earn=Math.round(passengers*0.9)+Math.round(happy/2)+trackCoins*5;
+running=false;speed=0;coins+=earn;addXP(20);animate("brake");
+floatIcon(e.clientX,e.clientY,"+"+earn+" 🪙");
+say(STATIONS[stationIndex%STATIONS.length]+" aa gaya! 🚉🙏");
+setMsg("🚉 Station reached! Ticket +"+earn+" coins");
+passengers=0;trackCoins=0;update();
+}
+function speedUp(e){
+if(!running){say("Pehle Start Train karo ▶️");return}
+if(fuel<8){say("Fuel kam hai 🥺 Station pe roko");return}
+speed+=25;fuel-=8;engine-=6;happy+=5;addXP(13);
+floatIcon(e.clientX,e.clientY,"🚀");
+say("Full speed! Hawa se baatein 💨🚂");
+setMsg("🚀 Speed +25, Fuel -8, Engine -6");update();
+}
+function serveChai(e){
+if(!running){say("Chalti train me chai milegi ☕");return}
+if(coins<30){setMsg("❌ Need 30 coins! Track coins collect karo 🪙");return}
+coins-=30;happy+=25;addXP(12);animate("horn");
+floatIcon(e.clientX,e.clientY,"☕");
+say("Chai garam chai! Passengers khush 😋☕");
+setMsg("☕ Chai served! Happy +25");update();
+}
+function repair(e){
+if(running){say("Chalti train repair nahi hoti 😅 Station pe roko");return}
+if(coins<70){setMsg("❌ Need 70 coins! Station complete karo 🚉");return}
+coins-=70;fuel=100;engine=100;addXP(11);animate("brake");
+floatIcon(e.clientX,e.clientY,"🔧");
+say("Engine new jaisa! Fuel full 🔧🚂");
+setMsg("🔧 Repair done! Fuel + Engine 100%");update();
+}
+function moveCoin(){
+coin.textContent=ITEMS[Math.floor(Math.random()*ITEMS.length)];
+const maxX=trackArea.clientWidth-75,maxY=trackArea.clientHeight-95;
+coin.style.left=Math.random()*Math.max(10,maxX)+"px";
+coin.style.top=Math.random()*Math.max(10,maxY)+"px";
+}
+coin.onclick=e=>{
+e.stopPropagation();
+if(!running){say("Ruki train se coin nahi milega 😅 Start karo");setMsg("▶️ Pehle Start Train, fir coins 🪙");moveCoin();return}
+trackCoins++;coins+=25;happy+=4;fuel-=2;
+addXP(13);floatIcon(e.clientX,e.clientY,"+25 🪙");
+say("Coin mila track pe! 🪙🚂");setMsg("🪙 Track coin +25 coins");
+moveCoin();update();
+};
+trackArea.onclick=()=>{setMsg("❌ Coin miss! Tap fast 🪙");moveCoin();};
+setInterval(moveCoin,1250);moveCoin();
+setInterval(()=>{
+if(running){
+fuel-=3;engine-=2;happy-=2;
+if(fuel<=0){fuel=0;say("⚠️ Fuel khatam! Station pe roko 🚉");setMsg("⚠️ Fuel 0! Turant STOP dabao");}
+else if(engine<20)say("Engine garam hai 🔥 Speed kam karo");
+else if(happy<30)say("Passengers ko chai chahiye ☕");
+}
+update();
+},5000);
+document.getElementById("trainName").addEventListener("input",()=>say(name()+" ready hai 🚂"));
+update();
+</script>
+</body>
+</html>

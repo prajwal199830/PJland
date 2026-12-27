@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truck Driver Simulator - Free Truck Driving Game Online | Rise2King</title>
+<meta name="description" content="Play Truck Driver Simulator free online. Drive truck, load goods, deliver cargo to cities, blow horn, refuel diesel, collect coins on highway and become best truck driver. Best free truck simulator and truck driving game, no download.">
+<meta name="keywords" content="truck simulator, truck game, truck games online, free truck game, truck driving game, truck driver simulator, cargo truck game, highway truck game, indian truck game, delivery truck game, rise2king truck">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Truck Driver Simulator - Play Free Truck Driving Game">
+<meta property="og:description" content="Drive truck, load karo, city me delivery karo, horn bajao. No download.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Arial,sans-serif;color:#fff;text-align:center;padding:16px 14px 70px;overflow-x:hidden;
+background:linear-gradient(#ffcc80 0%,#ffb74d 28%,#90caf9 62%,#455a64 100%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;right:6%;top:5%;font-size:60px;animation:spin 16s linear infinite;filter:drop-shadow(0 0 24px #ff9800)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;font-size:50px;opacity:.9;animation:drift 28s linear infinite}
+.cloud.c1{top:8%;left:-90px}.cloud.c2{top:20%;left:-90px;animation-delay:11s;font-size:38px}
+@keyframes drift{to{transform:translateX(125vw)}}
+.dhaba{position:absolute;bottom:5%;font-size:80px;filter:drop-shadow(0 12px 14px #0006)}
+.dhaba.d1{left:3%}.dhaba.d2{right:3%}
+.wrap{width:min(980px,100%);margin:0 auto;position:relative;z-index:1}
+a.back{color:#bf360c;font-weight:900;text-decoration:none;background:#fffb;padding:9px 16px;border-radius:999px;display:inline-block}
+h1{font:bold clamp(32px,6vw,54px) Georgia,serif;color:#bf360c;margin:16px 0 6px;text-shadow:0 3px 0 #fff9,0 8px 20px #0004}
+.sub{color:#5d4037;font-weight:bold;text-shadow:0 1px 0 #fff8}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.hud span{background:#263238e8;border:2px solid #ffb74d;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:0 8px 18px #0006}
+#msg{color:#ffca28}
+.stage{position:relative;max-width:760px;margin:0 auto;border:6px solid #bf360c;border-radius:28px;padding:26px 16px 20px;overflow:hidden;
+background:linear-gradient(#ffe0b2 0 56%,#90caf9 56% 70%,#37474f 70% 88%,#66bb6a 88% 100%);box-shadow:0 24px 48px #0007}
+.stage::before{content:"🏪        🛣️        🌳";position:absolute;top:14px;left:0;right:0;font-size:38px;letter-spacing:34px}
+.road{position:relative;z-index:1;font-size:20px;letter-spacing:8px;font-weight:900;color:#fff;text-shadow:0 2px 4px #0008}
+#truck{position:relative;z-index:2;font-size:clamp(110px,24vw,168px);line-height:1.15;margin-top:42px;cursor:pointer;user-select:none;display:inline-block;filter:drop-shadow(0 16px 16px #0006);transition:transform .3s}
+#truck:hover{transform:scale(1.05)}
+#truck.driving{animation:driveBob .4s ease-in-out infinite}
+@keyframes driveBob{0%,100%{transform:translate(-28px,0)}50%{transform:translate(28px,-7px)}}
+#truck.horn{animation:hornShake .55s ease}
+@keyframes hornShake{0%,100%{transform:scale(1)}40%{transform:scale(1.16) rotate(-3deg)}}
+#truck.brake{animation:brake .7s ease}
+@keyframes brake{0%{transform:translateX(54px)}60%{transform:translateX(-18px)}100%{transform:translateX(0)}}
+#bubble{display:inline-block;position:relative;z-index:3;background:#fff;color:#bf360c;border:3px solid #ffb74d;border-radius:18px;padding:11px 16px;font-weight:900;box-shadow:0 10px 22px #0005;max-width:92%}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#ffb74d}
+.truck-name{margin-top:10px;color:#bf360c;font:bold 22px Georgia,serif;text-shadow:0 1px 0 #fff8;position:relative;z-index:2}
+.truck-name input{width:180px;padding:8px 10px;border:2px solid #ffb74d;border-radius:999px;text-align:center;font-weight:900;color:#bf360c;outline:none}
+.route{margin-top:8px;font-weight:900;color:#fff;background:#263238cc;display:inline-block;padding:7px 16px;border-radius:999px;position:relative;z-index:2}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:860px;margin:18px auto 0}
+.meter{background:#263238e8;border:1px solid #ffb74d88;border-radius:16px;padding:13px 11px;box-shadow:0 12px 24px #0006}
+.meter b{display:block;margin-bottom:8px}
+.bar{height:13px;background:#000a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .45s}
+#dieselBar{background:linear-gradient(90deg,#ff9800,#ffca28)}
+#speedBar{background:linear-gradient(90deg,#ef5350,#ff8a80)}
+#loadBar{background:linear-gradient(90deg,#8d6e63,#d7ccc8)}
+#truckHealthBar{background:linear-gradient(90deg,#66bb6a,#b2ff59)}
+.meter small{display:block;margin-top:7px;color:#ffe0b2;font-weight:bold}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px auto 0;max-width:920px}
+.action{border:3px solid #fff;background:linear-gradient(135deg,#ef6c00,#4e2c14);color:#fff;padding:14px 18px;border-radius:18px;font-weight:900;cursor:pointer;font-size:16px;box-shadow:0 10px 20px #0006;transition:.18s}
+.action:hover{transform:translateY(-4px) scale(1.04)}
+.action small{display:block;font-size:11px;margin-top:4px;color:#fff3e0}
+.action.green{background:linear-gradient(135deg,#43a047,#14532d)}
+.action.red{background:linear-gradient(135deg,#e53935,#7f0000)}
+.action.blue{background:linear-gradient(135deg,#29b6f6,#01579b)}
+.action.purple{background:linear-gradient(135deg,#8e24aa,#4a148c)}
+.action.brown{background:linear-gradient(135deg,#8d6e63,#3e2723)}
+.action.teal{background:linear-gradient(135deg,#00897b,#004d40)}
+.road-box{max-width:860px;margin:22px auto 0;background:#263238e8;border:2px solid #ffb74d88;border-radius:22px;padding:20px;box-shadow:0 18px 36px #0007}
+.road-box h2{font-family:Georgia,serif;color:#ffcc80}
+.road-box p{color:#ffe0b2;margin:8px 0 14px;font-size:14px}
+#roadArea{position:relative;height:230px;border-radius:18px;overflow:hidden;cursor:crosshair;border:3px solid #bf360c;touch-action:none;
+background:linear-gradient(#a5d6a7 0 58%,#37474f 58% 100%)}
+#coin{position:absolute;font-size:54px;cursor:pointer;user-select:none;filter:drop-shadow(0 8px 8px #0008);transition:left .16s,top .16s;z-index:2}
+.road-line{position:absolute;left:0;right:0;bottom:38px;font-size:26px;letter-spacing:14px;color:#fff;font-weight:900}
+.level{max-width:640px;margin:20px auto 0;background:#000a;border:1px solid #ffb74d88;border-radius:16px;padding:15px}
+.level .bar{margin-top:10px}
+#xpBar{background:linear-gradient(90deg,#ffb74d,#ffca28)}
+.seo{max-width:820px;margin:30px auto 0;background:#263238d9;border:1px solid #ffb74d55;border-radius:18px;padding:24px;text-align:left}
+.seo h2{color:#ffcc80;font-family:Georgia,serif;margin-bottom:10px}
+.seo p{color:#ffe0b2;font:14px/1.8 Georgia,serif}
+.float{position:fixed;z-index:20;font-size:30px;font-weight:900;pointer-events:none;text-shadow:0 3px 8px #000;animation:floatUp 1.15s ease forwards}
+@keyframes floatUp{to{transform:translateY(-95px) scale(1.3);opacity:0}}
+@media(max-width:680px){.meters{grid-template-columns:repeat(2,1fr)}.dhaba{font-size:50px}.action{padding:12px 14px;font-size:14px}.stage::before{font-size:28px;letter-spacing:16px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="sun">☀️</div>
+<div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
+<div class="dhaba d1">🏪</div><div class="dhaba d2">⛽</div>
+</div>
+
+<div class="wrap">
+<a class="back" href="index.html">⬅ Simulation Games</a>
+<h1>🚛 Truck Driver Simulator</h1>
+<p class="sub">Load 📦 • Drive 🛣️ • Horn 📣 • Delivery 🏙️ • Diesel ⛽ • Dhaba 🍛</p>
+
+<div class="hud">
+<span>🪙 Coins: <b id="coins">200</b></span>
+<span>⭐ Driver Level: <b id="level">1</b></span>
+<span>📦 Load: <b id="loadKg">0</b> kg</span>
+<span>🏙️ Deliveries: <b id="deliveries">0</b></span>
+<span id="msg">Pehle Load Karo 📦 fir Drive</span>
+</div>
+
+<div class="stage">
+<div><span id="bubble">Horn OK Please! Truck ready hai 🚛📣</span></div>
+<div id="truck" title="Tap truck for horn">🚛</div>
+<div class="road">- - - - HIGHWAY - - - -</div>
+<div class="truck-name">🚛 Truck: <input id="truckName" value="PJ Transport" maxlength="16"></div>
+<div><span class="route" id="routeName">🛣️ Route: Jalgaon ➜ Mumbai</span></div>
+</div>
+
+<div class="meters">
+<div class="meter"><b>⛽ Diesel</b><div class="bar"><i id="dieselBar"></i></div><small id="dieselText"></small></div>
+<div class="meter"><b>🚀 Speed</b><div class="bar"><i id="speedBar"></i></div><small id="speedText"></small></div>
+<div class="meter"><b>📦 Load Full</b><div class="bar"><i id="loadBar"></i></div><small id="loadText"></small></div>
+<div class="meter"><b>🔧 Truck Health</b><div class="bar"><i id="truckHealthBar"></i></div><small id="truckHealthText"></small></div>
+</div>
+
+<div class="actions">
+<button class="action brown" onclick="loadGoods(event)">📦 LOAD KARO<small>Maal bharo, zyada load = zyada paisa</small></button>
+<button class="action green" onclick="startDrive(event)">▶️ DRIVE START<small>Diesel -14 • Highway pe niklo</small></button>
+<button class="action red" onclick="deliver(event)">🏙️ DELIVERY KARO<small>Load ke hisaab se paisa milega</small></button>
+<button class="action purple" onclick="speedUp(event)">🚀 Speed Up<small>Speed +25 • Diesel -9</small></button>
+<button class="action blue" onclick="horn(event)">📣 HORN BAJAO<small>+5 🪙 • POOO POOO</small></button>
+<button class="action teal" onclick="dhabaStop(event)">🍛 Dhaba + Diesel<small>-70 🪙 • Sirf ruke hue pe</small></button>
+</div>
+
+<div class="road-box">
+<h2>🪙 Collect Coins On Highway Game</h2>
+<p>Tap / click coins, stars and gifts on highway! Har coin = <b>+25 coins</b> 🪙<br>⚠️ Truck ruka hoga to coin nahi milega, pehle Drive Start karo!</p>
+<div id="roadArea">
+<div class="road-line">- - - - - - - -</div>
+<div id="coin">🪙</div>
+</div>
+</div>
+
+<div class="level">
+<b>⭐ Truck Driver Level Progress</b>
+<div class="bar"><i id="xpBar"></i></div>
+<p id="xpText" style="margin-top:8px;font-size:13px">0 / 100 XP</p>
+</div>
+
+<section class="seo">
+<h2>Free Truck Driver Simulator &amp; Truck Driving Game</h2>
+<p>Play the best free truck simulator online. Become a truck driver, load goods, drive on highway from Jalgaon to Mumbai, Pune, Delhi, Surat and many cities, blow horn, stop at dhaba, refuel diesel, collect coins and deliver cargo to earn money. Works on mobile and desktop with no download.</p>
+</section>
+</div>
+
+<script>
+let coins=200,level=1,xp=0,loadKg=0,deliveries=0,routeIndex=0,roadCoins=0;
+let diesel=80,speed=0,load=0,truckHealth=85,driving=false;
+const ROUTES=[["Jalgaon","Mumbai"],["Mumbai","Pune"],["Pune","Nashik"],["Nashik","Surat"],["Surat","Ahmedabad"],["Ahmedabad","Jaipur"],["Jaipur","Delhi"],["Delhi","Agra"],["Agra","Lucknow"],["Lucknow","Patna"],["Patna","Kolkata"],["Kolkata","Chennai"],["Chennai","Bengaluru"],["Bengaluru","Hyderabad"],["Hyderabad","Nagpur"],["Nagpur","Indore"],["Indore","Bhopal"],["Bhopal","Jalgaon"]];
+const GOODS=["🍌 Kela","🧅 Pyaaz","🥔 Aalu","🌾 Gehu","🍚 Chawal","🧱 Cement","📦 Parcel","🍎 Seb"];
+const truck=document.getElementById("truck"),bubble=document.getElementById("bubble"),
+msg=document.getElementById("msg"),coin=document.getElementById("coin"),
+roadArea=document.getElementById("roadArea");
+const clamp=v=>Math.max(0,Math.min(100,v));
+const name=()=>document.getElementById("truckName").value.trim()||"PJ Transport";
+const ITEMS=["🪙","⭐","🎁","💎","🌟"];
+function setMsg(t){msg.textContent=t}
+function say(t){bubble.textContent=t}
+function update(){
+diesel=clamp(diesel);speed=clamp(speed);load=clamp(load);truckHealth=clamp(truckHealth);
+truck.classList.toggle("driving",driving);
+document.getElementById("coins").textContent=coins;
+document.getElementById("level").textContent=level;
+document.getElementById("loadKg").textContent=loadKg;
+document.getElementById("deliveries").textContent=deliveries;
+const r=ROUTES[routeIndex%ROUTES.length];
+document.getElementById("routeName").textContent="🛣️ Route: "+r[0]+" ➜ "+r[1];
+[["diesel",diesel],["speed",speed],["load",load],["truckHealth",truckHealth]].forEach(([id,v])=>{
+document.getElementById(id+"Bar").style.width=v+"%";
+document.getElementById(id+"Text").textContent=Math.round(v)+"%";});
+const need=level*100;
+document.getElementById("xpBar").style.width=Math.min(100,xp/need*100)+"%";
+document.getElementById("xpText").textContent=xp+" / "+need+" XP";
+}
+function addXP(a){xp+=a;const need=level*100;
+if(xp>=need){xp-=need;level++;coins+=150;say("⭐ LEVEL UP! Driver Level "+level+" 🚛");setMsg("⭐ Level "+level+"! Bonus +150 coins");}}
+function floatIcon(x,y,t){const el=document.createElement("div");el.className="float";el.textContent=t;el.style.left=x+"px";el.style.top=y+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1180);}
+function animate(c){truck.classList.remove("horn","brake");void truck.offsetWidth;truck.classList.add(c);}
+truck.onclick=e=>horn(e);
+function horn(e){
+coins+=5;addXP(6);animate("horn");
+floatIcon(e.clientX,e.clientY,"📣 POOO!");
+say("POOO POOO! Side hato 📣🚛");
+setMsg("📣 Horn done! +5 coins");update();
+}
+function loadGoods(e){
+if(driving){say("Chalte truck me load nahi hota 😅");return}
+if(load>=100){say("Truck full hai 📦 Drive karo");return}
+const kg=500+Math.floor(Math.random()*1000);
+loadKg+=kg;load+=34;addXP(12);animate("brake");
+const good=GOODS[Math.floor(Math.random()*GOODS.length)];
+floatIcon(e.clientX,e.clientY,"📦 +"+kg+"kg");
+say(good+" load ho gaya! "+loadKg+" kg total 📦");
+setMsg("📦 Load +"+kg+" kg ("+good+")");update();
+}
+function startDrive(e){
+if(driving){say("Truck chal raha hai 🚛💨");return}
+if(loadKg<=0){say("Khali truck? Pehle Load Karo 📦");setMsg("📦 Pehle LOAD KARO, fir drive");return}
+if(diesel<14){say("Diesel kam hai 🥺 Dhaba pe roko");setMsg("⛽ Diesel low! Dhaba + Diesel dabao");return}
+if(truckHealth<15){say("Truck kharab hai 🔧 Dhaba pe repair karo");return}
+driving=true;diesel-=14;speed=50;addXP(16);
+const r=ROUTES[routeIndex%ROUTES.length];
+floatIcon(e.clientX,e.clientY,"▶️");
+say(r[0]+" se "+r[1]+" chal diye 🛣️🚛");
+setMsg("🚛 Driving! Highway coins collect karo 🪙");update();
+}
+function deliver(e){
+if(!driving){say("Truck ruka hai, pehle Drive karo ▶️");return}
+const r=ROUTES[routeIndex%ROUTES.length];
+const earn=Math.round(loadKg/8)+Math.round(load)+roadCoins*5;
+driving=false;speed=0;deliveries++;routeIndex++;
+coins+=earn;addXP(22);animate("brake");
+floatIcon(e.clientX,e.clientY,"+"+earn+" 🪙");
+say(r[1]+" delivery done! Paisa mil gaya 💰🏙️");
+setMsg("🏙️ Delivery complete! +"+earn+" coins");
+loadKg=0;load=0;roadCoins=0;update();
+}
+function speedUp(e){
+if(!driving){say("Pehle Drive Start karo ▶️");return}
+if(diesel<9){say("Diesel kam hai 🥺 Delivery karo jaldi");return}
+speed+=25;diesel-=9;truckHealth-=6;addXP(13);
+floatIcon(e.clientX,e.clientY,"🚀");
+say("Full speed highway pe 💨🚛");
+setMsg("🚀 Speed +25, Diesel -9, Health -6");update();
+}
+function dhabaStop(e){
+if(driving){say("Chalte truck me dhaba nahi 😅 Delivery karo pehle");return}
+if(coins<70){setMsg("❌ Need 70 coins! Delivery complete karo 🏙️");return}
+coins-=70;diesel=100;truckHealth=100;addXP(11);animate("brake");
+floatIcon(e.clientX,e.clientY,"🍛");
+say("Dhaba khana + diesel full 🍛⛽");
+setMsg("🍛 Dhaba stop done! Diesel + Health 100%");update();
+}
+function moveCoin(){
+coin.textContent=ITEMS[Math.floor(Math.random()*ITEMS.length)];
+const maxX=roadArea.clientWidth-75,maxY=roadArea.clientHeight-95;
+coin.style.left=Math.random()*Math.max(10,maxX)+"px";
+coin.style.top=Math.random()*Math.max(10,maxY)+"px";
+}
+coin.onclick=e=>{
+e.stopPropagation();
+if(!driving){say("Ruke truck se coin nahi milega 😅 Drive karo");setMsg("▶️ Pehle Drive Start, fir coins 🪙");moveCoin();return}
+roadCoins++;coins+=25;diesel-=2;
+addXP(13);floatIcon(e.clientX,e.clientY,"+25 🪙");
+say("Highway coin mila! 🪙🚛");setMsg("🪙 Highway coin +25 coins");
+moveCoin();update();
+};
+roadArea.onclick=()=>{setMsg("❌ Coin miss! Tap fast 🪙");moveCoin();};
+setInterval(moveCoin,1250);moveCoin();
+setInterval(()=>{
+if(driving){
+diesel-=3;truckHealth-=2;
+if(diesel<=0){diesel=0;say("⚠️ Diesel khatam! Delivery karo 🏙️");setMsg("⚠️ Diesel 0! Turant DELIVERY dabao");}
+else if(truckHealth<20)say("Truck garam hai 🔥 Speed kam karo");
+else if(diesel<20)say("Diesel kam hai 🥺⛽");
+}
+update();
+},5000);
+document.getElementById("truckName").addEventListener("input",()=>say(name()+" ready hai 🚛"));
+update();
+</script>
+</body>
+</html>

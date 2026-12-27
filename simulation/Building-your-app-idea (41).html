@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Simulator - Free Airplane Pilot Game Online | Rise2King</title>
+<meta name="description" content="Play Flight Simulator free online. Fly airplane, take off, land safely, carry passengers, collect stars in sky, refuel and become best pilot. Best free flight simulator and airplane game, no download.">
+<meta name="keywords" content="flight simulator, flight game, airplane game, pilot simulator, plane game online, free flight simulator, airplane simulator, flying game, plane landing game, airport game, rise2king flight">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Flight Simulator - Play Free Airplane Pilot Game">
+<meta property="og:description" content="Take off, fly, collect stars, land safely. No download.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Arial,sans-serif;color:#fff;text-align:center;padding:16px 14px 70px;overflow-x:hidden;
+background:linear-gradient(#4fc3f7 0%,#81d4fa 34%,#e1f5fe 68%,#a5d6a7 100%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;right:6%;top:5%;font-size:60px;animation:spin 16s linear infinite;filter:drop-shadow(0 0 24px #ffca28)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;font-size:52px;opacity:.95;animation:drift 24s linear infinite}
+.cloud.c1{top:8%;left:-90px}.cloud.c2{top:22%;left:-90px;animation-delay:8s;font-size:40px}
+.cloud.c3{top:40%;left:-90px;animation-delay:15s;font-size:34px}
+@keyframes drift{to{transform:translateX(125vw)}}
+.bird{position:absolute;font-size:26px;animation:drift 20s linear infinite}
+.bird.b1{top:16%;left:-60px}.bird.b2{top:30%;left:-60px;animation-delay:9s}
+.tower{position:absolute;left:3%;bottom:5%;font-size:82px;filter:drop-shadow(0 12px 14px #0006)}
+.mountain{position:absolute;right:3%;bottom:5%;font-size:78px;filter:drop-shadow(0 12px 14px #0006)}
+.wrap{width:min(980px,100%);margin:0 auto;position:relative;z-index:1}
+a.back{color:#01579b;font-weight:900;text-decoration:none;background:#fffb;padding:9px 16px;border-radius:999px;display:inline-block}
+h1{font:bold clamp(32px,6vw,54px) Georgia,serif;color:#01579b;margin:16px 0 6px;text-shadow:0 3px 0 #fff9,0 8px 20px #0004}
+.sub{color:#15406b;font-weight:bold;text-shadow:0 1px 0 #fff8}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.hud span{background:#06283de8;border:2px solid #4fc3f7;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:0 8px 18px #0006}
+#msg{color:#ffca28}
+.stage{position:relative;max-width:760px;margin:0 auto;border:6px solid #0277bd;border-radius:28px;padding:26px 16px 20px;overflow:hidden;
+background:linear-gradient(#81d4fa 0 62%,#78909c 62% 82%,#66bb6a 82% 100%);box-shadow:0 24px 48px #0007}
+.stage::before{content:"☁️        ☁️        ☁️";position:absolute;top:14px;left:0;right:0;font-size:38px;letter-spacing:34px}
+.runway{position:relative;z-index:1;font-size:22px;letter-spacing:8px;font-weight:900;color:#fff;text-shadow:0 2px 4px #0008}
+#plane{position:relative;z-index:2;font-size:clamp(110px,24vw,168px);line-height:1.15;margin-top:40px;cursor:pointer;user-select:none;display:inline-block;filter:drop-shadow(0 16px 16px #0006);transition:transform .4s}
+#plane:hover{transform:scale(1.05)}
+#plane.flying{animation:flyBob 2.2s ease-in-out infinite}
+@keyframes flyBob{0%,100%{transform:translateY(-46px) rotate(-3deg)}50%{transform:translateY(-78px) rotate(3deg)}}
+#plane.takeoff{animation:takeoff 1s ease}
+@keyframes takeoff{0%{transform:translate(-70px,0)}55%{transform:translate(40px,-78px) rotate(-10deg)}100%{transform:translateY(-56px)}}
+#plane.landing{animation:landing 1s ease}
+@keyframes landing{0%{transform:translateY(-66px)}55%{transform:translate(36px,-14px) rotate(6deg)}100%{transform:translateY(0)}}
+#plane.shake{animation:shake .55s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-14px)}50%{transform:translateX(14px)}75%{transform:translateX(-10px)}}
+#bubble{display:inline-block;position:relative;z-index:3;background:#fff;color:#01579b;border:3px solid #4fc3f7;border-radius:18px;padding:11px 16px;font-weight:900;box-shadow:0 10px 22px #0005;max-width:92%}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#4fc3f7}
+.plane-name{margin-top:10px;color:#01579b;font:bold 22px Georgia,serif;text-shadow:0 1px 0 #fff8;position:relative;z-index:2}
+.plane-name input{width:170px;padding:8px 10px;border:2px solid #4fc3f7;border-radius:999px;text-align:center;font-weight:900;color:#01579b;outline:none}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:860px;margin:18px auto 0}
+.meter{background:#06283de8;border:1px solid #4fc3f788;border-radius:16px;padding:13px 11px;box-shadow:0 12px 24px #0006}
+.meter b{display:block;margin-bottom:8px}
+.bar{height:13px;background:#000a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .45s}
+#fuelBar{background:linear-gradient(90deg,#ff9800,#ffca28)}
+#speedBar{background:linear-gradient(90deg,#ef5350,#ff8a80)}
+#heightBar{background:linear-gradient(90deg,#42a5f5,#90caf9)}
+#happyBar{background:linear-gradient(90deg,#ec407a,#ff80ab)}
+.meter small{display:block;margin-top:7px;color:#bbdefb;font-weight:bold}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px auto 0;max-width:920px}
+.action{border:3px solid #fff;background:linear-gradient(135deg,#0288d1,#06283d);color:#fff;padding:14px 18px;border-radius:18px;font-weight:900;cursor:pointer;font-size:16px;box-shadow:0 10px 20px #0006;transition:.18s}
+.action:hover{transform:translateY(-4px) scale(1.04)}
+.action small{display:block;font-size:11px;margin-top:4px;color:#e1f5fe}
+.action.green{background:linear-gradient(135deg,#43a047,#14532d)}
+.action.red{background:linear-gradient(135deg,#e53935,#7f0000)}
+.action.orange{background:linear-gradient(135deg,#fb8c00,#bf360c)}
+.action.purple{background:linear-gradient(135deg,#8e24aa,#4a148c)}
+.action.pink{background:linear-gradient(135deg,#ec407a,#880e4f)}
+.action.teal{background:linear-gradient(135deg,#00897b,#004d40)}
+.sky-box{max-width:860px;margin:22px auto 0;background:#06283de8;border:2px solid #4fc3f788;border-radius:22px;padding:20px;box-shadow:0 18px 36px #0007}
+.sky-box h2{font-family:Georgia,serif;color:#81d4fa}
+.sky-box p{color:#bbdefb;margin:8px 0 14px;font-size:14px}
+#skyArea{position:relative;height:230px;border-radius:18px;overflow:hidden;cursor:crosshair;border:3px solid #0277bd;touch-action:none;
+background:linear-gradient(#4fc3f7,#b3e5fc)}
+#star{position:absolute;font-size:54px;cursor:pointer;user-select:none;filter:drop-shadow(0 8px 8px #0008);transition:left .16s,top .16s;z-index:2}
+.sky-cloud{position:absolute;font-size:40px;z-index:1}
+.level{max-width:640px;margin:20px auto 0;background:#000a;border:1px solid #4fc3f788;border-radius:16px;padding:15px}
+.level .bar{margin-top:10px}
+#xpBar{background:linear-gradient(90deg,#4fc3f7,#ffca28)}
+.seo{max-width:820px;margin:30px auto 0;background:#06283dd9;border:1px solid #4fc3f755;border-radius:18px;padding:24px;text-align:left}
+.seo h2{color:#81d4fa;font-family:Georgia,serif;margin-bottom:10px}
+.seo p{color:#bbdefb;font:14px/1.8 Georgia,serif}
+.float{position:fixed;z-index:20;font-size:30px;font-weight:900;pointer-events:none;text-shadow:0 3px 8px #000;animation:floatUp 1.15s ease forwards}
+@keyframes floatUp{to{transform:translateY(-95px) scale(1.3);opacity:0}}
+@media(max-width:680px){.meters{grid-template-columns:repeat(2,1fr)}.tower,.mountain{font-size:50px}.action{padding:12px 14px;font-size:14px}.stage::before{font-size:28px;letter-spacing:16px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="sun">☀️</div>
+<div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div>
+<div class="bird b1">🐦</div><div class="bird b2">🕊️</div>
+<div class="tower">🗼</div><div class="mountain">🏔️</div>
+</div>
+
+<div class="wrap">
+<a class="back" href="index.html">⬅ Simulation Games</a>
+<h1>✈️ Flight Simulator</h1>
+<p class="sub">Take Off 🛫 • Fly ☁️ • Stars ⭐ • Land 🛬 • Fuel ⛽ • Passengers 👥</p>
+
+<div class="hud">
+<span>🪙 Coins: <b id="coins">200</b></span>
+<span>⭐ Pilot Level: <b id="level">1</b></span>
+<span>👥 Passengers: <b id="passengers">0</b></span>
+<span>🛬 Flights: <b id="flights">0</b></span>
+<span id="msg">Pehle Take Off karo 🛫</span>
+</div>
+
+<div class="stage">
+<div><span id="bubble">Ready for take off, Captain! 👨‍✈️✈️</span></div>
+<div id="plane" title="Tap plane">✈️</div>
+<div class="runway">▬ ▬ ▬ RUNWAY ▬ ▬ ▬</div>
+<div class="plane-name">✈️ Flight: <input id="planeName" value="PJ Airlines" maxlength="16"></div>
+</div>
+
+<div class="meters">
+<div class="meter"><b>⛽ Fuel</b><div class="bar"><i id="fuelBar"></i></div><small id="fuelText"></small></div>
+<div class="meter"><b>🚀 Speed</b><div class="bar"><i id="speedBar"></i></div><small id="speedText"></small></div>
+<div class="meter"><b>☁️ Height</b><div class="bar"><i id="heightBar"></i></div><small id="heightText"></small></div>
+<div class="meter"><b>😊 Passenger Happy</b><div class="bar"><i id="happyBar"></i></div><small id="happyText"></small></div>
+</div>
+
+<div class="actions">
+<button class="action green" onclick="takeOff(event)">🛫 TAKE OFF<small>Fuel -15 • Speed +60</small></button>
+<button class="action red" onclick="land(event)">🛬 LAND<small>Passengers se paisa milega</small></button>
+<button class="action purple" onclick="flyHigh(event)">☁️ Fly High<small>Height +25 • Fuel -10</small></button>
+<button class="action pink" onclick="serveFood(event)">🍱 Serve Food<small>-40 🪙 • Happy +25</small></button>
+<button class="action orange" onclick="refuel(event)">⛽ Refuel<small>-80 🪙 • Fuel Full (sirf ground pe)</small></button>
+<button class="action teal" onclick="announce(event)">🎤 Announcement<small>Happy +10</small></button>
+</div>
+
+<div class="sky-box">
+<h2>⭐ Collect Stars In Sky Game</h2>
+<p>Tap / click stars, coins and gifts in sky! Har star = <b>+25 coins</b> ⭐<br>⚠️ Plane ground pe hoga to star nahi milega, pehle Take Off karo!</p>
+<div id="skyArea">
+<span class="sky-cloud" style="left:6%;top:10%">☁️</span>
+<span class="sky-cloud" style="right:7%;bottom:12%">☁️</span>
+<span class="sky-cloud" style="left:44%;bottom:6%">☁️</span>
+<div id="star">⭐</div>
+</div>
+</div>
+
+<div class="level">
+<b>⭐ Pilot Level Progress</b>
+<div class="bar"><i id="xpBar"></i></div>
+<p id="xpText" style="margin-top:8px;font-size:13px">0 / 100 XP</p>
+</div>
+
+<section class="seo">
+<h2>Free Flight Simulator &amp; Airplane Pilot Game</h2>
+<p>Play the best free flight simulator online. Become a pilot, take off from runway, fly high in clouds, collect stars, serve food to passengers, refuel your airplane and land safely to earn coins. Works on mobile and desktop with no download.</p>
+</section>
+</div>
+
+<script>
+let coins=200,level=1,xp=0,passengers=0,flights=0,stars=0;
+let fuel=80,speed=0,height=0,happy=65,flying=false;
+const plane=document.getElementById("plane"),bubble=document.getElementById("bubble"),
+msg=document.getElementById("msg"),star=document.getElementById("star"),
+skyArea=document.getElementById("skyArea");
+const clamp=v=>Math.max(0,Math.min(100,v));
+const name=()=>document.getElementById("planeName").value.trim()||"PJ Airlines";
+const ITEMS=["⭐","🪙","🎁","💎","🌟"];
+const ANNOUNCE=["Ladies and gentlemen, welcome aboard 🎤","Hum 35,000 feet upar hain ☁️","Seat belt bandh lo please 🙏","Mausam saaf hai, enjoy flight ☀️"];
+function setMsg(t){msg.textContent=t}
+function say(t){bubble.textContent=t}
+function update(){
+fuel=clamp(fuel);speed=clamp(speed);height=clamp(height);happy=clamp(happy);
+plane.classList.toggle("flying",flying);
+document.getElementById("coins").textContent=coins;
+document.getElementById("level").textContent=level;
+document.getElementById("passengers").textContent=passengers;
+document.getElementById("flights").textContent=flights;
+[["fuel",fuel],["speed",speed],["height",height],["happy",happy]].forEach(([id,v])=>{
+document.getElementById(id+"Bar").style.width=v+"%";
+document.getElementById(id+"Text").textContent=Math.round(v)+"%";});
+const need=level*100;
+document.getElementById("xpBar").style.width=Math.min(100,xp/need*100)+"%";
+document.getElementById("xpText").textContent=xp+" / "+need+" XP";
+}
+function addXP(a){xp+=a;const need=level*100;
+if(xp>=need){xp-=need;level++;coins+=150;say("⭐ LEVEL UP! Pilot Level "+level+" 👨‍✈️");setMsg("⭐ Level "+level+"! Bonus +150 coins");}}
+function floatIcon(x,y,t){const el=document.createElement("div");el.className="float";el.textContent=t;el.style.left=x+"px";el.style.top=y+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1180);}
+function animate(c){plane.classList.remove("takeoff","landing","shake");void plane.offsetWidth;plane.classList.add(c);}
+plane.onclick=e=>{
+addXP(4);animate("shake");floatIcon(e.clientX,e.clientY,"✈️");
+say(flying?"Hum ud rahe hain ☁️✈️":"Ready Captain! Take off karo 🛫");
+setMsg(flying?"☁️ Height "+Math.round(height)+"% • Speed "+Math.round(speed)+"%":"🛫 Ground pe hai, Take Off dabao");
+update();
+};
+function takeOff(e){
+if(flying){say("Already flying ☁️✈️");return}
+if(fuel<15){say("Fuel kam hai 🥺⛽ Refuel karo");setMsg("⛽ Fuel low! Refuel dabao");return}
+flying=true;fuel-=15;speed=60;height=45;
+passengers=40+Math.floor(Math.random()*80);
+happy=65;addXP(16);animate("takeoff");
+floatIcon(e.clientX,e.clientY,"🛫");
+say("Take off! "+passengers+" passengers onboard 👥✈️");
+setMsg("🛫 Flying! Stars collect karo ⭐");update();
+}
+function land(e){
+if(!flying){say("Plane ground pe hi hai 🛬");return}
+const earn=Math.round(passengers*1.2)+Math.round(happy/2)+stars*5;
+flying=false;speed=0;height=0;flights++;
+coins+=earn;addXP(20);animate("landing");
+floatIcon(e.clientX,e.clientY,"+"+earn+" 🪙");
+say("Safe landing! Thank you passengers 🙏🛬");
+setMsg("🛬 Flight complete! +"+earn+" coins");
+passengers=0;stars=0;update();
+}
+function flyHigh(e){
+if(!flying){say("Pehle Take Off karo 🛫");return}
+if(fuel<10){say("Fuel kam hai 🥺 Land karo jaldi");return}
+height+=25;speed+=15;fuel-=10;happy+=6;addXP(13);
+floatIcon(e.clientX,e.clientY,"☁️");
+say("Clouds ke upar! View dekho 😍☁️");
+setMsg("☁️ Height +25, Fuel -10");update();
+}
+function serveFood(e){
+if(!flying){say("Flight me hi food milega 🍱");return}
+if(coins<40){setMsg("❌ Need 40 coins! Stars collect karo ⭐");return}
+coins-=40;happy+=25;addXP(12);animate("shake");
+floatIcon(e.clientX,e.clientY,"🍱");
+say("Yummy food! Passengers khush 😋🍱");
+setMsg("🍱 Food served! Happy +25");update();
+}
+function refuel(e){
+if(flying){say("Hawa me refuel nahi hota 😅 Land karo");return}
+if(coins<80){setMsg("❌ Need 80 coins! Flight complete karo 🛬");return}
+coins-=80;fuel=100;addXP(10);animate("shake");
+floatIcon(e.clientX,e.clientY,"⛽");
+say("Tank full! Ready to fly ⛽✈️");
+setMsg("⛽ Fuel full 100%");update();
+}
+function announce(e){
+happy+=10;addXP(9);animate("shake");
+floatIcon(e.clientX,e.clientY,"🎤");
+say(ANNOUNCE[Math.floor(Math.random()*ANNOUNCE.length)]);
+setMsg("🎤 Announcement done! Happy +10");update();
+}
+function moveStar(){
+star.textContent=ITEMS[Math.floor(Math.random()*ITEMS.length)];
+const maxX=skyArea.clientWidth-75,maxY=skyArea.clientHeight-75;
+star.style.left=Math.random()*Math.max(10,maxX)+"px";
+star.style.top=Math.random()*Math.max(10,maxY)+"px";
+}
+star.onclick=e=>{
+e.stopPropagation();
+if(!flying){say("Ground se star nahi milega 😅 Take Off karo");setMsg("🛫 Pehle Take Off, fir stars ⭐");moveStar();return}
+stars++;coins+=25;happy+=5;fuel-=2;
+addXP(13);floatIcon(e.clientX,e.clientY,"+25 🪙");
+say("Star mila! ⭐✈️");setMsg("⭐ Star collected! +25 coins");
+moveStar();update();
+};
+skyArea.onclick=()=>{setMsg("❌ Star miss! Tap fast ⭐");moveStar();};
+setInterval(moveStar,1250);moveStar();
+setInterval(()=>{
+if(flying){
+fuel-=3;happy-=2;
+if(fuel<=0){fuel=0;say("⚠️ Fuel khatam! Emergency landing 🛬");setMsg("⚠️ Fuel 0! Turant LAND dabao");}
+else if(fuel<20)say("Fuel kam hai 🥺⛽ Land karo");
+else if(happy<30)say("Passengers bhooke hain 🍱 Food do");
+}
+update();
+},5000);
+document.getElementById("planeName").addEventListener("input",()=>say("Welcome to "+name()+" ✈️"));
+update();
+</script>
+</body>
+</html>

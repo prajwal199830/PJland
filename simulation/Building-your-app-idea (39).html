@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider Simulator - Free Spider Game Online, Web & Hunting | Rise2King</title>
+<meta name="description" content="Play Spider Simulator free online. Build web, catch flies and mosquitoes, climb walls, jump, hunt insects and grow giant. Earn coins and level up. Best free spider simulator and insect game, no download.">
+<meta name="keywords" content="spider simulator, spider game, spider games online, free spider game, spider web game, catch fly game, insect simulator, tarantula game, scary spider game, animal simulator, spider hunting game, rise2king spider">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Spider Simulator - Play Free Spider Web Game">
+<meta property="og:description" content="Build web, catch flies, climb and hunt. No download.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Arial,sans-serif;color:#fff;text-align:center;padding:16px 14px 70px;overflow-x:hidden;
+background:linear-gradient(#12081f 0%,#2b1245 34%,#3d1d63 68%,#070310 100%)}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.moon{position:absolute;right:6%;top:5%;font-size:58px;filter:drop-shadow(0 0 24px #e1bee7);animation:moonGlow 3s ease-in-out infinite}
+@keyframes moonGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.web-corner{position:absolute;font-size:74px;opacity:.55}
+.web-corner.w1{left:2%;top:2%}.web-corner.w2{right:2%;bottom:4%;transform:rotate(180deg)}
+.firefly{position:absolute;font-size:18px;animation:flutter 5s ease-in-out infinite}
+.firefly.f1{left:12%;top:38%}.firefly.f2{right:14%;top:48%;animation-delay:1.5s}
+.firefly.f3{left:28%;top:62%;animation-delay:3s}
+@keyframes flutter{0%,100%{transform:translate(0,0);opacity:.4}50%{transform:translate(38px,-42px);opacity:1}}
+.fly-bg{position:absolute;font-size:24px;animation:flyAround 7s ease-in-out infinite}
+.fly-bg.b1{left:18%;top:26%}.fly-bg.b2{right:20%;top:34%;animation-delay:2.5s}
+@keyframes flyAround{0%,100%{transform:translate(0,0)}33%{transform:translate(52px,-30px)}66%{transform:translate(-30px,36px)}}
+.wrap{width:min(980px,100%);margin:0 auto;position:relative;z-index:1}
+a.back{color:#2b1245;font-weight:900;text-decoration:none;background:#fffb;padding:9px 16px;border-radius:999px;display:inline-block}
+h1{font:bold clamp(32px,6vw,54px) Georgia,serif;color:#e1bee7;margin:16px 0 6px;text-shadow:0 3px 0 #070310,0 8px 20px #0009}
+.sub{color:#d1c4e9;font-weight:bold;text-shadow:0 2px 6px #0009}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.hud span{background:#12081fe8;border:2px solid #ba68c8;padding:10px 16px;border-radius:999px;font-weight:900;box-shadow:0 8px 18px #0007}
+#msg{color:#ffca28}
+.stage{position:relative;max-width:760px;margin:0 auto;border:6px solid #311b4d;border-radius:28px;padding:26px 16px 20px;overflow:hidden;
+background:radial-gradient(circle at 50% 42%,#4a2a7a 0,#2b1245 55%,#160a2a 100%);box-shadow:0 24px 48px #0009}
+.stage::before{content:"🕸️        🦉        🕸️";position:absolute;top:14px;left:0;right:0;font-size:38px;letter-spacing:34px}
+.web-big{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:300px;opacity:.22;pointer-events:none}
+.grass{font-size:24px;letter-spacing:8px;position:relative;z-index:2}
+#spider{position:relative;z-index:2;font-size:clamp(110px,24vw,168px);line-height:1.15;margin-top:44px;cursor:pointer;user-select:none;display:inline-block;filter:drop-shadow(0 16px 16px #0008);transition:transform .25s}
+#spider:hover{transform:scale(1.05)}
+#spider.climb{animation:climb .85s ease}
+@keyframes climb{0%{transform:translate(0,0)}35%{transform:translate(-58px,-82px) rotate(-12deg)}70%{transform:translate(56px,-46px) rotate(10deg)}100%{transform:translate(0,0)}}
+#spider.jump{animation:jump .6s ease}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-92px) scale(1.22)}}
+#spider.shake{animation:shake .55s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-14px)}50%{transform:translateX(14px)}75%{transform:translateX(-10px)}}
+#spider.sleeping{animation:sleepBob 2.4s ease-in-out infinite}
+@keyframes sleepBob{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#bubble{display:inline-block;position:relative;z-index:3;background:#fff;color:#311b4d;border:3px solid #ba68c8;border-radius:18px;padding:11px 16px;font-weight:900;box-shadow:0 10px 22px #0006;max-width:92%}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);border:7px solid transparent;border-top-color:#ba68c8}
+.spider-name{margin-top:10px;color:#e1bee7;font:bold 22px Georgia,serif;text-shadow:0 2px 6px #0009;position:relative;z-index:2}
+.spider-name input{width:150px;padding:8px 10px;border:2px solid #ba68c8;border-radius:999px;text-align:center;font-weight:900;color:#311b4d;outline:none}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:860px;margin:18px auto 0}
+.meter{background:#12081fe8;border:1px solid #ba68c888;border-radius:16px;padding:13px 11px;box-shadow:0 12px 24px #0007}
+.meter b{display:block;margin-bottom:8px}
+.bar{height:13px;background:#000a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .45s}
+#hungerBar{background:linear-gradient(90deg,#ff9800,#ffca28)}
+#webBar{background:linear-gradient(90deg,#e0e0e0,#ffffff)}
+#energyBar{background:linear-gradient(90deg,#66bb6a,#b2ff59)}
+#sizeBar{background:linear-gradient(90deg,#ab47bc,#ea80fc)}
+.meter small{display:block;margin-top:7px;color:#d1c4e9;font-weight:bold}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px auto 0;max-width:920px}
+.action{border:3px solid #fff;background:linear-gradient(135deg,#6a1b9a,#2b1245);color:#fff;padding:14px 18px;border-radius:18px;font-weight:900;cursor:pointer;font-size:16px;box-shadow:0 10px 20px #0007;transition:.18s}
+.action:hover{transform:translateY(-4px) scale(1.04)}
+.action small{display:block;font-size:11px;margin-top:4px;color:#e1bee7}
+.action.red{background:linear-gradient(135deg,#e53935,#7f0000)}
+.action.orange{background:linear-gradient(135deg,#fb8c00,#bf360c)}
+.action.blue{background:linear-gradient(135deg,#29b6f6,#01579b)}
+.action.grey{background:linear-gradient(135deg,#78909c,#263238)}
+.action.green{background:linear-gradient(135deg,#43a047,#14532d)}
+.catch-box{max-width:860px;margin:22px auto 0;background:#12081fe8;border:2px solid #ba68c888;border-radius:22px;padding:20px;box-shadow:0 18px 36px #0008}
+.catch-box h2{font-family:Georgia,serif;color:#ce93d8}
+.catch-box p{color:#d1c4e9;margin:8px 0 14px;font-size:14px}
+#catchArea{position:relative;height:230px;border-radius:18px;overflow:hidden;cursor:crosshair;border:3px solid #311b4d;touch-action:none;
+background:radial-gradient(circle at 50% 50%,#4a2a7a 0,#2b1245 60%,#160a2a 100%)}
+#catchArea::before{content:"🕸️";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:210px;opacity:.25}
+#insect{position:absolute;font-size:54px;cursor:pointer;user-select:none;filter:drop-shadow(0 8px 8px #0008);transition:left .16s,top .16s;z-index:2}
+.flower{position:absolute;font-size:30px;z-index:1}
+.level{max-width:640px;margin:20px auto 0;background:#000a;border:1px solid #ba68c888;border-radius:16px;padding:15px}
+.level .bar{margin-top:10px}
+#xpBar{background:linear-gradient(90deg,#ba68c8,#ffca28)}
+.seo{max-width:820px;margin:30px auto 0;background:#12081fd9;border:1px solid #ba68c855;border-radius:18px;padding:24px;text-align:left}
+.seo h2{color:#ce93d8;font-family:Georgia,serif;margin-bottom:10px}
+.seo p{color:#d1c4e9;font:14px/1.8 Georgia,serif}
+.float{position:fixed;z-index:20;font-size:30px;font-weight:900;pointer-events:none;text-shadow:0 3px 8px #000;animation:floatUp 1.15s ease forwards}
+@keyframes floatUp{to{transform:translateY(-95px) scale(1.3);opacity:0}}
+@media(max-width:680px){.meters{grid-template-columns:repeat(2,1fr)}.action{padding:12px 14px;font-size:14px}.stage::before{font-size:28px;letter-spacing:16px}.web-big{font-size:210px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<div class="moon">🌙</div>
+<div class="web-corner w1">🕸️</div><div class="web-corner w2">🕸️</div>
+<div class="firefly f1">✨</div><div class="firefly f2">✨</div><div class="firefly f3">✨</div>
+<div class="fly-bg b1">🪰</div><div class="fly-bg b2">🦟</div>
+</div>
+
+<div class="wrap">
+<a class="back" href="index.html">⬅ Simulation Games</a>
+<h1>🕷️ Spider Simulator</h1>
+<p class="sub">Web 🕸️ • Catch 🪰 • Climb 🧗 • Jump 🦘 • Sleep 😴 • Grow 📏</p>
+
+<div class="hud">
+<span>🪙 Coins: <b id="coins">100</b></span>
+<span>⭐ Spider Level: <b id="level">1</b></span>
+<span>🪰 Caught: <b id="caught">0</b></span>
+<span>📏 Size: <b id="sizeCm">2</b>cm</span>
+<span id="msg">Tap spider to scare 😱</span>
+</div>
+
+<div class="stage">
+<div class="web-big">🕸️</div>
+<div><span id="bubble">Welcome to my web 🕸️🕷️</span></div>
+<div id="spider" title="Tap spider">🕷️</div>
+<div class="grass">🍄🌿🍄🌿🍄</div>
+<div class="spider-name">🕷️ Spider: <input id="spiderName" value="Webby" maxlength="12"></div>
+</div>
+
+<div class="meters">
+<div class="meter"><b>🍽️ Hunger</b><div class="bar"><i id="hungerBar"></i></div><small id="hungerText"></small></div>
+<div class="meter"><b>🕸️ Web Power</b><div class="bar"><i id="webBar"></i></div><small id="webText"></small></div>
+<div class="meter"><b>⚡ Energy</b><div class="bar"><i id="energyBar"></i></div><small id="energyText"></small></div>
+<div class="meter"><b>📏 Size</b><div class="bar"><i id="sizeBar"></i></div><small id="sizeText"></small></div>
+</div>
+
+<div class="actions">
+<button class="action grey" onclick="buildWeb(event)">🕸️ Build Web<small>Web +25 • Energy -12</small></button>
+<button class="action orange" onclick="feed(event)">🦗 Eat Cricket<small>-12 🪙 • Hunger +30</small></button>
+<button class="action blue" onclick="climb(event)">🧗 Climb Wall<small>Size +8 • Energy -14</small></button>
+<button class="action red" onclick="jumpSpider(event)">🦘 Jump Attack<small>Web +12 • +8 🪙</small></button>
+<button class="action" onclick="sleepSpider(event)">😴 Sleep<small>Energy +45</small></button>
+<button class="action green" onclick="growBig(event)">✨ Grow Giant<small>-25 🪙 • Size +18</small></button>
+</div>
+
+<div class="catch-box">
+<h2>🪰 Catch Insect In Web Game</h2>
+<p>Tap / click the fly, mosquito, butterfly or bee stuck in web! Each catch = <b>+25 coins</b> 🕷️<br>⚠️ Web Power low hoga to insect escape karega, pehle Build Web karo!</p>
+<div id="catchArea">
+<span class="flower" style="left:6%;bottom:8%">🍄</span>
+<span class="flower" style="right:7%;top:10%">🌿</span>
+<div id="insect">🪰</div>
+</div>
+</div>
+
+<div class="level">
+<b>⭐ Spider Level Progress</b>
+<div class="bar"><i id="xpBar"></i></div>
+<p id="xpText" style="margin-top:8px;font-size:13px">0 / 100 XP</p>
+</div>
+
+<section class="seo">
+<h2>Free Spider Simulator &amp; Web Hunting Game</h2>
+<p>Play the best free spider simulator online. Live as a spider in a dark jungle, build a strong web, catch flies, mosquitoes, butterflies and bees, climb walls, jump attack, eat crickets, grow giant and level up. Works on mobile and desktop with no download.</p>
+</section>
+</div>
+
+<script>
+let coins=100,level=1,xp=0,caught=0;
+let hunger=55,web=60,energy=80,size=25,sleeping=false;
+const spider=document.getElementById("spider"),bubble=document.getElementById("bubble"),
+msg=document.getElementById("msg"),insect=document.getElementById("insect"),
+catchArea=document.getElementById("catchArea");
+const clamp=v=>Math.max(0,Math.min(100,v));
+const name=()=>document.getElementById("spiderName").value.trim()||"Webby";
+const INSECTS=["🪰","🦟","🦋","🐝","🦗","🐞"];
+function setMsg(t){msg.textContent=t}
+function say(t){bubble.textContent=t}
+function update(){
+hunger=clamp(hunger);web=clamp(web);energy=clamp(energy);size=clamp(size);
+spider.textContent=sleeping?"😴":"🕷️";
+spider.style.fontSize=(105+size*0.75)+"px";
+spider.classList.toggle("sleeping",sleeping);
+document.getElementById("coins").textContent=coins;
+document.getElementById("level").textContent=level;
+document.getElementById("caught").textContent=caught;
+document.getElementById("sizeCm").textContent=(1+size/6).toFixed(1);
+[["hunger",hunger],["web",web],["energy",energy],["size",size]].forEach(([id,v])=>{
+document.getElementById(id+"Bar").style.width=v+"%";
+document.getElementById(id+"Text").textContent=Math.round(v)+"%";});
+const need=level*100;
+document.getElementById("xpBar").style.width=Math.min(100,xp/need*100)+"%";
+document.getElementById("xpText").textContent=xp+" / "+need+" XP";
+}
+function addXP(a){xp+=a;const need=level*100;
+if(xp>=need){xp-=need;level++;coins+=70;size+=8;say("⭐ LEVEL UP! Spider Level "+level+" 🕷️");setMsg("⭐ Level "+level+"! Bonus +70 coins, Size +8");}}
+function floatIcon(x,y,t){const el=document.createElement("div");el.className="float";el.textContent=t;el.style.left=x+"px";el.style.top=y+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),1180);}
+function animate(c){spider.classList.remove("climb","jump","shake");void spider.offsetWidth;spider.classList.add(c);}
+spider.onclick=e=>{
+if(sleeping){say("Zzz... 😴");return}
+web+=5;addXP(4);animate("jump");
+floatIcon(e.clientX,e.clientY,"😱 BOO!");
+say("Boo! Scared? 🕷️😱");setMsg("😱 "+name()+" scared you! Web +5");update();
+};
+function buildWeb(e){
+if(sleeping){say("Zzz... wake me first 😴");return}
+if(energy<12){say("Too tired to build 🥺");setMsg("⚡ Energy low! Tap Sleep");return}
+web+=25;energy-=12;hunger-=5;addXP(13);animate("shake");
+floatIcon(e.clientX,e.clientY,"🕸️");say("Strong web ready! Come fly 🪰🕸️");
+setMsg("🕸️ Web built! Web Power +25");update();
+}
+function feed(e){
+if(sleeping){say("Zzz... 😴");return}
+if(coins<12){setMsg("❌ Not enough coins! Catch insect 🪰");say("Catch fly first 🪰");return}
+coins-=12;hunger+=30;size+=3;addXP(10);animate("jump");
+floatIcon(e.clientX,e.clientY,"🦗");say("Cricket yummy! Growing big 🕷️");
+setMsg("🦗 "+name()+" fed! Hunger +30, Size +3");update();
+}
+function climb(e){
+if(sleeping){say("Zzz... 😴");return}
+if(energy<14){say("Too tired to climb 🥺");return}
+size+=8;web+=8;energy-=14;hunger-=9;coins+=12;addXP(14);animate("climb");
+floatIcon(e.clientX,e.clientY,"🧗");say("Climb climb... top of tree 🌳🕷️");
+setMsg("🧗 Climb done! Size +8, +12 coins");update();
+}
+function jumpSpider(e){
+if(sleeping){say("Zzz... 😴");return}
+if(energy<6){say("Too tired to jump 🥺");return}
+web+=12;energy-=6;hunger-=4;coins+=8;addXP(11);animate("jump");
+floatIcon(e.clientX,e.clientY,"🦘 JUMP!");
+say("Jump attack! Gotcha ⚡🕷️");
+setMsg("🦘 Jump done! Web +12, +8 coins");update();
+}
+function sleepSpider(e){
+if(sleeping){sleeping=false;say("Good night... I mean morning 🌙🕷️");setMsg("☀️ "+name()+" woke up!");}
+else{sleeping=true;energy+=45;hunger-=10;web+=8;addXP(10);
+floatIcon(e.clientX,e.clientY,"💤");say("Zzz... in web 💤😴");
+setMsg("😴 Sleeping... tap Sleep again to wake");}
+update();
+}
+function growBig(e){
+if(sleeping){say("Zzz... 😴");return}
+if(coins<25){setMsg("❌ Need 25 coins! Catch insect 🪰");return}
+coins-=25;size+=18;web+=12;energy+=10;addXP(18);animate("shake");
+floatIcon(e.clientX,e.clientY,"✨");say("Giant spider now! ✨🕷️");
+setMsg("✨ Giant growth! Size +18");update();
+}
+function moveInsect(){
+insect.textContent=INSECTS[Math.floor(Math.random()*INSECTS.length)];
+const maxX=catchArea.clientWidth-75,maxY=catchArea.clientHeight-75;
+insect.style.left=Math.random()*Math.max(10,maxX)+"px";
+insect.style.top=Math.random()*Math.max(10,maxY)+"px";
+}
+insect.onclick=e=>{
+e.stopPropagation();
+if(sleeping){say("Zzz... insect escaped 😴");moveInsect();return}
+if(web<15){say("Web too weak! Insect escaped 🥺");setMsg("🕸️ Web Power low! Build Web first");moveInsect();return}
+if(energy<8){say("Too tired 🥺");return}
+caught++;coins+=25;hunger+=18;web-=10;size+=4;energy-=8;
+addXP(16);animate("jump");floatIcon(e.clientX,e.clientY,"+25 🪙");
+say("Caught in web! Tasty 🕷️");setMsg("🪰 Insect caught! +25 coins, Hunger +18, Web -10");
+moveInsect();update();
+};
+catchArea.onclick=()=>{setMsg("❌ Missed insect! Tap fast 🪰");moveInsect();};
+setInterval(moveInsect,1200);moveInsect();
+setInterval(()=>{
+if(sleeping){energy+=3;hunger-=1;}
+else{hunger-=2;energy-=1;web-=1;}
+if(hunger<25&&!sleeping)say("Hungry 🥺 Catch fly 🪰");
+else if(web<20&&!sleeping)say("Web breaking! Build web 🕸️");
+else if(energy<20&&!sleeping)say("Sleepy spider... 😴");
+update();
+},5000);
+document.getElementById("spiderName").addEventListener("input",()=>say("I am "+name()+" 🕷️🕸️"));
+update();
+</script>
+</body>
+</html>
