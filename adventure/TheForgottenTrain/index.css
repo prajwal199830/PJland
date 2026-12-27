@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0f14;
+  --surface: #131c24;
+  --surface2: #1b2833;
+  --ink: #f2e8d5;
+  --muted: #b8ab90;
+  --brass: #d9a441;
+  --brass2: #f4c95d;
+  --teal: #2e7d74;
+  --danger: #e0655a;
+  --line: rgba(217, 164, 65, 0.35);
+}
+html, body { margin: 0; padding: 0; background: var(--bg); overscroll-behavior: none; }
+* { -webkit-tap-highlight-color: transparent; }
+.font-display { font-family: Georgia, 'Times New Roman', serif; }
+.font-ui { font-family: ui-sans-system, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .45s ease both; }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(244,201,93,.55); } 50% { box-shadow: 0 0 0 12px rgba(244,201,93,0); } }
+.pulse-glow { animation: pulseGlow 1.6s infinite; }
