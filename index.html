@@ -1,371 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rise2King — Games</title>
-  <meta name="description" content="Choose a game and start playing on Rise2King.">
-  <meta name="theme-color" content="#080705">
-  <meta name="yandex-verification" content="6d24cab8678bc460" />
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      padding: 0 22px;
-      color: #fff;
-      font-family: Arial, Helvetica, sans-serif;
-      background: radial-gradient(
-        ellipse at 50% 0%,
-        #2b1e0d 0%,
-        #100c07 42%,
-        #050403 100%
-      );
-    }
-
-    .wrap {
-      width: min(1080px, 100%);
-      margin: 0 auto;
-    }
-
-    header {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(213, 174, 96, .2);
-    }
-
-    .logo {
-      color: #e4c77f;
-      font: bold 27px Georgia, serif;
-      letter-spacing: 2px;
-    }
-
-    .logo span {
-      color: #fff;
-    }
-
-    .crown {
-      margin-right: 9px;
-    }
-
-    .header-note {
-      color: #9c8b6e;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .intro {
-      text-align: center;
-      padding: 65px 10px 42px;
-    }
-
-    .intro .eyebrow {
-      color: #a9874d;
-      font-size: 11px;
-      letter-spacing: 5px;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      color: #e7cb87;
-      font: bold clamp(36px, 6vw, 58px) Georgia, serif;
-    }
-
-    .intro p {
-      color: #bdb09a;
-      font: 15px/1.8 Georgia, serif;
-      margin: 14px auto 0;
-      max-width: 550px;
-    }
-
-    .games {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      padding-bottom: 70px;
-    }
-
-    .game-card {
-      min-height: 220px;
-      padding: 25px 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      border: 1px solid rgba(203, 162, 83, .3);
-      border-radius: 13px;
-      background: linear-gradient(
-        145deg,
-        rgba(37, 27, 14, .96),
-        rgba(13, 10, 7, .98)
-      );
-      box-shadow: 0 12px 30px rgba(0,0,0,.22);
-      transition: .2s;
-    }
-
-    .game-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(226, 190, 113, .6);
-    }
-
-    .game-card.featured {
-      border-color: rgba(226, 190, 113, .75);
-      background: linear-gradient(145deg, #3b2a13, #171108 78%);
-    }
-
-    .game-icon {
-      font-size: 43px;
-      margin-bottom: 17px;
-    }
-
-    .game-card h2 {
-      color: #e7cc91;
-      font: bold 22px Georgia, serif;
-    }
-
-    .game-card p {
-      color: #a99b83;
-      font: 13px/1.6 Georgia, serif;
-      margin-top: 10px;
-    }
-
-    .play {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 19px;
-      border: 1px solid #c49a4e;
-      border-radius: 6px;
-      background: #8b642b;
-      color: #fff4d9;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-      text-decoration: none;
-      transition: .2s;
-    }
-
-    .play:hover {
-      background: #ad813b;
-      transform: translateY(-2px);
-    }
-
-    footer {
-      border-top: 1px solid rgba(213,174,96,.16);
-      padding: 22px 0;
-      color: #766a56;
-      text-align: center;
-      font-size: 11px;
-    }
-
-    @media (max-width: 760px) {
-      .games {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 500px) {
-      body {
-        padding: 0 14px;
-      }
-
-      header {
-        height: 70px;
-      }
-
-      .logo {
-        font-size: 22px;
-      }
-
-      .header-note {
-        font-size: 9px;
-        letter-spacing: 1px;
-      }
-
-      .intro {
-        padding: 52px 5px 32px;
-      }
-
-      .games {
-        gap: 12px;
-      }
-
-      .game-card {
-        min-height: 185px;
-        padding: 18px 12px;
-      }
-
-      .game-card h2 {
-        font-size: 18px;
-      }
-
-      .game-icon {
-        font-size: 35px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rise2King — Play Free Games | Adventure, Puzzle, Racing, Horror</title>
+<meta name="description" content="Play free games on Rise2King: royal, adventure, education, strategy, horror, fighting, racing and puzzle games.">
+<meta name="theme-color" content="#080705">
+<meta name="yandex-verification" content="6d24cab8678bc460">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;padding:0 22px;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden;
+background:radial-gradient(ellipse at 50% 0%,#3a270e 0%,#100c07 45%,#050403 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+background:radial-gradient(circle at 15% 20%,#ffca2840,transparent 28%),
+radial-gradient(circle at 85% 10%,#ff572233,transparent 30%),
+radial-gradient(circle at 50% 90%,#7b1fa233,transparent 35%);
+animation:glowMove 9s ease-in-out infinite alternate}
+@keyframes glowMove{from{transform:translateY(-18px)}to{transform:translateY(18px)}}
+#scrollProgress{position:fixed;top:0;left:0;height:5px;width:0;z-index:50;
+background:linear-gradient(90deg,#ff9800,#ffca28,#fff3c4);box-shadow:0 0 14px #ffca28}
+.king-bg{position:fixed;right:-40px;bottom:-30px;z-index:0;pointer-events:none;
+width:min(46vw,520px);opacity:.16;filter:drop-shadow(0 0 35px #ffca2855);
+transform:translateY(70px);transition:transform .15s linear}
+.king-guide{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;
+align-items:flex-end;gap:10px;max-width:min(340px,82vw)}
+.king-face{font-size:58px;line-height:1;filter:drop-shadow(0 8px 14px #000c);
+animation:kingBob 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes kingBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.king-bubble{position:relative;background:#fff8e1;color:#3a270e;border:2px solid #c49a4e;
+border-radius:16px;padding:12px 14px;font:600 14px/1.45 Arial;box-shadow:0 12px 28px #000a;transition:.25s}
+.king-bubble::before{content:"";position:absolute;left:-11px;bottom:16px;
+border:6px solid transparent;border-right-color:#fff8e1}
+.king-bubble b{color:#8b642b}
+.king-bubble.pop{transform:scale(1.06) rotate(-1deg)}
+.king-close{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border:none;
+border-radius:50%;background:#8b642b;color:#fff;cursor:pointer;font-weight:bold}
+.wrap{width:min(1120px,100%);margin:0 auto;position:relative;z-index:1}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid rgba(213,174,96,.2)}
+.logo{color:#e4c77f;font:bold 28px Georgia,serif;letter-spacing:2px;text-shadow:0 0 18px #ffca2866}
+.logo span{color:#fff}
+.crown{display:inline-block;margin-right:9px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+.header-note{color:#c9b58a;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.intro{text-align:center;padding:58px 10px 24px;position:relative}
+.float{position:absolute;font-size:34px;opacity:.75;animation:floaty 4s ease-in-out infinite}
+.float:nth-child(1){left:4%;top:35px}.float:nth-child(2){right:5%;top:55px;animation-delay:1s}
+.float:nth-child(3){left:13%;bottom:8px;animation-delay:1.8s;font-size:26px}
+.float:nth-child(4){right:14%;bottom:18px;animation-delay:.5s;font-size:26px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.eyebrow{color:#d6b36a;font-size:11px;letter-spacing:5px;margin-bottom:15px}
+h1{font:bold clamp(40px,7vw,68px) Georgia,serif;line-height:1.05;
+background:linear-gradient(90deg,#fff3c4,#e7cb87,#ff9800,#e7cb87,#fff3c4);
+background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shineText 4s linear infinite}
+@keyframes shineText{to{background-position:220% center}}
+.intro p{color:#cfc0a5;font:16px/1.8 Georgia,serif;margin:16px auto 0;max-width:640px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:#ffffff10;border:1px solid rgba(226,190,113,.35);border-radius:14px;padding:13px 20px}
+.stat b{display:block;font-size:24px;color:#ffca28}.stat small{color:#bdb09a;letter-spacing:1px}
+.scroll-hint{text-align:center;margin-top:26px;color:#ffca28;font-size:12px;letter-spacing:3px;font-weight:bold}
+.scroll-hint .arrow{display:block;font-size:28px;animation:arrowBounce 1.4s ease-in-out infinite}
+@keyframes arrowBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(12px);opacity:1}}
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px 0 32px;
+position:sticky;top:0;background:rgba(8,7,5,.94);z-index:5}
+.cat-nav a{padding:11px 16px;border:1px solid rgba(203,162,83,.45);border-radius:999px;
+background:#171108;color:#e7cc91;font-weight:bold;font-size:13px;text-decoration:none;transition:.2s}
+.cat-nav a:hover{transform:translateY(-2px);background:linear-gradient(135deg,#ff9800,#8b642b);color:#fff}
+.category{padding-bottom:48px}
+.cat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+border-bottom:1px solid rgba(213,174,96,.2);padding-bottom:12px;margin-bottom:18px}
+.cat-title{color:#e7cb87;font:bold clamp(24px,4vw,34px) Georgia,serif}
+.cat-title span{color:#9c8b6e;font:13px Arial}
+.more-btn{flex-shrink:0;padding:11px 18px;border-radius:999px;text-decoration:none;
+border:2px solid #ffca28;color:#ffca28;font-size:12px;font-weight:900;letter-spacing:1px;transition:.2s}
+.more-btn:hover{background:#ffca28;color:#3a270e;transform:translateX(4px);box-shadow:0 0 20px #ffca2866}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.game-card{position:relative;overflow:hidden;min-height:225px;padding:26px 22px;display:flex;
+flex-direction:column;align-items:center;justify-content:center;text-align:center;
+border:1px solid rgba(203,162,83,.32);border-radius:16px;
+background:linear-gradient(145deg,rgba(45,32,15,.97),rgba(13,10,7,.98));
+box-shadow:0 12px 30px rgba(0,0,0,.28);transition:.25s;opacity:0;transform:translateY(24px)}
+.game-card.show{opacity:1;transform:translateY(0)}
+.game-card::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+background:linear-gradient(100deg,transparent,#ffffff2e,transparent);transform:skewX(-20deg);transition:.55s}
+.game-card:hover{transform:translateY(-7px) scale(1.02);border-color:#ffca28;
+box-shadow:0 18px 38px #000a,0 0 24px #ffca2838}
+.game-card:hover::after{left:125%}
+.badge{position:absolute;top:13px;right:-30px;transform:rotate(38deg);background:#e91e63;color:#fff;
+font-size:10px;font-weight:900;letter-spacing:1px;padding:5px 34px}
+.badge.new{background:#00bfa5}
+.game-icon{font-size:48px;margin-bottom:16px;filter:drop-shadow(0 8px 12px #0009);transition:.25s}
+.game-card:hover .game-icon{transform:scale(1.18) rotate(-5deg)}
+.game-card h3{color:#f0d79b;font:bold 22px Georgia,serif}
+.game-card p{color:#b3a389;font:13px/1.6 Georgia,serif;margin-top:10px}
+.play{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:999px;
+background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff8e1;font-size:11px;font-weight:900;
+letter-spacing:1.5px;text-decoration:none;box-shadow:0 7px 16px #0008;transition:.2s}
+.play:hover{transform:scale(1.07)}
+footer{border-top:1px solid rgba(213,174,96,.16);padding:24px 0 90px;color:#8a7c62;text-align:center;font-size:12px}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:9;width:50px;height:50px;border:none;border-radius:50%;
+background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff;font-size:21px;cursor:pointer;display:none}
+@media(max-width:760px){.float{display:none}}
+@media(max-width:700px){.king-bg{width:78vw;right:-90px;opacity:.11}.king-face{font-size:44px}.king-bubble{font-size:13px}}
+@media(max-width:500px){body{padding:0 14px}header{height:70px}.logo{font-size:22px}.header-note{display:none}
+.games{gap:12px}.game-card{min-height:190px;padding:18px 12px}.game-card h3{font-size:18px}.game-icon{font-size:37px}
+.more-btn{padding:9px 12px;font-size:11px}}
+</style>
 </head>
-
 <body>
-  <div class="wrap">
 
-    <header>
-      <div class="logo">
-        <span class="crown">👑</span>RISE<span>2</span>KING
-      </div>
+<div id="scrollProgress"></div>
 
-      <div class="header-note">
-        Enter the world of games
-      </div>
-    </header>
+<svg class="king-bg" id="kingBg" viewBox="0 0 400 520" aria-hidden="true">
+  <path fill="#ffca28" d="M105 118 L82 42 L148 88 L200 22 L252 88 L318 42 L295 118 Z"/>
+  <rect x="100" y="118" width="200" height="26" rx="8" fill="#ffb300"/>
+  <circle cx="150" cy="131" r="8" fill="#e91e63"/><circle cx="200" cy="131" r="10" fill="#00bfa5"/>
+  <circle cx="250" cy="131" r="8" fill="#7b1fa2"/>
+  <circle cx="200" cy="205" r="62" fill="#e4c77f"/>
+  <path fill="#fff3c4" d="M142 215 Q200 360 258 215 Q240 285 200 300 Q160 285 142 215Z"/>
+  <path fill="#6d1b3f" d="M200 285 L92 520 L308 520 Z"/>
+  <path fill="#8b642b" d="M200 285 L168 520 L232 520 Z"/>
+  <path fill="#4a1029" d="M118 330 L40 520 L110 520 Z"/>
+  <path fill="#4a1029" d="M282 330 L360 520 L290 520 Z"/>
+  <rect x="322" y="250" width="10" height="170" fill="#cfd8dc"/>
+  <path fill="#eceff1" d="M317 250 L327 205 L337 250Z"/>
+  <rect x="302" y="418" width="50" height="11" rx="5" fill="#ffb300"/>
+</svg>
 
-    <main>
-      <section class="intro">
-        <div class="eyebrow">WELCOME TO RISE2KING</div>
-        <h1>Choose Your Game</h1>
-        <p>Pick a game and begin your adventure.</p>
-      </section>
+<div class="king-guide" id="kingGuide">
+  <div class="king-face" id="kingFace">🫅</div>
+  <div class="king-bubble" id="kingBubble">
+    <button class="king-close" id="kingClose">×</button>
+    <span id="kingText">👑 <b>Welcome, warrior!</b> Scroll down... 2 best games from every kingdom below ⬇️</span>
+  </div>
+</div>
 
-      <section class="games" aria-label="Games">
+<div class="wrap">
+<header>
+  <div class="logo"><span class="crown">👑</span>RISE<span>2</span>KING</div>
+  <div class="header-note">Enter the world of games</div>
+</header>
 
-        <!-- 1. Conquer PJLand -->
-        <article class="game-card featured">
-          <div class="game-icon">⚔️</div>
-          <h2>Conquer PJLand</h2>
-          <p>Your journey to the kingdom starts here.</p>
-          <a class="play" href="level0.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<main>
+<section class="intro">
+  <div class="float">⚔️</div><div class="float">🏎️</div><div class="float">🧩</div><div class="float">👻</div>
+  <div class="eyebrow">✦ WELCOME TO RISE2KING ✦</div>
+  <h1>Choose Your Game</h1>
+  <p>Rise from nothing. Battle, race, solve, survive — and become the King.</p>
+  <div class="stats">
+    <div class="stat"><b>54</b><small>GAMES</small></div>
+    <div class="stat"><b>8</b><small>CATEGORIES</small></div>
+    <div class="stat"><b>100%</b><small>FREE TO PLAY</small></div>
+  </div>
+  <div class="scroll-hint">SCROLL TO EXPLORE THE KINGDOM<span class="arrow">⬇️</span></div>
+</section>
 
-        <!-- 2. Conquer PJ Territory -->
-        <article class="game-card">
-          <div class="game-icon">🏰</div>
-          <h2>Conquer PJ Territory</h2>
-          <p>Expand your territory and build your kingdom.</p>
-          <a class="play" href="conquer_pj_territory_strategy.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<nav class="cat-nav">
+  <a href="pjland/royal/index.html">👑 Royal</a>
+  <a href="pjland/adventure/index.html">🗺️ Adventure</a>
+  <a href="pjland/education/index.html">🎓 Education</a>
+  <a href="pjland/strategy/index.html">♟️ Strategy</a>
+  <a href="pjland/horror/index.html">👻 Horror</a>
+  <a href="pjland/fighting/index.html">🥊 Fighting</a>
+  <a href="pjland/racing/index.html">🏎️ Racing</a>
+  <a href="pjland/puzzle/index.html">🧩 Puzzle</a>
+</nav>
 
-        <!-- 3. Kings Builder -->
-        <article class="game-card">
-          <div class="game-icon">🔨</div>
-          <h2>Kings Builder</h2>
-          <p>Build your kingdom from the ground up.</p>
-          <a class="play" href="source_1795442196114.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- 👑 ROYAL : 2 games + More -->
+<section class="category" data-cat="royal">
+  <div class="cat-head">
+    <h2 class="cat-title">👑 Royal Games <span>14 games</span></h2>
+    <a class="more-btn" href="games/royal/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">⚔️</div><h3>Conquer PJLand</h3><p>Your journey to the kingdom starts here.</p><a class="play" href="level0.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="game-icon">🏰</div><h3>Conquer PJ Territory</h3><p>Expand your territory and build your kingdom.</p><a class="play" href="conquer_pj_territory_strategy.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
 
-        <!-- 4. KING'S NAVY -->
-        <article class="game-card">
-          <div class="game-icon">⚓</div>
-          <h2>KING'S NAVY</h2>
-          <p>Command your fleet and rule the seas.</p>
-          <a class="play" href="source_1795442249651.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- 🗺️ ADVENTURE : 2 games + More -->
+<section class="category" data-cat="adventure">
+  <div class="cat-head">
+    <h2 class="cat-title">🗺️ Adventure Games <span>10 games</span></h2>
+    <a class="more-btn" href="games/adventure/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🌊</div><h3>The Sunken Kingdom</h3><p>Dive into a kingdom lost under the sea.</p><a class="play" href="games/adventure/the-sunken-kingdom.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="game-icon">🌳</div><h3>The Last Tree</h3><p>Protect the last magical tree.</p><a class="play" href="games/adventure/the-last-tree.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
 
-        <!-- 5. Kings Sky Kingdom -->
-        <article class="game-card">
-          <div class="game-icon">☁️</div>
-          <h2>Kings Sky Kingdom</h2>
-          <p>Rise above and build your kingdom in the skies.</p>
-          <a class="play" href="source_1795442249651.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- 🎓 EDUCATION : 2 games + More -->
+<section class="category" data-cat="education">
+  <div class="cat-head">
+    <h2 class="cat-title">🎓 Education Games <span>5 games</span></h2>
+    <a class="more-btn" href="games/education/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="game-icon">🌍</div><h3>Globe Master</h3><p>Countries, capitals and flags quiz.</p><a class="play" href="games/education/globe-master.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">💻</div><h3>Code Breaker</h3><p>Learn coding logic by playing.</p><a class="play" href="games/education/code-breaker.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
 
-        <!-- 6. Kings Hunt -->
-        <article class="game-card">
-          <div class="game-icon">🏹</div>
-          <h2>Kings Hunt</h2>
-          <p>Track your prey and prove yourself as the king.</p>
-          <a class="play" href="the_king_s_hunt%20(1).html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- ♟️ STRATEGY : 2 games + More -->
+<section class="category" data-cat="strategy">
+  <div class="cat-head">
+    <h2 class="cat-title">♟️ Strategy Games <span>5 games</span></h2>
+    <a class="more-btn" href="games/strategy/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🏰</div><h3>Kingdom Builder</h3><p>Build, expand and defend.</p><a class="play" href="games/strategy/kingdom-builder.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="game-icon">🛡️</div><h3>Last Fortress</h3><p>Hold the fortress against waves.</p><a class="play" href="games/strategy/last-fortress.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
 
-        <!-- 7. Save the Queen -->
-        <article class="game-card">
-          <div class="game-icon">👸</div>
-          <h2>Save the Queen</h2>
-          <p>Embark on a dangerous mission to save the queen.</p>
-          <a class="play" href="save_the_queen.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- 👻 HORROR : 2 games + More -->
+<section class="category" data-cat="horror">
+  <div class="cat-head">
+    <h2 class="cat-title">👻 Horror Games <span>5 games</span></h2>
+    <a class="more-btn" href="games/horror/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🚪</div><h3>Room 13</h3><p>Do not open room 13.</p><a class="play" href="games/horror/room-13.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="game-icon">🌲</div><h3>Don't Enter the Woods</h3><p>Something is watching in the trees.</p><a class="play" href="games/horror/dont-enter-the-woods.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
 
-        <!-- 8. Royal Fishing Pond -->
-        <article class="game-card">
-          <div class="game-icon">🎣</div>
-          <h2>Royal Fishing Pond</h2>
-          <p>Relax by the royal pond and catch the biggest fish.</p>
-          <a class="play" href="royal_pond_fishing.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- 🥊 FIGHTING : 2 games + More -->
+<section class="category" data-cat="fighting">
+  <div class="cat-head">
+    <h2 class="cat-title">🥊 Fighting Games <span>5 games</span></h2>
+    <a class="more-btn" href="games/fighting/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🥷</div><h3>Shadow Fighter Arena</h3><p>Fight in the shadow arena.</p><a class="play" href="games/fighting/shadow-fighter-arena.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="game-icon">⚔️</div><h3>Shadow Warriors</h3><p>Warriors of the night clash.</p><a class="play" href="games/fighting/shadow-warriors.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
 
-        <!-- 9. Kings Wild Ride -->
-        <article class="game-card">
-          <div class="game-icon">🏇</div>
-          <h2>Kings Wild Ride</h2>
-          <p>Race through the wild and claim victory.</p>
-          <a class="play" href="kings_wild_race.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- 🏎️ RACING : 2 games + More -->
+<section class="category" data-cat="racing">
+  <div class="cat-head">
+    <h2 class="cat-title">🏎️ Racing Games <span>5 games</span></h2>
+    <a class="more-btn" href="games/racing/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="game-icon">🌃</div><h3>Neon Rush</h3><p>Street racing under neon lights.</p><a class="play" href="games/racing/neon-rush.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🚓</div><h3>Traffic Outlaws</h3><p>Escape through highway traffic.</p><a class="play" href="games/racing/traffic-outlaws.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
 
-        <!-- 10. Kings Court -->
-        <article class="game-card">
-          <div class="game-icon">👑</div>
-          <h2>Kings Court</h2>
-          <p>Enter the royal court and make your decisions.</p>
-          <a class="play" href="source_1795445963967.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<!-- 🧩 PUZZLE : 2 games + More -->
+<section class="category" data-cat="puzzle">
+  <div class="cat-head">
+    <h2 class="cat-title">🧩 Puzzle Games <span>10 games</span></h2>
+    <a class="more-btn" href="games/puzzle/index.html">VIEW MORE ➜</a>
+  </div>
+  <div class="games">
+    <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🔢</div><h3>2048 Merge</h3><p>Merge tiles to reach 2048.</p><a class="play" href="games/puzzle/2048-merge.html">▶ PLAY NOW</a></article>
+    <article class="game-card"><div class="game-icon">🃏</div><h3>Memory Match</h3><p>Match all emoji pairs.</p><a class="play" href="games/puzzle/memory-match.html">▶ PLAY NOW</a></article>
+  </div>
+</section>
+</main>
 
-        <!-- 11. Kings Throne -->
-        <article class="game-card">
-          <div class="game-icon">🪑</div>
-          <h2>Kings Throne</h2>
-          <p>Take the throne and prove you are worthy to rule.</p>
-          <a class="play" href="source_1795446003012.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<footer>👑 Rise2King — Rise from nothing. Become the King.</footer>
+</div>
 
-        <!-- 12. Kings Wild Hunt -->
-        <article class="game-card">
-          <div class="game-icon">🐺</div>
-          <h2>Kings Wild Hunt</h2>
-          <p>Enter the wilderness and master the hunt.</p>
-          <a class="play" href="source_1795446026973.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<button id="topBtn">⬆️</button>
 
-        <!-- 13. Kings Last Stand -->
-        <article class="game-card">
-          <div class="game-icon">🛡️</div>
-          <h2>Kings Last Stand</h2>
-          <p>Defend your kingdom when everything is on the line.</p>
-          <a class="play" href="source_1795446052132.html">
-            PLAY NOW&nbsp; →
-          </a>
-        </article>
+<script>
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
+},{threshold:.12});
+document.querySelectorAll(".game-card").forEach(c=>observer.observe(c));
 
-        <!-- 14. Kings Dungeon -->
-        <article class="game-card">
-          <div class="game-icon">⛓️</div
+const topBtn=document.getElementById("topBtn");
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+const kingBg=document.getElementById("kingBg");
+const kingText=document.getElementById("kingText");
+const kingBubble=document.getElementById("kingBubble");
+const progress=document.getElementById("scrollProgress");
+const KING_LINES={
+  royal:"⚔️ <b>Royal Games!</b> Only 2 here... tap VIEW MORE for all 14 👑",
+  adventure:"🗺️ <b>Adventure!</b> 8 more worlds hiding behind VIEW MORE ➜",
+  education:"🎓 <b>Education!</b> Smart king = strong king. More inside ➜",
+  strategy:"♟️ <b>Strategy!</b> Plan like a king. Horror coming below 👻",
+  horror:"👻 <b>Horror!</b> Room 13... dare to tap VIEW MORE?",
+  fighting:"🥊 <b>Fighting!</b> Prove your strength, warrior!",
+  racing:"🏎️ <b>Racing!</b> Fast like my royal horses!",
+  puzzle:"🧩 <b>Puzzle!</b> Last kingdom. 8 more puzzles inside ➜"
+};
+let currentCat="";
+function setKingLine(html){
+  if(kingText.innerHTML===html)return;
+  kingText.innerHTML=html;
+  kingBubble.classList.add("pop");
+  setTimeout(()=>kingBubble.classList.remove("pop"),260);
+}
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const pct=max>0?scrollY/max:0;
+  progress.style.width=(pct*100)+"%";
+  topBtn.style.display=scrollY>600?"block":"none";
+  kingBg.style.transform=`translateY(${70-pct*130}px) scale(${1+pct*.12})`;
+  kingBg.style.opacity=.13+pct*.17;
+  let found="";
+  document.querySelectorAll(".category").forEach(sec=>{
+    const r=sec.getBoundingClientRect();
+    if(r.top<innerHeight*.55 && r.bottom>innerHeight*.35) found=sec.dataset.cat;
+  });
+  if(scrollY<250){
+    currentCat="";
+    setKingLine("👑 <b>Welcome, warrior!</b> Scroll down... 2 best games from every kingdom below ⬇️");
+  }else if(found && found!==currentCat){
+    currentCat=found;
+    setKingLine(KING_LINES[found]);
+  }
+  if(pct>.97)
+    setKingLine("🏆 <b>You scrolled the whole kingdom!</b> Tap VIEW MORE or PLAY 👑");
+},{passive:true});
+
+const TAP_LINES=[
+  "👑 A king never gives up. Pick a game!",
+  "⚔️ My sword is ready. Is yours?",
+  "🏰 54 games. One throne. Yours?",
+  "🔥 Tap VIEW MORE to see full category!",
+  "🎲 Can't decide? Tap any PLAY button!"
+];
+document.getElementById("kingFace").onclick=()=>
+  setKingLine(TAP_LINES[Math.floor(Math.random()*TAP_LINES.length)]);
+document.getElementById("kingClose").onclick=()=>
+  document.getElementById("kingGuide").style.display="none";
+</script>
+</body>
+</html>
