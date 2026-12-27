@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traffic Outlaws – Highway Escape</title>
+<meta name="description" content="Race through busy highways, dodge moving traffic, collect coins, upgrade engine and handling, beat your best distance.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🚓 Traffic Outlaws</div>
+<div>🪙 Coins <b id="coins">0</b> &nbsp; 🏆 Best <b id="best">0</b>m
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>⬆️ Upgrade Your Car <small>(cost increases per level)</small></h2>
+<div class="actions">
+<button id="upEngine">🔥 Engine Lv.<span id="engineLv">1</span><br><small id="engineCost"></small></button>
+<button id="upHandling">🎯 Handling Lv.<span id="handlingLv">1</span><br><small id="handlingCost"></small></button>
+<button id="upArmor">🛡️ Armor Lv.<span id="armorLv">1</span><br><small id="armorCost"></small></button>
+</div>
+
+<div class="hud">
+<div>🏁 Distance<br><b id="distance">0</b>m</div>
+<div>🚀 Speed<br><b id="speed">0</b> km/h</div>
+<div>❤️ Car<br><b id="hp">100</b>%</div>
+<div>🪙 Coins<br><b id="raceCoins">0</b></div>
+</div>
+<p>🚨 Police Heat <b id="heat">⭐</b> &nbsp; | &nbsp; 😤 Near Miss Bonus <b id="nearMiss">0</b></p>
+
+<canvas id="game" width="440" height="560"></canvas>
+
+<p id="message">Press START. ← → / A D steer, ↑ / W accelerate, ↓ / S brake!</p>
+
+<div class="actions">
+<button id="startBtn" class="primary">▶️ START ESCAPE</button>
+<button id="pauseBtn">⏸️ Pause</button>
+</div>
+<div class="controls">
+<button id="leftBtn">⬅️</button>
+<button id="brakeBtn" class="brake">🛑</button>
+<button id="gasBtn" class="gas">⛽</button>
+<button id="rightBtn">➡️</button>
+</div>
+<p><small>Mobile: buttons or swipe. Dodge 🚗🚙🚚 traffic, collect 🪙, near-miss traffic for bonus coins!</small></p>
+</main>
+<script src="script.js"></script>
+</body></html>
