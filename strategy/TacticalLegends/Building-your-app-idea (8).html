@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactical Legends – The Perfect Move</title>
+<meta name="description" content="Lead a small team through turn-based tactical missions. Use terrain, positioning and special abilities. Every move matters.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">♟️ Tactical Legends</div>
+<div>🎯 Mission <b id="mission">1</b>/5 &nbsp; 🔄 Turn <b id="turn">1</b> &nbsp; ⭐ <b id="score">0</b>
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<p id="message">Select a hero, move on blue tiles, then click an enemy in range to attack.</p>
+<div id="board"></div>
+
+<section id="heroPanel">
+<h2 id="heroName">Select a Hero</h2>
+<p id="heroInfo">🗡️ Knight: strong melee &nbsp; 🏹 Archer: long range &nbsp; 🔮 Mage: area magic &nbsp; 💚 Healer: heal ally</p>
+<div class="actions">
+<button id="abilityBtn">✨ Special Ability</button>
+<button id="waitBtn">⏸️ Wait Hero</button>
+<button id="endTurnBtn" class="primary">▶️ End Turn</button>
+<button id="resetBtn">Reset Mission</button>
+</div>
+</section>
+
+<h2>Terrain Guide</h2>
+<p>🌲 Forest: +Defense, enemy damage reduced &nbsp; ⛰️ Hill: +Attack range/damage<br>
+🌊 Water: cannot move &nbsp; 🪨 Rock: blocked, gives cover next to it</p>
+<div id="log"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
