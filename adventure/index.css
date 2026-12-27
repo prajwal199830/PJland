@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --abyss: #041e33;
+  --deep: #062a43;
+  --surface: #0a3a56;
+  --foam: #e8f6f3;
+  --mist: #a8cfd8;
+  --gold: #f2c14e;
+  --coral: #ff7a66;
+  --kelp: #3ecf9a;
+}
+html, body { margin: 0; padding: 0; background: var(--abyss); overscroll-behavior: none; }
+body { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--foam); }
+.font-display { font-family: Georgia, "Times New Roman", serif; letter-spacing: .02em; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-46vh); opacity: 0; } }
+@keyframes pulse-red { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes toast-in { from { transform: translateY(14px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes glow-pulse { 0%,100% { box-shadow: 0 0 18px rgba(242,193,78,.45); } 50% { box-shadow: 0 0 34px rgba(242,193,78,.85); } }
+.anim-toast { animation: toast-in .35s ease both; }
+.anim-warn { animation: pulse-red 1s ease infinite; }
+.anim-glow { animation: glow-pulse 2s ease infinite; }
+canvas { touch-action: none; }
+.no-select { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
