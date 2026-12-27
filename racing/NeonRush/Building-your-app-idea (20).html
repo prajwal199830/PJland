@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Rush – Future Racing</title>
+<meta name="description" content="Race futuristic vehicles through neon cities and tunnels. Use nitro boost, dodge moving obstacles and unlock vehicles.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🏎️ Neon Rush</div>
+<div>🪙 Coins <b id="coins">0</b> &nbsp; 🏆 Best <b id="best">0</b>m
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>🚗 Choose Futuristic Vehicle</h2>
+<div id="vehicles" class="cards"></div>
+
+<div class="hud">
+<div>🏁 Distance<br><b id="distance">0</b>m</div>
+<div>🚀 Speed<br><b id="speed">0</b> km/h</div>
+<div>❤️ Hull<br><b id="hp">100</b>%</div>
+<div>🪙 Race Coins<br><b id="raceCoins">0</b></div>
+</div>
+<p>🔥 Nitro <span class="nitroBar"><span id="nitroFill"></span></span> <b id="nitro">50</b>/100</p>
+
+<canvas id="game" width="420" height="560"></canvas>
+
+<p id="message">Press START, use ← → or A/D to steer, SPACE / ↑ for nitro!</p>
+
+<div class="actions">
+<button id="startBtn" class="primary">▶️ START RACE</button>
+<button id="pauseBtn">⏸️ Pause</button>
+</div>
+<div class="controls">
+<button id="leftBtn">⬅️</button>
+<button id="nitroBtn" class="nitro">🔥 NITRO</button>
+<button id="rightBtn">➡️</button>
+</div>
+<p><small>Mobile: tap ◀ ▶ buttons or swipe on track. Collect 🪙 coins + ⚡ nitro. Avoid 🚧 🛸 🚗 obstacles!</small></p>
+</main>
+<script src="script.js"></script>
+</body></html>
