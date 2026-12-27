@@ -1,0 +1,29 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at top,#1a237e,#050510 65%);color:#fff;text-align:center;min-height:100vh}
+body.light{background:linear-gradient(#e3f2fd,#fff3e0);color:#263238}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;background:#00000066}
+.logo{font-size:24px;font-weight:900}main{max-width:1020px;margin:auto;padding:16px 12px 40px}
+button{cursor:pointer;border:2px solid #5e35b1;background:#fff;color:#311b92;padding:11px 15px;border-radius:14px;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.resources div{background:#ffffff18;border:1px solid #ffffff33;border-radius:14px;padding:12px}
+body.light .resources div{background:#fff}.resources b{font-size:22px}
+#message{font-size:18px;font-weight:800;min-height:28px}
+#galaxy{position:relative;height:520px;background:
+radial-gradient(circle at 20% 30%,#ffffff22 1px,transparent 2px),
+radial-gradient(circle at 80% 20%,#ffffff33 1px,transparent 2px),
+radial-gradient(circle at 60% 80%,#ffffff22 1px,transparent 2px),#07071d;
+border:2px solid #5e35b1;border-radius:20px;overflow:hidden}
+.planet{position:absolute;transform:translate(-50%,-50%);background:none;border:none;color:#fff;
+font-size:46px;padding:4px;line-height:1;text-shadow:0 0 14px #7c4dff}
+.planet small{display:block;font-size:11px;font-weight:800;margin-top:3px}
+.planet.selected{outline:3px solid #ffca28;border-radius:50%}
+.planet.owned{filter:drop-shadow(0 0 12px #00e5ff)}
+.planet.enemy{filter:drop-shadow(0 0 12px #ff1744)}
+#planetPanel{background:#ffffff14;border:1px solid #ffffff2a;border-radius:18px;padding:8px 14px 16px;margin:16px 0}
+body.light #planetPanel{background:#fff}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.actions small{display:block;opacity:.7;margin-top:4px}
+.primary{background:#ffca28;color:#4a2c00;border-color:#ff8f00;font-size:17px}
+#goals{text-align:left;max-width:680px;margin:auto;background:#ffffff14;border-radius:16px;padding:16px 22px;line-height:1.9}
+body.light #goals{background:#fff}
+@media(max-width:620px){#galaxy{height:460px}.planet{font-size:36px}}

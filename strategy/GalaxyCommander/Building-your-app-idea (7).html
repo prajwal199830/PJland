@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxy Commander – Conquer Space</title>
+<meta name="description" content="Discover planets, build space stations, manage fuel and resources, command your fleet and conquer the galaxy.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🚀 Galaxy Commander</div>
+<div>📅 Cycle <b id="cycle">1</b> &nbsp; 🌌 <b id="rank">Explorer</b>
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<section class="resources">
+<div>💎 Credits<br><b id="credits">0</b></div>
+<div>⛽ Fuel<br><b id="fuel">0</b></div>
+<div>🔩 Alloys<br><b id="alloys">0</b></div>
+<div>⚡ Energy<br><b id="energy">0</b></div>
+<div>🛰️ Fleet Power<br><b id="fleet">0</b></div>
+<div>🪐 Planets<br><b id="owned">1</b>/12</div>
+<div>🛸 Stations<br><b id="stations">0</b></div>
+</section>
+
+<p id="message">Commander, select a planet. Discover it, send your fleet, then colonize or battle.</p>
+<div id="galaxy"></div>
+
+<section id="planetPanel">
+<h2 id="planetName">Select a Planet</h2>
+<p id="planetInfo">Unknown planets are marked ❓. Discovery costs fuel.</p>
+<div class="actions">
+<button id="discoverBtn">🔭 Discover<br><small>15 Fuel</small></button>
+<button id="colonizeBtn">🪐 Colonize<br><small>50 Credits, 20 Fuel</small></button>
+<button id="battleBtn">⚔️ Attack Fleet<br><small>Uses Fleet Power</small></button>
+<button id="stationBtn">🛸 Build Station<br><small>80 Credits, 40 Alloys</small></button>
+<button id="mineBtn">⛏️ Mine Resources<br><small>10 Fuel</small></button>
+</div>
+</section>
+
+<div class="actions">
+<button id="nextCycleBtn" class="primary">🌌 Next Cycle / Collect</button>
+<button id="buildShipBtn">🛰️ Build Warship<br><small>60 Credits, 30 Alloys, 20 Energy</small></button>
+<button id="refuelBtn">⛽ Buy Fuel x50<br><small>40 Credits</small></button>
+<button id="resetBtn">Reset Galaxy</button>
+</div>
+
+<h2>🏆 Galaxy Goals</h2>
+<div id="goals"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
