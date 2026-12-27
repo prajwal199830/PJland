@@ -1,1 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Games — Play Free | Rise2King</title>
+<meta name="description" content="Play free royal king games on Rise2King: Conquer PJLand, King's Court, King's Throne, Save The Queen and more.">
+<meta name="theme-color" content="#080705">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;padding:0 22px;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden;
+background:linear-gradient(#1a0f2e 0%,#241108 40%,#120a05 75%,#050403 100%)}
 
+/* ===== ROYAL BACKGROUND ===== */
+.royal-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.royal-bg svg{width:100%;height:100%;display:block}
+.big-crown{position:absolute;top:78px;left:50%;transform:translateX(-50%);
+font-size:74px;opacity:.28;animation:crownFloat 3.5s ease-in-out infinite;
+filter:drop-shadow(0 0 22px #ffca28)}
+@keyframes crownFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-3deg)}
+50%{transform:translateX(-50%) translateY(-14px) rotate(3deg)}}
+.sparkle{position:absolute;font-size:18px;opacity:.8;animation:spark 2.4s ease-in-out infinite}
+.sparkle:nth-child(2){left:8%;top:22%}.sparkle:nth-child(3){right:10%;top:30%;animation-delay:.7s}
+.sparkle:nth-child(4){left:16%;top:58%;animation-delay:1.2s}.sparkle:nth-child(5){right:15%;top:66%;animation-delay:.4s}
+.sparkle:nth-child(6){left:45%;top:14%;animation-delay:1.6s}
+@keyframes spark{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.3) rotate(20deg)}}
+.torch{position:absolute;bottom:16%;font-size:46px;animation:torchFlicker .5s ease-in-out infinite alternate;
+filter:drop-shadow(0 0 18px #ff9800)}
+.torch.left{left:18px}.torch.right{right:18px;animation-delay:.25s}
+@keyframes torchFlicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.12) rotate(2deg)}}
+.banner{position:absolute;top:0;font-size:54px;opacity:.55;transform-origin:top center;
+animation:bannerSway 4s ease-in-out infinite}
+.banner.left{left:4%}.banner.right{right:4%;animation-delay:1.4s}
+@keyframes bannerSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.coin{position:absolute;top:-40px;font-size:24px;opacity:.75;animation:coinFall 9s linear infinite}
+.coin.c1{left:12%}.coin.c2{left:38%;animation-delay:3s}.coin.c3{left:66%;animation-delay:5.5s}.coin.c4{left:88%;animation-delay:1.8s}
+@keyframes coinFall{to{transform:translateY(112vh) rotate(340deg)}}
+
+#scrollProgress{position:fixed;top:0;left:0;height:5px;width:0;z-index:50;
+background:linear-gradient(90deg,#8b642b,#ffca28,#fff59d);box-shadow:0 0 14px #ffca28}
+.king-guide{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;
+align-items:flex-end;gap:10px;max-width:min(340px,82vw)}
+.king-face{font-size:58px;line-height:1;filter:drop-shadow(0 8px 14px #000c);
+animation:kingBob 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes kingBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.king-bubble{position:relative;background:#fff8e1;color:#3a270e;border:2px solid #c49a4e;
+border-radius:16px;padding:12px 14px;font:600 14px/1.45 Arial;box-shadow:0 12px 28px #000a;transition:.25s}
+.king-bubble::before{content:"";position:absolute;left:-11px;bottom:16px;
+border:6px solid transparent;border-right-color:#fff8e1}
+.king-bubble b{color:#8b642b}
+.king-bubble.pop{transform:scale(1.06) rotate(-1deg)}
+.king-close{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border:none;
+border-radius:50%;background:#8b642b;color:#fff;cursor:pointer;font-weight:bold}
+.wrap{width:min(1120px,100%);margin:0 auto;position:relative;z-index:1}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid rgba(213,174,96,.2)}
+.logo{color:#e4c77f;font:bold 28px Georgia,serif;letter-spacing:2px;text-decoration:none;text-shadow:0 0 18px #ffca2866}
+.logo span{color:#fff}
+.crown{display:inline-block;margin-right:9px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+.back-btn{padding:11px 18px;border-radius:999px;border:2px solid #ffca28;color:#ffca28;
+font-size:12px;font-weight:900;letter-spacing:1px;text-decoration:none;transition:.2s;background:#0008}
+.back-btn:hover{background:#ffca28;color:#3a270e;transform:translateX(-4px)}
+.intro{text-align:center;padding:52px 10px 20px;position:relative}
+.float{position:absolute;font-size:34px;opacity:.85;animation:floaty 4s ease-in-out infinite}
+.float:nth-child(1){left:4%;top:35px}.float:nth-child(2){right:5%;top:55px;animation-delay:1s}
+.float:nth-child(3){left:13%;bottom:8px;animation-delay:1.8s;font-size:26px}
+.float:nth-child(4){right:14%;bottom:18px;animation-delay:.5s;font-size:26px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.eyebrow{color:#e4c77f;font-size:11px;letter-spacing:5px;margin-bottom:15px}
+h1{font:bold clamp(38px,7vw,64px) Georgia,serif;line-height:1.05;
+background:linear-gradient(90deg,#fff8e1,#ffca28,#ffb300,#fff59d,#fff8e1);
+background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shineText 4s linear infinite}
+@keyframes shineText{to{background-position:220% center}}
+.intro p{color:#e8dcc0;font:16px/1.8 Georgia,serif;margin:16px auto 0;max-width:640px;text-shadow:0 2px 8px #000}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:#0009;border:1px solid rgba(255,202,40,.4);border-radius:14px;padding:13px 20px}
+.stat b{display:block;font-size:24px;color:#ffca28}.stat small{color:#bdb09a;letter-spacing:1px}
+.searchbar{max-width:560px;margin:28px auto 0;position:relative}
+.searchbar input{width:100%;padding:16px 20px 16px 50px;border-radius:999px;
+border:2px solid rgba(255,202,40,.5);background:#000c;color:#fff;font-size:16px;outline:none}
+.searchbar input:focus{border-color:#ffca28;box-shadow:0 0 22px #ffca2855}
+.searchbar span{position:absolute;left:19px;top:15px;font-size:19px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 0 32px;
+position:sticky;top:0;background:rgba(8,7,5,.94);z-index:5}
+.cat-nav a{padding:11px 16px;border:1px solid rgba(203,162,83,.45);border-radius:999px;
+background:#171108;color:#e7cc91;font-weight:bold;font-size:13px;text-decoration:none;transition:.2s}
+.cat-nav a:hover{transform:translateY(-2px)}
+.cat-nav a.active{background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff8e1;border-color:#ffca28}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:20px}
+.game-card{position:relative;overflow:hidden;min-height:225px;padding:26px 22px;display:flex;
+flex-direction:column;align-items:center;justify-content:center;text-align:center;
+border:1px solid rgba(255,202,40,.32);border-radius:16px;
+background:linear-gradient(145deg,rgba(46,32,10,.94),rgba(16,10,5,.96));
+box-shadow:0 12px 30px rgba(0,0,0,.4);transition:.25s;opacity:0;transform:translateY(24px)}
+.game-card.show{opacity:1;transform:translateY(0)}
+.game-card::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+background:linear-gradient(100deg,transparent,#ffffff2e,transparent);transform:skewX(-20deg);transition:.55s}
+.game-card:hover{transform:translateY(-7px) scale(1.02);border-color:#ffca28;
+box-shadow:0 18px 38px #000a,0 0 24px #ffca2838}
+.game-card:hover::after{left:125%}
+.badge{position:absolute;top:13px;right:-30px;transform:rotate(38deg);background:#e91e63;color:#fff;
+font-size:10px;font-weight:900;letter-spacing:1px;padding:5px 34px}
+.badge.new{background:#00bfa5}
+.game-icon{font-size:48px;margin-bottom:16px;filter:drop-shadow(0 8px 12px #0009);transition:.25s}
+.game-card:hover .game-icon{transform:scale(1.18) rotate(-5deg)}
+.game-card h3{color:#ffe082;font:bold 22px Georgia,serif}
+.game-card p{color:#d8c9a8;font:13px/1.6 Georgia,serif;margin-top:10px}
+.play{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:999px;
+background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff8e1;font-size:11px;font-weight:900;
+letter-spacing:1.5px;text-decoration:none;box-shadow:0 7px 16px #0008;transition:.2s}
+.play:hover{transform:scale(1.07)}
+.no-result{display:none;text-align:center;color:#bdb09a;padding:45px 10px;font:18px Georgia,serif}
+.next-cat{text-align:center;padding:26px 0 10px}
+.next-cat a{display:inline-block;padding:15px 28px;border-radius:999px;text-decoration:none;background:#0009;
+border:2px solid #29b6f6;color:#7fd4f7;font-weight:900;letter-spacing:1px;transition:.2s}
+.next-cat a:hover{background:#0288d1;color:#fff;box-shadow:0 0 24px #29b6f666}
+footer{border-top:1px solid rgba(213,174,96,.16);margin-top:30px;padding:24px 0 90px;
+color:#c9bda0;text-align:center;font-size:12px;text-shadow:0 2px 6px #000}
+footer a{color:#e7cc91}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:9;width:50px;height:50px;border:none;border-radius:50%;
+background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff;font-size:21px;cursor:pointer;display:none}
+@media(max-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.float,.banner{display:none}
+.big-crown{font-size:48px}.torch{font-size:32px}}
+@media(max-width:700px){.king-face{font-size:44px}.king-bubble{font-size:13px}}
+@media(max-width:500px){body{padding:0 14px}header{height:70px}.logo{font-size:22px}
+.games{gap:12px}.game-card{min-height:190px;padding:18px 12px}.game-card h3{font-size:18px}.game-icon{font-size:37px}}
+</style>
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+
+<!-- 👑 ROYAL BACKGROUND : castle + throne + red carpet -->
+<div class="royal-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- moon -->
+    <circle cx="180" cy="120" r="46" fill="#fff8e1" opacity=".9"/>
+    <circle cx="205" cy="105" r="40" fill="#1a0f2e" opacity=".55"/>
+    <!-- stars -->
+    <g fill="#fff59d">
+      <circle cx="420" cy="80" r="3"/><circle cx="640" cy="50" r="2.5"/><circle cx="900" cy="90" r="3"/>
+      <circle cx="1150" cy="60" r="2.5"/><circle cx="1320" cy="150" r="3"/><circle cx="300" cy="220" r="2.5"/>
+      <circle cx="1080" cy="220" r="2.5"/><circle cx="720" cy="150" r="2"/>
+    </g>
+    <!-- big castle -->
+    <g fill="#150d06" opacity=".95">
+      <rect x="520" y="420" width="400" height="300"/>
+      <rect x="460" y="340" width="80" height="380"/>
+      <rect x="900" y="340" width="80" height="380"/>
+      <rect x="665" y="300" width="110" height="420"/>
+      <path d="M450 340 L500 255 L550 340Z"/>
+      <path d="M890 340 L940 255 L990 340Z"/>
+      <path d="M655 300 L720 195 L785 300Z"/>
+    </g>
+    <!-- castle flags -->
+    <g>
+      <rect x="718" y="140" width="4" height="58" fill="#cfd8dc"/>
+      <path d="M722 140 L772 152 L722 166Z" fill="#e91e63"/>
+      <rect x="498" y="212" width="4" height="46" fill="#cfd8dc"/>
+      <path d="M502 212 L542 222 L502 234Z" fill="#ffca28"/>
+      <rect x="938" y="212" width="4" height="46" fill="#cfd8dc"/>
+      <path d="M942 212 L982 222 L942 234Z" fill="#ffca28"/>
+    </g>
+    <!-- glowing windows -->
+    <g fill="#ffca28" opacity=".92">
+      <rect x="700" y="350" width="40" height="58" rx="20"/>
+      <rect x="482" y="400" width="36" height="52" rx="18"/>
+      <rect x="922" y="400" width="36" height="52" rx="18"/>
+      <rect x="580" y="500" width="34" height="50" rx="17"/>
+      <rect x="826" y="500" width="34" height="50" rx="17"/>
+      <rect x="580" y="600" width="34" height="50" rx="17"/>
+      <rect x="826" y="600" width="34" height="50" rx="17"/>
+    </g>
+    <!-- main gate -->
+    <path d="M665 720 L665 600 Q720 545 775 600 L775 720Z" fill="#ff9800" opacity=".9"/>
+    <path d="M685 720 L685 612 Q720 575 755 612 L755 720Z" fill="#3a270e"/>
+    <!-- side hills -->
+    <path fill="#0d0803" opacity=".95" d="M0 720 Q220 640 460 705 L460 900 L0 900Z"/>
+    <path fill="#0d0803" opacity=".95" d="M1440 720 Q1220 640 980 705 L980 900 L1440 900Z"/>
+    <!-- red carpet to throne -->
+    <path d="M665 720 L775 720 L900 900 L540 900Z" fill="#b71c1c" opacity=".85"/>
+    <path d="M690 720 L750 720 L845 900 L595 900Z" fill="#d32f2f" opacity=".8"/>
+    <g stroke="#ffca28" stroke-width="4" opacity=".7">
+      <line x1="665" y1="720" x2="540" y2="900"/>
+      <line x1="775" y1="720" x2="900" y2="900"/>
+    </g>
+  </svg>
+  <div class="big-crown">👑</div>
+  <div class="sparkle">✨</div><div class="sparkle">✨</div><div class="sparkle">⭐</div>
+  <div class="sparkle">✨</div><div class="sparkle">⭐</div>
+  <div class="banner left">🚩</div><div class="banner right">🚩</div>
+  <div class="torch left">🔥</div><div class="torch right">🔥</div>
+  <div class="coin c1">🪙</div><div class="coin c2">🪙</div>
+  <div class="coin c3">🪙</div><div class="coin c4">🪙</div>
+</div>
+
+<div class="king-guide" id="kingGuide">
+  <div class="king-face" id="kingFace">🫅</div>
+  <div class="king-bubble" id="kingBubble">
+    <button class="king-close" id="kingClose">×</button>
+    <span id="kingText">👑 <b>Welcome to my Royal Court!</b> Walk the red carpet, pick your game ⬇️</span>
+  </div>
+</div>
+
+<div class="wrap">
+<header>
+  <a class="logo" href="../index.html"><span class="crown">👑</span>RISE<span>2</span>KING</a>
+  <a class="back-btn" href="../index.html">⬅ ALL GAMES</a>
+</header>
+
+<main>
+<section class="intro">
+  <div class="float">👑</div><div class="float">🏰</div><div class="float">⚔️</div><div class="float">👸</div>
+  <div class="eyebrow">✦ ROYAL GAMES ✦</div>
+  <h1>👑 Royal Games</h1>
+  <p>Conquer lands, build kingdoms, save the queen — your throne is waiting.</p>
+  <div class="stats">
+    <div class="stat"><b>14</b><small>GAMES</small></div>
+    <div class="stat"><b>100%</b><small>FREE TO PLAY</small></div>
+    <div class="stat"><b>0</b><small>DOWNLOAD</small></div>
+  </div>
+  <div class="searchbar"><span>🔍</span>
+    <input id="search" type="search" placeholder="Search royal games...">
+  </div>
+</section>
+
+<nav class="cat-nav">
+  <a href="../index.html">🏠 All Games</a>
+  <a href="index.html" class="active">👑 Royal</a>
+  <a href="../adventure/index.html">🗺️ Adventure</a>
+  <a href="../education/index.html">🎓 Education</a>
+  <a href="../strategy/index.html">♟️ Strategy</a>
+  <a href="../horror/index.html">👻 Horror</a>
+  <a href="../fighting/index.html">🥊 Fighting</a>
+  <a href="../racing/index.html">🏎️ Racing</a>
+  <a href="../puzzle/index.html">🧩 Puzzle</a>
+</nav>
+
+<div class="games" id="games">
+  <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🗺️</div><h3>Conquer PJLand</h3><p>Start from nothing. Conquer the land.</p><a class="play" href="../level0.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">⚔️</div><h3>Conquer PJ Territory</h3><p>Take territory, expand your kingdom.</p><a class="play" href="../conquer_pj_territory_strategy.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🏰</div><h3>Kings Builder</h3><p>Build your royal kingdom.</p><a class="play" href="../source_1795442196114.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">⚓</div><h3>King's Navy</h3><p>Command the royal navy fleet.</p><a class="play" href="../source_1795442249651.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">☁️</div><h3>Kings Sky Kingdom</h3><p>A kingdom above the clouds.</p><a class="play" href="../kings-sky-kingdom.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🏹</div><h3>The King's Hunt</h3><p>Hunt in the royal forest.</p><a class="play" href="../the_king_s_hunt%20(1).html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">👸</div><h3>Save The Queen</h3><p>Rescue the queen, save the kingdom.</p><a class="play" href="../save_the_queen.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🎣</div><h3>Royal Pond Fishing</h3><p>Fish in the royal pond.</p><a class="play" href="../royal_pond_fishing.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🐎</div><h3>Kings Wild Race</h3><p>Race for the royal crown.</p><a class="play" href="../kings_wild_race.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🏛️</div><h3>Kings Court</h3><p>Rule your royal court wisely.</p><a class="play" href="../source_1795445963967.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🪑</div><h3>Kings Throne</h3><p>Claim and protect your throne.</p><a class="play" href="../source_1795446003012.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🦌</div><h3>Kings Wild Hunt</h3><p>The wild royal hunt begins.</p><a class="play" href="../source_1795446026973.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🛡️</div><h3>Kings Last Stand</h3><p>Defend the kingdom till the end.</p><a class="play" href="../source_1795446052132.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="badge new">NEW</div><div class="game-icon">⛓️</div><h3>Kings Dungeon</h3><p>Escape the dark royal dungeon.</p><a class="play" href="../kings-dungeon.html">▶ PLAY NOW</a></article>
+</div>
+
+<div class="no-result" id="noResult">😢 No royal game found. Try another name.</div>
+
+<div class="next-cat">
+  <a href="../adventure/index.html">NEXT CATEGORY: 🗺️ ADVENTURE GAMES ➜</a>
+</div>
+</main>
+
+<footer>👑 <a href="../index.html">Rise2King</a> — Rise from nothing. Become the King.</footer>
+</div>
+
+<button id="topBtn">⬆️</button>
+
+<script>
+document.getElementById("search").addEventListener("input",function(){
+  const q=this.value.trim().toLowerCase();let visible=0;
+  document.querySelectorAll(".game-card").forEach(card=>{
+    const show=card.textContent.toLowerCase().includes(q);
+    card.style.display=show?"":"none";
+    if(show){visible++;card.classList.add("show")}
+  });
+  document.getElementById("noResult").style.display=visible?"none":"block";
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
+},{threshold:.12});
+document.querySelectorAll(".game-card").forEach(c=>observer.observe(c));
+
+const topBtn=document.getElementById("topBtn");
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+const kingText=document.getElementById("kingText");
+const kingBubble=document.getElementById("kingBubble");
+const progress=document.getElementById("scrollProgress");
+function setKingLine(html){
+  if(kingText.innerHTML===html)return;
+  kingText.innerHTML=html;
+  kingBubble.classList.add("pop");
+  setTimeout(()=>kingBubble.classList.remove("pop"),260);
+}
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const pct=max>0?scrollY/max:0;
+  progress.style.width=(pct*100)+"%";
+  topBtn.style.display=scrollY>600?"block":"none";
+  if(scrollY<250)
+    setKingLine("👑 <b>Welcome to my Royal Court!</b> Walk the red carpet, pick your game ⬇️");
+  else if(pct>.9)
+    setKingLine("🏆 <b>All 14 royal games seen!</b> Now claim your throne 👑");
+  else if(pct>.45)
+    setKingLine("⚔️ Conquer, build, rescue... a king does it all!");
+},{passive:true});
+
+const TAP_LINES=[
+  "👑 A king never waits. Tap PLAY!",
+  "🗺️ Conquer PJLand is HOT right now 🔥",
+  "👸 The Queen is waiting to be saved!",
+  "🪑 My throne... can you protect it?",
+  "🪙 Gold coins falling — that's royal luck!"
+];
+document.getElementById("kingFace").onclick=()=>
+  setKingLine(TAP_LINES[Math.floor(Math.random()*TAP_LINES.length)]);
+document.getElementById("kingClose").onclick=()=>
+  document.getElementById("kingGuide").style.display="none";
+</script>
+</body>
+</html>
