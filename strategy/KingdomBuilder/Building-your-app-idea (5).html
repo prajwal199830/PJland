@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kingdom Builder – Rule Your Empire</title>
+<meta name="description" content="Start with a tiny village, build houses farms and castles, collect gold wood stone, train soldiers and expand your kingdom.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">👑 Kingdom Builder</div>
+<div>📅 Day <b id="day">1</b> &nbsp; 🏰 <b id="titleRank">Village</b>
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<section class="resources">
+<div>🪙 Gold<br><b id="gold">0</b></div>
+<div>🪵 Wood<br><b id="wood">0</b></div>
+<div>🪨 Stone<br><b id="stone">0</b></div>
+<div>🌾 Food<br><b id="food">0</b></div>
+<div>👥 People<br><b id="pop">0</b>/<b id="popCap">0</b></div>
+<div>⚔️ Soldiers<br><b id="soldiers">0</b></div>
+<div>🗺️ Land<br><b id="land">1</b></div>
+<div>😊 Happy<br><b id="happy">0</b>%</div>
+</section>
+
+<div id="kingdomView">🏕️</div>
+<p id="message">Welcome, ruler! Build houses and farms first, then end the day to collect resources.</p>
+
+<div class="actions">
+<button id="nextDayBtn" class="primary">🌅 End Day / Collect</button>
+<button id="expandBtn">🗺️ Expand Territory<br><small>Cost: 50 Gold, 10 Soldiers</small></button>
+<button id="taxBtn">🪙 Collect Tax<br><small>+Gold, -Happiness</small></button>
+<button id="resetBtn">Reset Kingdom</button>
+</div>
+
+<h2>🏗️ Build</h2>
+<div id="buildGrid" class="cards"></div>
+
+<h2>⚔️ Army</h2>
+<div class="cards">
+<button class="build" id="trainBtn">⚔️ Train Soldier<small>Cost: 20 Gold, 10 Food<br>Defend + Expand</small></button>
+<button class="build" id="train5Btn">🛡️ Train 5 Soldiers<small>Cost: 90 Gold, 45 Food<br>10% discount</small></button>
+</div>
+
+<h2>🏆 Empire Goals</h2>
+<div id="goals"></div>
+</main>
+<script src="script.js"></script>
+</body></html>

@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#fff3cd,#dcedc8);color:#263238;text-align:center}
+body.dark{background:#141a12;color:#fff}body.dark .build,body.dark .resources div{background:#24301f;color:#fff}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;background:#5d4037;color:#fff}
+.logo{font-size:24px;font-weight:900}main{max-width:1020px;margin:auto;padding:18px 14px 40px}
+button{cursor:pointer;border:2px solid #5d4037;background:#fff;color:#4e342e;padding:11px 16px;border-radius:14px;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}
+.resources div{background:#fff;border-radius:14px;padding:12px}.resources b{font-size:22px}
+#kingdomView{font-size:64px;line-height:1.35;background:linear-gradient(#b3e5fc,#c5e1a5);
+border-radius:20px;padding:24px;margin:18px 0;min-height:150px;word-break:break-all}
+body.dark #kingdomView{background:linear-gradient(#102a43,#1b3a1b)}
+#message{font-size:18px;font-weight:700;min-height:28px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px}
+.primary{background:#ffca28;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.build{padding:18px;font-size:19px;text-align:left}.build small{display:block;opacity:.75;margin-top:8px;line-height:1.5}
+#goals{text-align:left;max-width:700px;margin:auto;background:#ffffff88;border-radius:16px;padding:16px 22px;line-height:1.9}
+body.dark #goals{background:#24301f}
