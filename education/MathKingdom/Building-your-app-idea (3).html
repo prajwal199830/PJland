@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Kingdom – Save the Numbers</title>
+<meta name="description" content="Solve addition, subtraction, multiplication, fractions and percentages. Mental math and boss battles to save Math Kingdom.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">👑 Math Kingdom</div>
+<div>⭐ <b id="score">0</b> &nbsp; 🏰 Level <b id="level">1</b> &nbsp; 🔢 Saved <b id="saved">0</b>/12
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<section id="home" class="screen active">
+<h1>Math Kingdom</h1><p class="tag">Save the Numbers</p>
+<p>🧙 An evil wizard has stolen the kingdom's numbers.<br>Solve math puzzles to restore the world.</p>
+<div class="cards">
+<button class="mode" data-mode="mixed">🏰 Kingdom Quest<small>All math mixed</small></button>
+<button class="mode" data-mode="basic">➕ Add, Subtract, Multiply<small>Basic operations</small></button>
+<button class="mode" data-mode="fraction">🍰 Fractions & %<small>Fractions and percentages</small></button>
+<button class="mode" data-mode="mental">🧠 Mental Math<small>Fast thinking</small></button>
+<button class="mode" data-mode="boss">🧙 Boss Battle<small>Defeat the Wizard!</small></button>
+<button class="mode" data-mode="timed">⏱️ Timed Challenge<small>60 seconds</small></button>
+</div>
+<div>Difficulty:
+<button class="diff active" data-diff="easy">Easy</button>
+<button class="diff" data-diff="medium">Medium</button>
+<button class="diff" data-diff="hard">Hard</button></div>
+
+<h2>🔢 Numbers You Saved</h2>
+<p>Every 3 correct answers save 1 stolen number.</p>
+<div id="numberGrid"></div>
+<button id="resetBtn">Reset Progress</button>
+</section>
+
+<section id="game" class="screen">
+<div class="topbar"><button id="quitBtn">← Kingdom</button><span id="qInfo"></span>
+<span id="timer"></span><span>❤️ <b id="lives">3</b></span><span>🔥 <b id="streak">0</b></span></div>
+<div class="progress"><div id="progressBar"></div></div>
+
+<div id="bossArea" class="hidden">
+<div id="bossFace">🧙‍♂️</div>
+<div>Wizard HP</div><div class="hpbar"><div id="bossHp"></div></div>
+<div>Your HP</div><div class="hpbar player"><div id="playerHp"></div></div>
+</div>
+
+<div id="visual">🔢</div><h2 id="question"></h2><p id="hint"></p>
+<div id="options"></div><p id="feedback"></p>
+<button id="nextBtn" class="primary hidden">Next →</button>
+</section>
+
+<section id="result" class="screen">
+<div class="trophy" id="resultIcon">👑</div><h1 id="resultTitle"></h1><p id="resultText"></p>
+<button id="againBtn" class="primary">Play Again</button>
+<button id="homeBtn">Back to Kingdom</button>
+</section>
+</main>
+<script src="script.js"></script>
+</body></html>
