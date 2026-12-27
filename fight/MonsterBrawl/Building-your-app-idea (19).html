@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monster Brawl – Beast Championship</title>
+<meta name="description" content="Build your monster fighter, choose abilities, upgrade strength and agility, unlock creatures and defeat bosses.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">👹 Monster Brawl</div>
+<div>🦴 Bones <b id="bones">0</b> &nbsp; 🏆 Wins <b id="wins">0</b> &nbsp; 👾 Beast <b id="stage">1</b>/7
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>👹 Build Your Monster</h2>
+<div id="monsters" class="cards"></div>
+
+<h2>✨ Choose Monster Ability</h2>
+<div id="abilities" class="cards"></div>
+
+<h2>⬆️ Upgrade Monster <small>(cost: 30 🦴 each)</small></h2>
+<div class="actions">
+<button id="upStrength">💪 Strength Lv.<span id="strengthLv">1</span></button>
+<button id="upAgility">⚡ Agility Lv.<span id="agilityLv">1</span></button>
+<button id="upHealth">❤️ Health Lv.<span id="healthLv">1</span></button>
+</div>
+
+<div class="healthBars">
+<div><b id="playerName">Your Monster</b><div class="bar"><div id="playerHp"></div></div><span id="playerHpText"></span></div>
+<div class="vs">VS</div>
+<div><b id="enemyName">Enemy Beast</b><div class="bar enemy"><div id="enemyHp"></div></div><span id="enemyHpText"></span></div>
+</div>
+
+<div id="arena">
+<div id="player" class="fighter">👹</div>
+<div id="effect"></div>
+<div id="enemy" class="fighter">👾</div>
+</div>
+
+<p id="message">Build monster, then enter championship!</p>
+<p>🔥 Rage <b id="rage">0</b>/100 &nbsp; | &nbsp; Keys: J Claw, K Bite, L Guard, D Dodge, Space Special</p>
+
+<div class="actions">
+<button id="clawBtn" class="primary">🐾 Claw Attack</button>
+<button id="biteBtn">🦷 Monster Bite</button>
+<button id="guardBtn">🛡️ Guard</button>
+<button id="dodgeBtn">💨 Dodge</button>
+<button id="specialBtn">🔥 Special Attack</button>
+</div>
+<div class="actions">
+<button id="nextBtn" class="hidden">👾 Next Beast</button>
+<button id="resetBtn">Reset Monster</button>
+</div>
+
+<h2>🏆 Beast Championship Ladder</h2>
+<div id="ladder"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
