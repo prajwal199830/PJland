@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blade Masters – Sword Arena</title>
+<meta name="description" content="Medieval sword arena fighting game. Choose weapons, dodge, parry, use special abilities and win the tournament.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">⚔️ Blade Masters</div>
+<div>🏆 Wins <b id="wins">0</b> &nbsp; 🏟️ Tournament Round <b id="round">1</b>/6
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>🗡️ Choose Your Weapon</h2>
+<div id="weapons" class="cards"></div>
+
+<div class="healthBars">
+<div><b>🛡️ You</b><div class="bar"><div id="playerHp"></div></div><span id="playerHpText"></span></div>
+<div class="vs">VS</div>
+<div><b id="enemyName">Enemy</b><div class="bar enemy"><div id="enemyHp"></div></div><span id="enemyHpText"></span></div>
+</div>
+
+<div id="arena">
+<div id="player" class="fighter">🤺</div>
+<div id="effect"></div>
+<div id="enemy" class="fighter">⚔️</div>
+</div>
+
+<p id="message">Choose weapon, then fight in tournament!</p>
+<p>⚡ Stamina <b id="stamina">100</b>/100 &nbsp; ✨ Ability Energy <b id="energy">0</b>/100
+<br><small>Keys: J Slash, K Heavy, L Shield, D Dodge, P Parry, Space Special</small></p>
+
+<div class="actions">
+<button id="slashBtn" class="primary">🗡️ Slash</button>
+<button id="heavyBtn">⚔️ Heavy Attack</button>
+<button id="shieldBtn">🛡️ Shield Block</button>
+<button id="dodgeBtn">💨 Dodge</button>
+<button id="parryBtn">✨ Parry</button>
+<button id="specialBtn">🔥 Special Ability</button>
+</div>
+<div class="actions">
+<button id="nextBtn" class="hidden">🏟️ Next Tournament Fight</button>
+<button id="resetBtn">Restart Tournament</button>
+</div>
+
+<h2>🏟️ Tournament Ladder</h2>
+<div id="ladder"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
