@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Don't Enter the Woods</title>
+<meta name="description" content="Your car breaks down near a forest. Explore foggy paths, collect batteries and survival items, follow sounds and escape before darkness.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🌲 Don't Enter the Woods</div>
+<div>🌑 Darkness <b id="darkness">0</b>% &nbsp; ❤️ <b id="health">100</b> &nbsp; 🔦 <b id="battery">100</b>%
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<p id="message">🚗 Your car died. Find 🔑 Car Key, ⛽ Fuel Can and 🔧 Wrench, then return to 🚗. Follow the sounds...</p>
+<p id="soundHint">👂 Sound: ...</p>
+<div id="forest"></div>
+
+<div class="controls">
+<button data-move="up">⬆️</button>
+<div><button data-move="left">⬅️</button><button data-move="down">⬇️</button><button data-move="right">➡️</button></div>
+</div>
+<p><small>Keyboard: Arrow Keys / WASD also works</small></p>
+
+<div class="actions">
+<button id="flashBtn" class="primary">🔦 Flashlight: ON</button>
+<button id="listenBtn">👂 Listen to Sounds</button>
+<button id="hideBtn">🫣 Hide in Bushes</button>
+<button id="resetBtn">Restart</button>
+</div>
+
+<h2>🎒 Survival Items</h2>
+<div id="inventory">Empty — find 🔑 ⛽ 🔧 to escape</div>
+<p>🔋 Batteries recharge flashlight &nbsp; 💊 Medicine heals &nbsp; 🌫️ Fog hides creatures &nbsp; 👁️ Creature moves after you</p>
+</main>
+<script src="script.js"></script>
+</body></html>

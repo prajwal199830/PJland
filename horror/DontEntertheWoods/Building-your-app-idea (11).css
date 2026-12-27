@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,Arial,sans-serif;background:radial-gradient(circle at center,#1b2a1b,#000 78%);color:#e8f5e9;text-align:center;min-height:100vh}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;background:#0009;font-family:Arial}
+.logo{font-size:24px;font-weight:900;color:#a5d6a7}main{max-width:760px;margin:auto;padding:14px 10px 40px}
+button{cursor:pointer;border:2px solid #558b2f;background:#102010;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;font-family:Arial}
+#message{font-size:18px;font-weight:800;color:#ffecb3;min-height:28px}
+#soundHint{color:#b3e5fc;font-weight:800;font-family:Arial;min-height:22px}
+#forest{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:560px;margin:14px auto}
+.tile{aspect-ratio:1;border-radius:10px;font-size:34px;display:flex;align-items:center;justify-content:center;background:#1e3a1e;border:1px solid #ffffff18}
+.tile.fog{background:#263238;color:#90a4ae;filter:blur(.4px)}
+.tile.seen{background:#2e4a2e}.tile.player{outline:3px solid #ffca28;background:#4a5d23}
+.tile.creature{outline:3px solid #e53935;background:#3a0d0d}
+.controls button{font-size:24px;margin:4px;padding:10px 22px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.primary{background:#33691e}
+#inventory{background:#ffffff12;border-radius:14px;padding:14px;font-family:Arial}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:560px){.tile{font-size:25px}}
