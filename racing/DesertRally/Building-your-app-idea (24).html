@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desert Rally – Sandstorm Challenge</title>
+<meta name="description" content="Race desert rally tracks with checkpoints, drifting, braking, dynamic sandstorm weather and time-trial challenges.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🏜️ Desert Rally</div>
+<div>🪙 Coins <b id="coins">0</b> &nbsp; ⏱️ Best Time <b id="best">--</b>
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>🏁 Choose Rally Stage <small>(Time Trial)</small></h2>
+<div id="stages" class="cards"></div>
+
+<div class="hud">
+<div>⏱️ Time<br><b id="time">0.0</b>s</div>
+<div>🚩 Checkpoint<br><b id="checkpoint">0</b>/8</div>
+<div>🚀 Speed<br><b id="speed">0</b> km/h</div>
+<div>❤️ Car<br><b id="hp">100</b>%</div>
+</div>
+<p>🌦️ Weather: <b id="weather">☀️ Clear</b> &nbsp; | &nbsp; ⏳ Time Left: <b id="timeLeft">--</b>s
+&nbsp; | &nbsp; 🌀 Drift Score: <b id="driftScore">0</b></p>
+
+<canvas id="game" width="440" height="560"></canvas>
+
+<p id="message">Press START. ← → steer, ↑ gas, ↓ brake, SHIFT / SPACE drift!</p>
+
+<div class="actions">
+<button id="startBtn" class="primary">▶️ START RALLY</button>
+<button id="pauseBtn">⏸️ Pause</button>
+</div>
+<div class="controls">
+<button id="leftBtn">⬅️</button>
+<button id="brakeBtn" class="brake">🛑 BRAKE</button>
+<button id="driftBtn" class="drift">🌀 DRIFT</button>
+<button id="gasBtn" class="gas">⛽ GAS</button>
+<button id="rightBtn">➡️</button>
+</div>
+<p><small>Hit every 🚩 checkpoint for +time. Drift around curves for score. Sandstorm = low visibility + wind push!</small></p>
+</main>
+<script src="script.js"></script>
+</body></html>
