@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Lost – Arctic Nightmare</title>
+<meta name="description" content="Alone at an Arctic research station. Restore electricity, search labs, manage temperature and battery, decode radio transmissions.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">📡 Signal Lost</div>
+<div>🌡️ Temp <b id="temp">-5</b>°C &nbsp; 🔋 Battery <b id="battery">80</b>% &nbsp; ⚡ Power <b id="power">OFF</b>
+&nbsp; ❤️ <b id="health">100</b>
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<div id="scene">🏔️📡</div>
+<h1 id="placeName">Research Station – Control Room</h1>
+<p id="placeDesc">Communication stopped 3 days ago. Outside, -40°C storm. Something just walked past the window... on two legs.</p>
+<p id="message">Restore electricity, decode radio signal, and call rescue before you freeze.</p>
+
+<div class="actions">
+<button id="searchBtn" class="primary">🔍 Search</button>
+<button id="radioBtn">📻 Listen Radio</button>
+<button id="heaterBtn">🔥 Heater: OFF</button>
+<button id="resetBtn">Restart</button>
+</div>
+
+<h2>🏔️ Station Areas</h2>
+<div id="places" class="cards"></div>
+
+<h2>🎒 Items & Decoded Signals <span id="signalCount"></span></h2>
+<div id="inventory">Empty</div>
+
+<section id="decodeBox" class="hidden">
+<h2>📻 Decode Transmission</h2>
+<p id="morseText"></p>
+<p><small>Morse hint: • = short, − = long &nbsp;|&nbsp; S = ••• &nbsp; O = −−− &nbsp; H = •••• &nbsp; E = • &nbsp; L = •−•• &nbsp; P = •−−•</small></p>
+<input id="decodeInput" placeholder="Type decoded word">
+<div class="actions">
+<button id="decodeBtn" class="primary">Decode</button>
+<button id="closeDecodeBtn">Turn Off Radio</button>
+</div>
+</section>
+
+<section id="creatureBox" class="hidden">
+<h2>👣 SOMETHING IS OUTSIDE THE DOOR</h2>
+<p>Scratching. Then your own voice outside: <i>"Let me in... it's cold..."</i></p>
+<div class="actions">
+<button id="lockBtn">🔒 Lock & Stay Silent</button>
+<button id="lightBtn">🔦 Flash Floodlight</button>
+<button id="openBtn">🚪 Open Door</button>
+</div>
+</section>
+
+<h2>📜 Station Log</h2>
+<div id="log"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
