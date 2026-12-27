@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Fortress – Defend the Base</title>
+<meta name="description" content="Build defensive towers, upgrade weapons, manage resources and survive increasingly difficult enemy waves.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🏰 Last Fortress</div>
+<div>🪙 <b id="gold">0</b> &nbsp; ❤️ <b id="lives">20</b> &nbsp; 🌊 Wave <b id="wave">1</b>
+&nbsp; 👹 Left <b id="left">0</b>
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<p id="message">Select a tower below, then click a green tile to build. Enemies walk on the brown path →</p>
+<canvas id="game" width="800" height="480"></canvas>
+
+<div class="towers">
+<button class="towerBtn selected" data-tower="arrow">🏹 Arrow Tower<small>50 gold • Fast</small></button>
+<button class="towerBtn" data-tower="cannon">💣 Cannon<small>100 gold • Splash damage</small></button>
+<button class="towerBtn" data-tower="ice">❄️ Ice Tower<small>80 gold • Slows enemies</small></button>
+<button class="towerBtn" data-tower="lightning">⚡ Lightning<small>150 gold • High damage</small></button>
+</div>
+
+<div class="actions">
+<button id="waveBtn" class="primary">🌊 Start Wave</button>
+<button id="speedBtn">⏩ Speed x1</button>
+<button id="upgradeBtn">⬆️ Upgrade Selected Tower</button>
+<button id="sellBtn">💰 Sell Selected</button>
+<button id="resetBtn">Reset Game</button>
+</div>
+<p id="selectedInfo">No tower selected. Click a built tower to upgrade / sell it.</p>
+
+<h2>How to Play</h2>
+<p>🏹 Arrow = cheap & fast &nbsp; 💣 Cannon = area damage &nbsp; ❄️ Ice = slow &nbsp; ⚡ Lightning = strongest<br>
+Kill enemies for gold. If enemy reaches 🏰 fortress, you lose lives. Survive wave 15 to win!</p>
+</main>
+<script src="script.js"></script>
+</body></html>
