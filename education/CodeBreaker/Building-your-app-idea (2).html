@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Breaker – The Logic Hacker</title>
+<meta name="description" content="Solve coding puzzles, crack sequences, arrange code blocks and debug broken programs. Beginner to expert.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">&lt;/&gt; Code Breaker</div>
+<div>⭐ <b id="score">0</b> &nbsp; 💻 <b id="rank">Beginner</b> &nbsp; 🛠️ <b id="toolCount">0</b>/12
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<section id="home" class="screen active">
+<h1>Code Breaker</h1><p class="tag">The Logic Hacker</p>
+<p>Become a digital detective. <b>Solve coding puzzles, crack sequences and fix broken programs.</b></p>
+<div class="cards">
+<button class="mode" data-mode="mixed">🕵️ Mixed Mission<small>All coding puzzles</small></button>
+<button class="mode" data-mode="output">▶️ Predict Output<small>What will code print?</small></button>
+<button class="mode" data-mode="debug">🐛 Debug Code<small>Fix broken instructions</small></button>
+<button class="mode" data-mode="arrange">🧩 Arrange Blocks<small>Correct code order</small></button>
+<button class="mode" data-mode="sequence">🔢 Crack Sequence<small>Logic patterns</small></button>
+<button class="mode" data-mode="timed">⏱️ Timed Hack<small>60 seconds</small></button>
+</div>
+<div>Difficulty:
+<button class="diff active" data-diff="25">Beginner 25s</button>
+<button class="diff" data-diff="18">Coder 18s</button>
+<button class="diff" data-diff="12">Expert 12s</button></div>
+
+<h2>🛠️ Hacker Tools Unlocked</h2>
+<p>Correct answers unlock tools and increase your rank: Beginner → Coder → Hacker → Expert</p>
+<div id="toolGrid"></div>
+<button id="resetBtn">Reset Progress</button>
+</section>
+
+<section id="game" class="screen">
+<div class="topbar"><button id="quitBtn">← Home</button><span id="qInfo"></span>
+<span id="timer"></span><span>❤️ <b id="lives">3</b></span><span>🔥 <b id="streak">0</b></span></div>
+<div class="progress"><div id="progressBar"></div></div>
+<div id="visual">💻</div>
+<pre id="codeBox"></pre>
+<h2 id="question"></h2><p id="hint"></p>
+<div id="options"></div><p id="feedback"></p>
+<button id="nextBtn" class="primary hidden">Next Mission →</button>
+</section>
+
+<section id="result" class="screen">
+<div class="trophy">🏆</div><h1 id="resultTitle"></h1><p id="resultText"></p>
+<button id="againBtn" class="primary">Play Again</button>
+<button id="homeBtn">Back Home</button>
+</section>
+</main>
+<script src="script.js"></script>
+</body></html>
