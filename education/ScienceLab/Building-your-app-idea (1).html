@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Science Lab – Become a Scientist</title>
+<meta name="description" content="Virtual experiments, chemistry element matching and physics puzzles. Unlock lab equipment and become a scientist.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🧪 Science Lab</div>
+<div>⭐ <b id="score">0</b> &nbsp; 🔬 Level <b id="level">1</b> &nbsp; 🧰 <b id="equipCount">0</b>/12
+<button id="soundBtn">🔊</button><button id="darkBtn">🌙</button></div></header>
+
+<main>
+<section id="home" class="screen active">
+<h1>Science Lab</h1><p class="tag">Become a Scientist</p>
+<p>Solve <b>experiments, mix elements, understand physics</b> and discover how things work.</p>
+<div class="cards">
+<button class="mode" data-mode="mixed">🧪 Mixed Lab<small>All science challenges</small></button>
+<button class="mode" data-mode="experiment">⚗️ Virtual Experiments<small>What will happen?</small></button>
+<button class="mode" data-mode="chemistry">🧬 Element Matching<small>Symbol ↔ Element</small></button>
+<button class="mode" data-mode="mix">💥 Mix Elements<small>H + O = ?</small></button>
+<button class="mode" data-mode="physics">🚀 Physics Puzzles<small>Force, gravity, light</small></button>
+<button class="mode" data-mode="timed">⏱️ Timed Lab<small>60 seconds challenge</small></button>
+</div>
+<div>Difficulty:
+<button class="diff active" data-diff="20">Easy 20s</button>
+<button class="diff" data-diff="15">Medium 15s</button>
+<button class="diff" data-diff="10">Hard 10s</button></div>
+
+<h2>🧰 Your Laboratory Equipment</h2>
+<p>Answer correctly to unlock new equipment. Progress saves in browser.</p>
+<div id="equipGrid"></div>
+<button id="resetBtn">Reset Progress</button>
+</section>
+
+<section id="game" class="screen">
+<div class="topbar"><button id="quitBtn">← Lab</button><span id="qInfo"></span>
+<span id="timer"></span><span>❤️ <b id="lives">3</b></span><span>🔥 <b id="streak">0</b></span></div>
+<div class="progress"><div id="progressBar"></div></div>
+<div id="visual">🧪</div><h2 id="question"></h2><p id="hint"></p>
+<div id="options"></div><p id="feedback"></p>
+<button id="nextBtn" class="primary hidden">Next Experiment →</button>
+</section>
+
+<section id="result" class="screen">
+<div class="trophy">🔬</div><h1 id="resultTitle"></h1><p id="resultText"></p>
+<button id="againBtn" class="primary">Play Again</button>
+<button id="homeBtn">Back to Lab</button>
+</section>
+</main>
+<script src="script.js"></script>
+</body></html>
