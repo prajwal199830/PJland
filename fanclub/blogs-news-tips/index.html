@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rise2King Gaming Fanclub - Rate Games & Give Feedback</title>
-<meta name="description" content="Rise2King Gaming Fanclub. Rate your favourite games, give feedback, report bugs, suggest new games. Adventure, royal, horror, puzzle, fighting, shooting, racing and simulation games feedback.">
-<meta name="keywords" content="gaming fanclub, game feedback, rate games, game rating, rise2king fanclub, pjland fanclub, gaming community, free online games feedback, new game request">
+<title>Rise2King Blogs, News & Tips - Gaming Fanclub</title>
+<meta name="description" content="Rise2King gaming blogs, latest game news, gaming tips and tricks. Read and write blogs about adventure, royal, horror, puzzle, fighting, shooting, racing and simulation games.">
+<meta name="keywords" content="gaming blog, game news, gaming tips, game tricks, rise2king blog, pjland news, free online games blog, truck simulator tips, horror game tips, puzzle game tricks">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Rise2King Gaming Fanclub - Rate & Feedback">
-<meta property="og:description" content="Rate games, give feedback, suggest new games. Join Rise2King Fanclub.">
+<meta property="og:title" content="Rise2King Blogs, News & Tips">
+<meta property="og:description" content="Read gaming blogs, latest news and pro tips. Write your own blog.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://rise2king.com/pjland/fanclub/">
+<meta property="og:url" content="https://rise2king.com/pjland/fanclub/blogs-news-tips/">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0b1026;--card:#161d3d;--text:#fff;--muted:#c7cdf5;--gold:#ffd54f;--pink:#ff4081}
@@ -30,35 +30,34 @@ h1{font:bold clamp(32px,6vw,56px) Georgia,serif;text-align:center;margin:22px 0 
 .nav a.active{background:linear-gradient(135deg,#ffd54f,#ff8f00);color:#1a2340}
 .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .stats span{background:var(--card);border:1px solid #ffd54f88;padding:10px 16px;border-radius:999px;font-weight:900}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 6px}
+.tabs button{background:var(--card);color:var(--text);border:2px solid var(--gold);padding:12px 22px;border-radius:999px;font-weight:900;cursor:pointer;font-size:16px}
+.tabs button.active{background:linear-gradient(135deg,#ff4081,#880e4f);color:#fff;border-color:var(--pink)}
 h2{font-family:Georgia,serif;color:var(--gold);margin:30px 0 14px;font-size:28px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.game{background:var(--card);border:2px solid #ffd54f55;border-radius:20px;padding:18px;text-align:center;box-shadow:0 14px 28px #0006;transition:.2s}
-.game:hover{transform:translateY(-5px);border-color:var(--gold)}
-.game .icon{font-size:54px}
-.game h3{margin:8px 0 4px}
-.game p{color:var(--muted);font-size:13px}
-.game .avg{font-weight:900;color:var(--gold);margin:10px 0}
-.game a.play{display:inline-block;background:linear-gradient(135deg,#43a047,#14532d);color:#fff;padding:9px 16px;border-radius:999px;font-weight:900;text-decoration:none;margin-right:6px}
-.game button.rate{background:linear-gradient(135deg,#ff4081,#880e4f);color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:900;cursor:pointer}
 .box{background:var(--card);border:2px solid #ffd54f66;border-radius:22px;padding:22px;box-shadow:0 18px 36px #0007}
 .box label{display:block;font-weight:900;margin:14px 0 7px}
 .box input,.box select,.box textarea{width:100%;padding:13px;border-radius:14px;border:2px solid #ffd54f88;background:var(--bg);color:var(--text);font-size:16px;outline:none}
-.box textarea{min-height:110px;resize:vertical}
-.stars{font-size:42px;letter-spacing:6px;cursor:pointer;user-select:none}
-.stars span{opacity:.3;transition:.15s}
-.stars span.on{opacity:1;transform:scale(1.12);display:inline-block}
+.box textarea{min-height:140px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.emojis{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.emojis button{font-size:24px;background:var(--bg);border:2px solid #ffd54f66;border-radius:14px;padding:6px 10px;cursor:pointer}
 .submit{width:100%;margin-top:20px;border:0;padding:16px;border-radius:16px;background:linear-gradient(135deg,#ffd54f,#ff8f00);color:#1a2340;font-size:18px;font-weight:900;cursor:pointer}
 #msg{text-align:center;font-weight:900;color:var(--gold);margin-top:14px;min-height:22px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .filters select,.filters input{flex:1;min-width:170px;padding:12px;border-radius:999px;border:2px solid #ffd54f88;background:var(--card);color:var(--text);font-weight:bold;outline:none}
-.feed{display:grid;gap:14px}
-.post{background:var(--card);border:1px solid #ffd54f55;border-radius:18px;padding:18px;box-shadow:0 12px 24px #0005}
-.post-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.badge{background:linear-gradient(135deg,#8e24aa,#4a148c);color:#fff;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900}
-.post .game-name{font-weight:900;color:var(--gold)}
-.post .meta{color:var(--muted);font-size:13px;margin:6px 0}
-.post p{line-height:1.7}
-.fire{margin-top:12px;border:2px solid var(--pink);background:transparent;color:var(--text);padding:8px 16px;border-radius:999px;font-weight:900;cursor:pointer}
+.feed{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.post{background:var(--card);border:1px solid #ffd54f55;border-radius:20px;padding:20px;box-shadow:0 12px 24px #0005;display:flex;flex-direction:column}
+.post .cover{font-size:58px;text-align:center;padding:14px;background:var(--bg);border-radius:16px;margin-bottom:14px}
+.post-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.badge{color:#fff;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900}
+.badge.Blog{background:linear-gradient(135deg,#8e24aa,#4a148c)}
+.badge.News{background:linear-gradient(135deg,#e53935,#7f0000)}
+.badge.Tip{background:linear-gradient(135deg,#43a047,#14532d)}
+.post h3{font-family:Georgia,serif;font-size:21px;line-height:1.35;margin:10px 0 6px}
+.post .meta{color:var(--muted);font-size:13px;margin-bottom:10px}
+.post p{line-height:1.75;color:var(--muted);flex:1;white-space:pre-wrap}
+.fire{margin-top:14px;border:2px solid var(--pink);background:transparent;color:var(--text);padding:8px 16px;border-radius:999px;font-weight:900;cursor:pointer;align-self:flex-start}
 .seo{margin-top:34px;background:var(--card);border:1px solid #ffd54f55;border-radius:18px;padding:24px}
 .seo p{color:var(--muted);font:14px/1.8 Georgia,serif}
 footer{text-align:center;color:var(--muted);margin-top:30px;font-weight:bold}
@@ -68,88 +67,102 @@ footer a{color:var(--gold)}
 <body>
 <div class="bg" aria-hidden="true">
 <div class="king">👑</div>
-<div class="icon-bg" style="left:4%;top:12%">🎮</div>
-<div class="icon-bg" style="left:8%;top:55%">🕹️</div>
-<div class="icon-bg" style="right:7%;top:58%">🏆</div>
-<div class="icon-bg" style="left:42%;top:5%">⭐</div>
+<div class="icon-bg" style="left:4%;top:12%">📰</div>
+<div class="icon-bg" style="left:8%;top:55%">✍️</div>
+<div class="icon-bg" style="right:7%;top:58%">💡</div>
+<div class="icon-bg" style="left:42%;top:5%">🎮</div>
 </div>
 
 <div class="wrap">
 <div class="top">
-<a class="back" href="/pjland/games/index.html">⬅ All Games</a>
+<a class="back" href="../index.html">⬅ Fanclub</a>
 <button class="mode" onclick="document.body.classList.toggle('light')">🌙 / ☀️ Mode</button>
 </div>
 
-<h1>🎮 Rise2King Gaming Fanclub</h1>
-<p class="sub">Rate Games ⭐ • Give Feedback 📝 • Suggest New Games 💡</p>
+<h1>📰 Blogs, News &amp; Tips</h1>
+<p class="sub">Read Blogs ✍️ • Latest Game News 🔥 • Pro Tips &amp; Tricks 💡</p>
 
 <nav class="nav">
-<a class="active" href="index.html">⭐ Rating &amp; Feedback</a>
-<a href="blogs-news-tips/index.html">📰 Blogs, News &amp; Tips</a>
+<a href="../index.html">⭐ Rating &amp; Feedback</a>
+<a class="active" href="index.html">📰 Blogs, News &amp; Tips</a>
 </nav>
 
 <div class="stats">
-<span>📝 Total Feedback: <b id="totalFeedback">0</b></span>
-<span>⭐ Average Rating: <b id="avgRating">0</b></span>
+<span>✍️ Blogs: <b id="totalBlogs">0</b></span>
+<span>📰 News: <b id="totalNews">0</b></span>
+<span>💡 Tips: <b id="totalTips">0</b></span>
 <span>🔥 Total Fire: <b id="totalFire">0</b></span>
 </div>
 
-<h2>⭐ Rate Your Favourite Game</h2>
-<div class="games" id="games"></div>
+<div class="tabs" id="tabs">
+<button data-tab="All" class="active">🌍 All</button>
+<button data-tab="Blog">✍️ Blogs</button>
+<button data-tab="News">📰 News</button>
+<button data-tab="Tip">💡 Tips</button>
+</div>
 
-<h2>📝 Give Feedback</h2>
-<div class="box" id="feedbackBox">
-<label>🎮 Select Game</label>
-<select id="gameSelect"></select>
+<h2 id="feedTitle">🔥 Latest Posts</h2>
+<div class="filters">
+<select id="filterGame">
+<option value="">All Categories</option>
+<option>👑 Royal</option><option>🗺️ Adventure</option><option>👻 Horror</option>
+<option>🧩 Puzzle</option><option>🥊 Fighting</option><option>🔫 Shooting</option>
+<option>🏎️ Racing</option><option>🚛 Simulation</option><option>🎮 General Gaming</option>
+</select>
+<input id="search" placeholder="🔍 Search blogs, news, tips...">
+</div>
+<div class="feed" id="feed"></div>
+
+<h2>✍️ Write Your Post</h2>
+<div class="box" id="writeBox">
+<div class="row">
+<div>
+<label>📌 Post Type</label>
+<select id="kindSelect">
+<option value="Blog">✍️ Blog</option>
+<option value="News">📰 News</option>
+<option value="Tip">💡 Tip / Trick</option>
+</select>
+</div>
+<div>
+<label>🎮 Category</label>
+<select id="gameSelect">
+<option>👑 Royal</option><option>🗺️ Adventure</option><option>👻 Horror</option>
+<option>🧩 Puzzle</option><option>🥊 Fighting</option><option>🔫 Shooting</option>
+<option>🏎️ Racing</option><option>🚛 Simulation</option><option>🎮 General Gaming</option>
+</select>
+</div>
+</div>
+
+<label>🖼️ Cover Emoji</label>
+<input id="cover" maxlength="4" value="🎮">
+<div class="emojis" id="emojis"></div>
 
 <label>👤 Your Name / Gamer Tag</label>
 <input id="userName" maxlength="24" placeholder="Example: @pikkke">
 
-<label>⭐ Your Rating</label>
-<div class="stars" id="stars">
-<span data-v="1">⭐</span><span data-v="2">⭐</span><span data-v="3">⭐</span><span data-v="4">⭐</span><span data-v="5">⭐</span>
-</div>
+<label>🏆 Title</label>
+<input id="title" maxlength="90" placeholder="Example: 5 Truck Simulator Tips Every Beginner Must Know">
 
-<label>📌 Feedback Type</label>
-<select id="typeSelect">
-<option>❤️ Love It</option>
-<option>🐛 Bug Report</option>
-<option>💡 Suggestion</option>
-<option>🎮 New Game Request</option>
-<option>🔧 Game Not Working</option>
-</select>
+<label>📝 Your Blog / News / Tip</label>
+<textarea id="content" maxlength="2000" placeholder="Write here... Share your story, latest game news, or a pro tip that helps other players."></textarea>
 
-<label>💬 Your Feedback</label>
-<textarea id="message" maxlength="600" placeholder="Write your feedback... Which game you liked? What should we improve? Which new game you want?"></textarea>
-
-<button class="submit" onclick="submitFeedback()">🚀 Submit Feedback</button>
+<button class="submit" onclick="submitPost()">🚀 Publish Post</button>
 <p id="msg"></p>
 </div>
 
-<h2>🔥 Latest Fan Feedback</h2>
-<div class="filters">
-<select id="filterGame"><option value="">All Games</option></select>
-<select id="filterType">
-<option value="">All Types</option>
-<option>❤️ Love It</option><option>🐛 Bug Report</option><option>💡 Suggestion</option>
-<option>🎮 New Game Request</option><option>🔧 Game Not Working</option>
-</select>
-<input id="search" placeholder="🔍 Search feedback...">
-</div>
-<div class="feed" id="feed"></div>
-
 <section class="seo">
-<h2 style="margin-top:0">Rise2King Gaming Fanclub - Game Rating &amp; Feedback</h2>
-<p>Welcome to Rise2King Gaming Fanclub. Rate adventure games, royal king games, horror games, puzzle games, fighting games, shooting games, racing games and simulation games like truck simulator, bus simulator, train simulator and flight simulator. Give feedback, report bugs, suggest new games and help us make better free online games for everyone.</p>
+<h2 style="margin-top:0">Rise2King Gaming Blog, Game News &amp; Tips</h2>
+<p>Read and write gaming blogs, latest free online game news, and tips and tricks for adventure games, royal king games, horror games, puzzle games, fighting games, shooting games, racing games and simulation games like truck simulator, bus simulator, train simulator and flight simulator. Join Rise2King Fanclub and share your gaming knowledge with everyone.</p>
 </section>
 
 <footer>
 👑 Rise2King Fanclub •
+<a href="../index.html">Rating &amp; Feedback</a> •
+<a href="/pjland/games/index.html">All Games</a> •
 <a href="/pjland/royal/index.html">Royal</a> •
 <a href="/pjland/games/adventure/index.html">Adventure</a> •
-<a href="/pjland/games/horror/index.html">Horror</a> •
-<a href="/pjland/games/simulation/index.html">Simulation</a> •
-<a href="blogs-news-tips/index.html">Blogs, News &amp; Tips</a>
+<a href="/pjland/games/simulation/index.html">Simulation</a>
 </footer>
 </div>
 
@@ -175,115 +188,126 @@ const app = initializeApp(firebaseConfig);
 try { getAnalytics(app); } catch(e) {}
 const db = getFirestore(app);
 
-const GAMES = [
-["👑","Royal Games","King & kingdom","/pjland/royal/index.html"],
-["🗺️","Adventure Games","Story adventure","/pjland/games/adventure/index.html"],
-["👻","Horror Games","Scary games","/pjland/games/horror/index.html"],
-["🧩","Puzzle Games","Brain games","/pjland/games/puzzle/index.html"],
-["🥊","Fighting Games","Fight arena","/pjland/games/fighting/index.html"],
-["🔫","Shooting Games","Sniper & zombie","/pjland/games/shooting/index.html"],
-["🏎️","Racing Games","Car & bike race","/pjland/racing/index.html"],
-["🚛","Truck Simulator","Truck driving","/pjland/games/simulation/truck-driver-simulator.html"],
-["🚌","Bus Simulator","Bus driving","/pjland/games/simulation/bus-driver-simulator.html"],
-["🚆","Train Simulator","Train driving","/pjland/games/simulation/train-simulator.html"],
-["✈️","Flight Simulator","Plane flying","/pjland/games/simulation/flight-simulator.html"],
-["🎮","New Game Request","Suggest a new game","/pjland/games/index.html"]
-];
-
-let rating = 5;
-let feedback = [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function renderGames(){
-  $("games").innerHTML = GAMES.map(g => {
-    const list = feedback.filter(f => f.game === g[1]);
-    const avg = list.length ? (list.reduce((a,f)=>a+f.rating,0)/list.length).toFixed(1) : "0.0";
-    return `<article class="game">
-      <div class="icon">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p>
-      <div class="avg">⭐ ${avg} (${list.length} feedback)</div>
-      <a class="play" href="${g[3]}">▶ PLAY</a>
-      <button class="rate" onclick="pickGame('${g[1]}')">⭐ RATE</button>
-    </article>`;
-  }).join("");
-}
-window.pickGame = name => {
-  $("gameSelect").value = name;
-  $("feedbackBox").scrollIntoView({behavior:"smooth"});
-  $("msg").textContent = "⭐ Rating for: " + name;
-};
-function setStars(v){
-  rating = v;
-  document.querySelectorAll("#stars span").forEach(s => s.classList.toggle("on", +s.dataset.v <= v));
-}
-document.querySelectorAll("#stars span").forEach(s => s.onclick = () => setStars(+s.dataset.v));
+let posts = [];
+let activeTab = "All";
+
+const SAMPLE = [
+{id:"sample1",kind:"News",game:"🎮 General Gaming",cover:"👑",name:"@rise2king",title:"Welcome to Rise2King Gaming Fanclub!",content:"Fanclub is live. Rate games, give feedback, write blogs, share news and pro tips. New games are coming every week. Stay with the King!",fire:0,date:"Today",createdAt:3,sample:true},
+{id:"sample2",kind:"Tip",game:"🚛 Simulation",cover:"🚛",name:"@rise2king",title:"Truck Simulator Beginner Tip",content:"Drive slow on turns, brake before the turn, not inside the turn. Your truck will not flip and delivery will be safe.",fire:0,date:"Today",createdAt:2,sample:true},
+{id:"sample3",kind:"Blog",game:"🗺️ Adventure",cover:"🗺️",name:"@rise2king",title:"From Nothing to King: Our Story",content:"Every king starts from nothing. Play adventure and royal games, complete missions, and rise step by step. This is only the beginning.",fire:0,date:"Today",createdAt:1,sample:true}
+];
+
+["🎮","👑","🗺️","👻","🧩","🥊","🔫","🏎️","🚛","🚌","🚆","✈️","🔥","🏆","💡","📰"].forEach(e => {
+  const b = document.createElement("button");
+  b.textContent = e;
+  b.onclick = () => $("cover").value = e;
+  $("emojis").appendChild(b);
+});
+
+document.querySelectorAll("#tabs button").forEach(b => {
+  b.onclick = () => {
+    activeTab = b.dataset.tab;
+    document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x === b));
+    $("feedTitle").textContent =
+      activeTab === "All" ? "🔥 Latest Posts" :
+      activeTab === "Blog" ? "✍️ Latest Blogs" :
+      activeTab === "News" ? "📰 Latest News" : "💡 Latest Tips & Tricks";
+    renderFeed();
+  };
+});
 
 function renderFeed(){
-  const fg = $("filterGame").value, ft = $("filterType").value, q = $("search").value.toLowerCase();
-  const list = feedback.filter(f =>
-    (!fg || f.game === fg) && (!ft || f.type === ft) &&
-    (f.game + f.name + f.message + f.type).toLowerCase().includes(q)
+  const fg = $("filterGame").value;
+  const q = $("search").value.toLowerCase();
+  const all = posts.length ? posts : SAMPLE;
+  const list = all.filter(p =>
+    (activeTab === "All" || p.kind === activeTab) &&
+    (!fg || p.game === fg) &&
+    (p.title + p.content + p.name + p.game + p.kind).toLowerCase().includes(q)
   );
-  $("feed").innerHTML = list.length ? list.map(f => `
+  $("feed").innerHTML = list.length ? list.map(p => `
     <article class="post">
+      <div class="cover">${esc(p.cover || "🎮")}</div>
       <div class="post-head">
-        <span class="game-name">${esc(f.game)} ${"⭐".repeat(f.rating)}</span>
-        <span class="badge">${esc(f.type)}</span>
+        <span class="badge ${esc(p.kind)}">${p.kind === "Blog" ? "✍️ Blog" : p.kind === "News" ? "📰 News" : "💡 Tip"}</span>
+        <span>${esc(p.game)}</span>
       </div>
-      <div class="meta">👤 ${esc(f.name)} • ${esc(f.date)}</div>
-      <p>${esc(f.message)}</p>
-      <button class="fire" onclick="firePost('${f.id}')">🔥 Fire (${f.fire||0})</button>
+      <h3>${esc(p.title)}</h3>
+      <div class="meta">👤 ${esc(p.name)} • ${esc(p.date)}</div>
+      <p>${esc(p.content)}</p>
+      <button class="fire" onclick="firePost('${p.id}','${p.kind}')">🔥 Fire (${p.fire||0})</button>
     </article>`).join("")
-  : `<div class="post"><p>No feedback yet. Be the first fan to give feedback ⭐</p></div>`;
+  : `<article class="post"><p>No posts here yet. Write the first one below ✍️</p></article>`;
 
-  $("totalFeedback").textContent = feedback.length;
-  $("avgRating").textContent = feedback.length ? (feedback.reduce((a,f)=>a+f.rating,0)/feedback.length).toFixed(1) + " ⭐" : "0";
-  $("totalFire").textContent = feedback.reduce((a,f)=>a+(f.fire||0),0);
-  renderGames();
+  $("totalBlogs").textContent = all.filter(p => p.kind === "Blog").length;
+  $("totalNews").textContent = all.filter(p => p.kind === "News").length;
+  $("totalTips").textContent = all.filter(p => p.kind === "Tip").length;
+  $("totalFire").textContent = all.reduce((a,p) => a + (p.fire||0), 0);
 }
 
-window.submitFeedback = async () => {
-  const message = $("message").value.trim();
-  if (!message) { $("msg").textContent = "❌ Please write feedback first"; return; }
+window.submitPost = async () => {
+  const title = $("title").value.trim();
+  const content = $("content").value.trim();
+  if (!title) { $("msg").textContent = "❌ Please write a title first"; return; }
+  if (!content) { $("msg").textContent = "❌ Please write your post first"; return; }
+
+  const kind = $("kindSelect").value;
   const item = {
     id: Date.now().toString(),
+    kind,
     game: $("gameSelect").value,
+    cover: $("cover").value.trim() || "🎮",
     name: $("userName").value.trim() || "@fan",
-    rating,
-    type: $("typeSelect").value,
-    message, fire: 0,
+    title, content, fire: 0,
     date: new Date().toLocaleDateString("en-IN"),
     createdAt: Date.now()
   };
-  $("msg").textContent = "⏳ Saving feedback...";
+  // News goes to fanclub_news, Blog + Tip go to fanclub_blogs
+  const colName = kind === "News" ? "fanclub_news" : "fanclub_blogs";
+
+  $("msg").textContent = "⏳ Publishing...";
   try {
-    await setDoc(doc(db, "fanclub_feedback", item.id), item);
-    feedback.unshift(item);
+    await setDoc(doc(db, colName, item.id), item);
+    posts.unshift(item);
+    posts.sort((a,b) => b.createdAt - a.createdAt);
     renderFeed();
-    $("message").value = "";
-    $("msg").textContent = "✅ Thank you! Feedback saved in Firebase 🔥";
+    $("title").value = "";
+    $("content").value = "";
+    $("msg").textContent = "✅ Published! Saved in Firebase 🔥";
+    window.scrollTo({top:0, behavior:"smooth"});
   } catch(e) {
     console.log(e);
     $("msg").textContent = "❌ Firebase error: " + e.code;
   }
 };
 
-window.firePost = async id => {
-  const item = feedback.find(f => f.id === id);
+window.firePost = async (id, kind) => {
+  const all = posts.length ? posts : SAMPLE;
+  const item = all.find(p => p.id === id);
   if (!item) return;
   item.fire = (item.fire||0) + 1;
   renderFeed();
-  try { await updateDoc(doc(db, "fanclub_feedback", id), { fire: item.fire }); }
+  if (item.sample) return;
+  const colName = kind === "News" ? "fanclub_news" : "fanclub_blogs";
+  try { await updateDoc(doc(db, colName, id), { fire: item.fire }); }
   catch(e) { console.log(e); }
 };
 
-async function loadFeedback(){
-  $("msg").textContent = "⏳ Loading feedback from Firebase...";
+async function loadPosts(){
+  $("msg").textContent = "⏳ Loading posts from Firebase...";
   try {
-    const q = query(collection(db, "fanclub_feedback"), orderBy("createdAt","desc"), limit(100));
-    const snap = await getDocs(q);
-    feedback = snap.docs.map(d => d.data());
-    $("msg").textContent = feedback.length ? "" : "⭐ No feedback yet. Give the first feedback.";
+    const [blogsSnap, newsSnap] = await Promise.all([
+      getDocs(query(collection(db, "fanclub_blogs"), orderBy("createdAt","desc"), limit(100))),
+      getDocs(query(collection(db, "fanclub_news"), orderBy("createdAt","desc"), limit(100)))
+    ]);
+    posts = [
+      ...blogsSnap.docs.map(d => d.data()),
+      ...newsSnap.docs.map(d => d.data())
+    ].sort((a,b) => b.createdAt - a.createdAt);
+    $("msg").textContent = posts.length ? "" : "⭐ No posts yet. Write the first blog, news or tip.";
   } catch(e) {
     console.log(e);
     $("msg").textContent = "⚠️ Firebase load error: " + e.code;
@@ -291,15 +315,10 @@ async function loadFeedback(){
   renderFeed();
 }
 
-GAMES.forEach(g => {
-  $("gameSelect").innerHTML += `<option>${g[1]}</option>`;
-  $("filterGame").innerHTML += `<option>${g[1]}</option>`;
-});
-["filterGame","filterType"].forEach(id => $(id).onchange = renderFeed);
+$("filterGame").onchange = renderFeed;
 $("search").oninput = renderFeed;
-setStars(5);
-renderGames();
-loadFeedback();
+renderFeed();
+loadPosts();
 </script>
 </body>
 </html>
