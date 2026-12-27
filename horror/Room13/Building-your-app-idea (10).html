@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room 13 – The Haunted Hospital</title>
+<meta name="description" content="Wake up in an abandoned hospital. Find keys and documents, solve medical record puzzles, avoid the mysterious patient and discover Room 13.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🏥 Room 13</div>
+<div>❤️ <b id="health">100</b> &nbsp; 🧠 Sanity <b id="sanity">100</b> &nbsp; 🔦 <b id="battery">100</b>%
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<div id="scene">🛏️</div>
+<h1 id="roomName">Ward Room</h1>
+<p id="roomDesc">You wake up on a cold hospital bed. The door is open... but something is breathing in the corridor.</p>
+<p id="message">Search this room, then move carefully.</p>
+
+<div class="actions">
+<button id="searchBtn" class="primary">🔍 Search Room</button>
+<button id="flashBtn">🔦 Flashlight: ON</button>
+<button id="hideBtn">🫣 Hide</button>
+<button id="resetBtn">Restart</button>
+</div>
+
+<h2>🚪 Move To</h2>
+<div id="rooms" class="cards"></div>
+
+<h2>🎒 Inventory</h2>
+<div id="inventory">Empty</div>
+
+<h2>📄 Documents Found <span id="docCount"></span></h2>
+<div id="documents">No documents yet. Search rooms.</div>
+
+<section id="puzzleBox" class="hidden">
+<h2>🔐 Medical Record Safe</h2>
+<p>Enter 4-digit code. Hint is hidden in documents.<br>
+Patient admitted: <b>13</b> • Ward: <b>?</b> • Deaths that night: <b>?</b></p>
+<input id="codeInput" maxlength="4" inputmode="numeric" placeholder="____">
+<div class="actions">
+<button id="codeBtn" class="primary">Open Safe</button>
+<button id="closePuzzleBtn">Close</button>
+</div>
+</section>
+
+<section id="patientBox" class="hidden">
+<h2>👤 THE PATIENT IS HERE</h2>
+<p id="patientText">A tall patient stands in the doorway, head tilted. He whispers your name...</p>
+<div class="actions">
+<button id="runBtn">🏃 Run</button>
+<button id="hidePatientBtn">🫣 Hide & Hold Breath</button>
+<button id="flashPatientBtn">🔦 Flash Light in Face</button>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
+</body></html>
