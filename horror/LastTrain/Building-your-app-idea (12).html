@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Train – Midnight Platform</title>
+<meta name="description" content="Board the last train at midnight. Explore compartments, find clues in passenger belongings, make choices and escape the endless railway.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🚂 Last Train</div>
+<div>🕛 <b id="clock">12:00</b> &nbsp; 🚉 Station <b id="station">1</b> &nbsp; 👥 Passengers <b id="passengers">6</b>
+&nbsp; 🧠 <b id="sanity">100</b>
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<div id="scene">🚂🌑</div>
+<h1 id="placeName">Midnight Platform</h1>
+<p id="placeDesc">The last train arrives with no driver. Your ticket has no destination. Only today's date... from 10 years ago.</p>
+<p id="message">Board the train and explore compartments before next station.</p>
+
+<div class="actions">
+<button id="searchBtn" class="primary">🔍 Search Belongings</button>
+<button id="nextStationBtn">🚉 Next Station →</button>
+<button id="resetBtn">Restart Journey</button>
+</div>
+
+<h2>🚃 Train Compartments</h2>
+<div id="compartments" class="cards"></div>
+
+<h2>🎒 Clues & Items <span id="clueCount"></span></h2>
+<div id="clues">No clues yet.</div>
+
+<section id="choiceBox" class="hidden">
+<h2 id="choiceTitle">⚠️ Choice</h2>
+<p id="choiceText"></p>
+<div class="actions">
+<button id="choiceABtn"></button>
+<button id="choiceBBtn"></button>
+</div>
+</section>
+
+<h2>📜 Journey Log</h2>
+<div id="log"></div>
+</main>
+<script src="script.js"></script>
+</body></html>

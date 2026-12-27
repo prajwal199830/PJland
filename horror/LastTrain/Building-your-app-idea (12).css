@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,Arial,sans-serif;background:radial-gradient(circle at top,#1a237e,#000 75%);color:#eceff1;text-align:center;min-height:100vh}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;background:#0009;font-family:Arial}
+.logo{font-size:24px;font-weight:900;color:#90caf9}main{max-width:920px;margin:auto;padding:16px 12px 40px}
+button{cursor:pointer;border:2px solid #5c6bc0;background:#0d1330;color:#fff;padding:11px 15px;border-radius:12px;font-weight:700;font-family:Arial}
+button:disabled{opacity:.35}
+#scene{font-size:84px;padding:24px;background:#ffffff10;border:1px solid #ffffff22;border-radius:20px}
+h1{color:#bbdefb}#placeDesc{font-size:18px;line-height:1.6}
+#message{font-weight:800;color:#ffca28;min-height:26px;font-family:Arial}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.primary{background:#283593}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.compBtn{padding:16px}.compBtn small{display:block;opacity:.65;margin-top:5px}
+.compBtn.current{outline:3px solid #ffca28}
+#clues,#log{background:#ffffff12;border-radius:14px;padding:14px;line-height:1.8;text-align:left}
+#choiceBox{background:#160b2e;border:2px solid #7e57c2;border-radius:18px;padding:12px 18px 18px;margin:20px 0}
+.hidden{display:none}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
