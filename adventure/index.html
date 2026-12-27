@@ -1,1 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adventure Games — Play Free | Rise2King</title>
+<meta name="description" content="Play free adventure games on Rise2King: The Sunken Kingdom, The Last Tree, The Forgotten Train, Planet Zero and more.">
+<meta name="theme-color" content="#080705">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;padding:0 22px;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden;
+background:linear-gradient(#0a2e44 0%,#0d3b4c 35%,#0a1410 70%,#050403 100%)}
 
+/* ===== ADVENTURE BACKGROUND ===== */
+.adventure-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.adventure-bg svg{width:100%;height:100%;display:block}
+.compass{position:absolute;top:90px;right:24px;font-size:64px;opacity:.35;
+animation:compassSpin 24s linear infinite;filter:drop-shadow(0 0 14px #ffca2866)}
+@keyframes compassSpin{to{transform:rotate(360deg)}}
+.map-x{position:absolute;font-size:34px;opacity:.5;animation:xPulse 2s ease-in-out infinite}
+.map-x.one{left:6%;top:34%}.map-x.two{right:9%;top:62%;animation-delay:1s}
+@keyframes xPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.bird{position:absolute;font-size:22px;opacity:.7;animation:fly 18s linear infinite}
+.bird.one{top:12%;left:-40px}
+.bird.two{top:20%;left:-40px;animation-delay:7s;font-size:16px}
+@keyframes fly{to{transform:translate(110vw,-60px)}}
+.boat{position:absolute;bottom:9%;left:-60px;font-size:40px;opacity:.8;
+animation:sail 26s linear infinite}
+@keyframes sail{0%{transform:translateX(0) rotate(-3deg)}50%{transform:translateX(55vw) rotate(3deg)}
+100%{transform:translateX(112vw) rotate(-3deg)}}
+
+#scrollProgress{position:fixed;top:0;left:0;height:5px;width:0;z-index:50;
+background:linear-gradient(90deg,#29b6f6,#00bfa5,#ffca28);box-shadow:0 0 14px #29b6f6}
+.king-guide{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;
+align-items:flex-end;gap:10px;max-width:min(340px,82vw)}
+.king-face{font-size:58px;line-height:1;filter:drop-shadow(0 8px 14px #000c);
+animation:kingBob 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes kingBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.king-bubble{position:relative;background:#fff8e1;color:#3a270e;border:2px solid #c49a4e;
+border-radius:16px;padding:12px 14px;font:600 14px/1.45 Arial;box-shadow:0 12px 28px #000a;transition:.25s}
+.king-bubble::before{content:"";position:absolute;left:-11px;bottom:16px;
+border:6px solid transparent;border-right-color:#fff8e1}
+.king-bubble b{color:#8b642b}
+.king-bubble.pop{transform:scale(1.06) rotate(-1deg)}
+.king-close{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border:none;
+border-radius:50%;background:#8b642b;color:#fff;cursor:pointer;font-weight:bold}
+.wrap{width:min(1120px,100%);margin:0 auto;position:relative;z-index:1}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid rgba(213,174,96,.2)}
+.logo{color:#e4c77f;font:bold 28px Georgia,serif;letter-spacing:2px;text-decoration:none;text-shadow:0 0 18px #ffca2866}
+.logo span{color:#fff}
+.crown{display:inline-block;margin-right:9px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+.back-btn{padding:11px 18px;border-radius:999px;border:2px solid #ffca28;color:#ffca28;
+font-size:12px;font-weight:900;letter-spacing:1px;text-decoration:none;transition:.2s;background:#0008}
+.back-btn:hover{background:#ffca28;color:#3a270e;transform:translateX(-4px)}
+.intro{text-align:center;padding:52px 10px 20px;position:relative}
+.float{position:absolute;font-size:34px;opacity:.85;animation:floaty 4s ease-in-out infinite}
+.float:nth-child(1){left:4%;top:35px}.float:nth-child(2){right:5%;top:55px;animation-delay:1s}
+.float:nth-child(3){left:13%;bottom:8px;animation-delay:1.8s;font-size:26px}
+.float:nth-child(4){right:14%;bottom:18px;animation-delay:.5s;font-size:26px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.eyebrow{color:#7fd4f7;font-size:11px;letter-spacing:5px;margin-bottom:15px}
+h1{font:bold clamp(38px,7vw,64px) Georgia,serif;line-height:1.05;
+background:linear-gradient(90deg,#e1f5fe,#7fd4f7,#00bfa5,#ffca28,#e1f5fe);
+background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shineText 4s linear infinite}
+@keyframes shineText{to{background-position:220% center}}
+.intro p{color:#e8dcc0;font:16px/1.8 Georgia,serif;margin:16px auto 0;max-width:640px;text-shadow:0 2px 8px #000}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:#0009;border:1px solid rgba(127,212,247,.4);border-radius:14px;padding:13px 20px}
+.stat b{display:block;font-size:24px;color:#ffca28}.stat small{color:#bdb09a;letter-spacing:1px}
+.searchbar{max-width:560px;margin:28px auto 0;position:relative}
+.searchbar input{width:100%;padding:16px 20px 16px 50px;border-radius:999px;
+border:2px solid rgba(127,212,247,.5);background:#000c;color:#fff;font-size:16px;outline:none}
+.searchbar input:focus{border-color:#29b6f6;box-shadow:0 0 22px #29b6f655}
+.searchbar span{position:absolute;left:19px;top:15px;font-size:19px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 0 32px;
+position:sticky;top:0;background:rgba(8,7,5,.94);z-index:5}
+.cat-nav a{padding:11px 16px;border:1px solid rgba(203,162,83,.45);border-radius:999px;
+background:#171108;color:#e7cc91;font-weight:bold;font-size:13px;text-decoration:none;transition:.2s}
+.cat-nav a:hover{transform:translateY(-2px)}
+.cat-nav a.active{background:linear-gradient(135deg,#0288d1,#00bfa5);color:#fff;border-color:#29b6f6}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:20px}
+.game-card{position:relative;overflow:hidden;min-height:225px;padding:26px 22px;display:flex;
+flex-direction:column;align-items:center;justify-content:center;text-align:center;
+border:1px solid rgba(127,212,247,.32);border-radius:16px;
+background:linear-gradient(145deg,rgba(13,47,66,.94),rgba(10,14,10,.96));
+box-shadow:0 12px 30px rgba(0,0,0,.4);transition:.25s;opacity:0;transform:translateY(24px)}
+.game-card.show{opacity:1;transform:translateY(0)}
+.game-card::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+background:linear-gradient(100deg,transparent,#ffffff2e,transparent);transform:skewX(-20deg);transition:.55s}
+.game-card:hover{transform:translateY(-7px) scale(1.02);border-color:#29b6f6;
+box-shadow:0 18px 38px #000a,0 0 24px #29b6f638}
+.game-card:hover::after{left:125%}
+.badge{position:absolute;top:13px;right:-30px;transform:rotate(38deg);background:#e91e63;color:#fff;
+font-size:10px;font-weight:900;letter-spacing:1px;padding:5px 34px}
+.badge.new{background:#00bfa5}
+.game-icon{font-size:48px;margin-bottom:16px;filter:drop-shadow(0 8px 12px #0009);transition:.25s}
+.game-card:hover .game-icon{transform:scale(1.18) rotate(-5deg)}
+.game-card h3{color:#b3e5fc;font:bold 22px Georgia,serif}
+.game-card p{color:#c3d2bd;font:13px/1.6 Georgia,serif;margin-top:10px}
+.play{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:999px;
+background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff8e1;font-size:11px;font-weight:900;
+letter-spacing:1.5px;text-decoration:none;box-shadow:0 7px 16px #0008;transition:.2s}
+.play:hover{transform:scale(1.07)}
+.no-result{display:none;text-align:center;color:#bdb09a;padding:45px 10px;font:18px Georgia,serif}
+.next-cat{text-align:center;padding:26px 0 10px}
+.next-cat a{display:inline-block;padding:15px 28px;border-radius:999px;text-decoration:none;background:#0009;
+border:2px solid #ffca28;color:#ffca28;font-weight:900;letter-spacing:1px;transition:.2s}
+.next-cat a:hover{background:#ffca28;color:#3a270e;box-shadow:0 0 24px #ffca2866}
+footer{border-top:1px solid rgba(213,174,96,.16);margin-top:30px;padding:24px 0 90px;
+color:#c9bda0;text-align:center;font-size:12px;text-shadow:0 2px 6px #000}
+footer a{color:#e7cc91}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:9;width:50px;height:50px;border:none;border-radius:50%;
+background:linear-gradient(135deg,#ffb300,#8b642b);color:#fff;font-size:21px;cursor:pointer;display:none}
+@media(max-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.float{display:none}
+.compass{font-size:42px;top:78px}}
+@media(max-width:700px){.king-face{font-size:44px}.king-bubble{font-size:13px}}
+@media(max-width:500px){body{padding:0 14px}header{height:70px}.logo{font-size:22px}
+.games{gap:12px}.game-card{min-height:190px;padding:18px 12px}.game-card h3{font-size:18px}.game-icon{font-size:37px}}
+</style>
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+
+<!-- 🗺️ ADVENTURE BACKGROUND : map path + mountains + sea -->
+<div class="adventure-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- sun -->
+    <circle cx="1220" cy="130" r="58" fill="#ffca28" opacity=".85"/>
+    <circle cx="1220" cy="130" r="92" fill="#ffca28" opacity=".18"/>
+    <!-- clouds -->
+    <g fill="#ffffff" opacity=".16">
+      <ellipse cx="240" cy="120" rx="110" ry="30"/><ellipse cx="320" cy="100" rx="80" ry="26"/>
+      <ellipse cx="760" cy="80" rx="120" ry="28"/><ellipse cx="1050" cy="210" rx="90" ry="24"/>
+    </g>
+    <!-- far mountains -->
+    <path fill="#123c4a" opacity=".85" d="M0 560 L180 330 L330 500 L500 280 L680 520 L860 320 L1040 540 L1220 350 L1440 560 L1440 900 L0 900Z"/>
+    <!-- snow caps -->
+    <g fill="#e1f5fe" opacity=".8">
+      <path d="M500 280 L545 335 L520 325 L500 345 L478 325 L455 335Z"/>
+      <path d="M860 320 L900 368 L878 360 L860 378 L842 360 L822 368Z"/>
+      <path d="M180 330 L215 375 L195 366 L180 382 L164 366 L146 375Z"/>
+    </g>
+    <!-- near hills / forest -->
+    <path fill="#0c2b1e" opacity=".92" d="M0 680 Q240 590 480 665 T960 655 T1440 675 L1440 900 L0 900Z"/>
+    <!-- pine trees -->
+    <g fill="#062117">
+      <path d="M90 700 l22-70 22 70z"/><path d="M150 715 l18-58 18 58z"/>
+      <path d="M1240 705 l22-72 22 72z"/><path d="M1310 720 l18-56 18 56z"/>
+      <path d="M640 725 l18-56 18 56z"/><path d="M700 735 l15-46 15 46z"/>
+    </g>
+    <!-- treasure map dotted path -->
+    <path d="M90 790 C300 700 380 820 560 740 S900 620 1080 700 S1300 760 1365 665"
+      fill="none" stroke="#ffca28" stroke-width="5" stroke-linecap="round"
+      stroke-dasharray="2 18" opacity=".75"/>
+    <circle cx="90" cy="790" r="10" fill="#ffca28"/>
+    <text x="1345" y="660" font-size="44" fill="#e91e63" font-weight="bold">✕</text>
+    <!-- sea waves at bottom -->
+    <g fill="none" stroke="#29b6f6" stroke-width="4" opacity=".45" stroke-linecap="round">
+      <path d="M-20 845 q40-22 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+      <path d="M-20 880 q40-22 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+    </g>
+    <!-- castle on hill -->
+    <g fill="#1a1208" opacity=".9">
+      <rect x="1110" y="470" width="90" height="95"/>
+      <rect x="1095" y="430" width="28" height="135"/><rect x="1187" y="430" width="28" height="135"/>
+      <path d="M1092 430 L1109 398 L1126 430Z"/><path d="M1184 430 L1201 398 L1218 430Z"/>
+      <path d="M1138 470 L1155 438 L1172 470Z"/>
+    </g>
+    <rect x="1153" y="408" width="4" height="34" fill="#cfd8dc"/>
+    <path d="M1157 408 L1185 416 L1157 426Z" fill="#e91e63"/>
+    <rect x="1143" y="515" width="24" height="50" rx="12" fill="#ffca28" opacity=".9"/>
+  </svg>
+  <div class="compass">🧭</div>
+  <div class="map-x one">❌</div>
+  <div class="map-x two">❌</div>
+  <div class="bird one">🦅</div>
+  <div class="bird two">🕊️</div>
+  <div class="boat">⛵</div>
+</div>
+
+<div class="king-guide" id="kingGuide">
+  <div class="king-face" id="kingFace">🫅</div>
+  <div class="king-bubble" id="kingBubble">
+    <button class="king-close" id="kingClose">×</button>
+    <span id="kingText">🗺️ <b>Adventure Kingdom!</b> Follow the dotted path... treasure games below ⬇️</span>
+  </div>
+</div>
+
+<div class="wrap">
+<header>
+  <a class="logo" href="../index.html"><span class="crown">👑</span>RISE<span>2</span>KING</a>
+  <a class="back-btn" href="../index.html">⬅ ALL GAMES</a>
+</header>
+
+<main>
+<section class="intro">
+  <div class="float">🌊</div><div class="float">🚂</div><div class="float">🪐</div><div class="float">🗼</div>
+  <div class="eyebrow">✦ ADVENTURE GAMES ✦</div>
+  <h1>🗺️ Adventure Games</h1>
+  <p>Sunken kingdoms, forgotten trains, lost planets — every game is a new journey.</p>
+  <div class="stats">
+    <div class="stat"><b>10</b><small>GAMES</small></div>
+    <div class="stat"><b>100%</b><small>FREE TO PLAY</small></div>
+    <div class="stat"><b>0</b><small>DOWNLOAD</small></div>
+  </div>
+  <div class="searchbar"><span>🔍</span>
+    <input id="search" type="search" placeholder="Search adventure games...">
+  </div>
+</section>
+
+<nav class="cat-nav">
+  <a href="../index.html">🏠 All Games</a>
+  <a href="../royal/index.html">👑 Royal</a>
+  <a href="index.html" class="active">🗺️ Adventure</a>
+  <a href="../education/index.html">🎓 Education</a>
+  <a href="../strategy/index.html">♟️ Strategy</a>
+  <a href="../horror/index.html">👻 Horror</a>
+  <a href="../fighting/index.html">🥊 Fighting</a>
+  <a href="../racing/index.html">🏎️ Racing</a>
+  <a href="../puzzle/index.html">🧩 Puzzle</a>
+</nav>
+
+<div class="games" id="games">
+  <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🌊</div><h3>The Sunken Kingdom</h3><p>Dive into a kingdom lost under the sea.</p><a class="play" href="the-sunken-kingdom.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🌳</div><h3>The Last Tree</h3><p>Protect the last magical tree.</p><a class="play" href="the-last-tree.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🚂</div><h3>The Forgotten Train</h3><p>A train that never reaches its station.</p><a class="play" href="the-forgotten-train.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🏜️</div><h3>Beneath the Sand</h3><p>Discover what is buried under the desert.</p><a class="play" href="beneath-the-sand.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">☁️</div><h3>Kingdom Above the Clouds</h3><p>A kingdom floating in the sky.</p><a class="play" href="kingdom-above-the-clouds.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🗼</div><h3>The Lighthouse Keeper</h3><p>Keep the light burning through the storm.</p><a class="play" href="the-lighthouse-keeper.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🕰️</div><h3>The Clockmaker's Secret</h3><p>Time is broken. Fix it.</p><a class="play" href="the-clockmakers-secret.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🪐</div><h3>Planet Zero</h3><p>The first planet. The last hope.</p><a class="play" href="planet-zero.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">💭</div><h3>The Dream Collector</h3><p>Collect dreams before they fade.</p><a class="play" href="the-dream-collector.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="badge new">NEW</div><div class="game-icon">📡</div><h3>The Last Signal</h3><p>Answer the final signal from space.</p><a class="play" href="the-last-signal.html">▶ PLAY NOW</a></article>
+</div>
+
+<div class="no-result" id="noResult">😢 No adventure game found. Try another name.</div>
+
+<div class="next-cat">
+  <a href="../education/index.html">NEXT CATEGORY: 🎓 EDUCATION GAMES ➜</a>
+</div>
+</main>
+
+<footer>👑 <a href="../index.html">Rise2King</a> — Rise from nothing. Become the King.</footer>
+</div>
+
+<button id="topBtn">⬆️</button>
+
+<script>
+document.getElementById("search").addEventListener("input",function(){
+  const q=this.value.trim().toLowerCase();let visible=0;
+  document.querySelectorAll(".game-card").forEach(card=>{
+    const show=card.textContent.toLowerCase().includes(q);
+    card.style.display=show?"":"none";
+    if(show){visible++;card.classList.add("show")}
+  });
+  document.getElementById("noResult").style.display=visible?"none":"block";
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
+},{threshold:.12});
+document.querySelectorAll(".game-card").forEach(c=>observer.observe(c));
+
+const topBtn=document.getElementById("topBtn");
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+const kingText=document.getElementById("kingText");
+const kingBubble=document.getElementById("kingBubble");
+const progress=document.getElementById("scrollProgress");
+function setKingLine(html){
+  if(kingText.innerHTML===html)return;
+  kingText.innerHTML=html;
+  kingBubble.classList.add("pop");
+  setTimeout(()=>kingBubble.classList.remove("pop"),260);
+}
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const pct=max>0?scrollY/max:0;
+  progress.style.width=(pct*100)+"%";
+  topBtn.style.display=scrollY>600?"block":"none";
+  if(scrollY<250)
+    setKingLine("🗺️ <b>Adventure Kingdom!</b> Follow the dotted path... treasure games below ⬇️");
+  else if(pct>.9)
+    setKingLine("🏆 <b>All 10 adventures seen!</b> X marks the spot — tap PLAY 👑");
+  else if(pct>.45)
+    setKingLine("🧭 Compass says... keep scrolling, warrior!");
+},{passive:true});
+
+const TAP_LINES=[
+  "🗺️ Every adventure starts with one tap!",
+  "🌊 The Sunken Kingdom is HOT right now 🔥",
+  "🚂 Forgotten Train... nobody returned. You?",
+  "🪐 Planet Zero needs a king. That's you!",
+  "❌ X marks the treasure. Find it below!"
+];
+document.getElementById("kingFace").onclick=()=>
+  setKingLine(TAP_LINES[Math.floor(Math.random()*TAP_LINES.length)]);
+document.getElementById("kingClose").onclick=()=>
+  document.getElementById("kingGuide").style.display="none";
+</script>
+</body>
+</html>
