@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Warriors – Ultimate Clash</title>
+<meta name="description" content="Choose from 8 warriors, punch, kick, block, counterattack and use special combos in one-on-one arcade battles.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">⚔️ Shadow Warriors</div>
+<div>🏆 Wins <b id="wins">0</b> &nbsp; 🔓 Opponent <b id="stage">1</b>/8
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>🥋 Choose Your Fighter</h2>
+<div id="fighters" class="cards"></div>
+
+<div class="healthBars">
+<div><b id="playerName">You</b><div class="bar"><div id="playerHp"></div></div><span id="playerHpText"></span></div>
+<div class="vs">VS</div>
+<div><b id="enemyName">Enemy</b><div class="bar enemy"><div id="enemyHp"></div></div><span id="enemyHpText"></span></div>
+</div>
+
+<div id="arena">
+<div id="player" class="fighter">🥋</div>
+<div id="effect"></div>
+<div id="enemy" class="fighter">🥷</div>
+</div>
+
+<p id="message">Choose fighter, then fight!</p>
+<p>⚡ Energy <b id="energy">0</b>/100 &nbsp; 🔥 Combo <b id="combo">x0</b> &nbsp; | &nbsp; Keys: J Punch, K Kick, L Block, Space Special</p>
+
+<div class="actions">
+<button id="punchBtn" class="primary">👊 Punch</button>
+<button id="kickBtn">🦵 Kick</button>
+<button id="blockBtn">🛡️ Block</button>
+<button id="counterBtn">↩️ Counter</button>
+<button id="specialBtn">🔥 Special Combo</button>
+</div>
+<div class="actions">
+<button id="nextBtn" class="hidden">⚔️ Next Opponent</button>
+<button id="resetBtn">Restart</button>
+</div>
+
+<h2>🔓 Opponents Ladder</h2>
+<div id="ladder"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
