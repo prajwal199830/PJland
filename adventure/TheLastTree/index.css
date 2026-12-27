@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Nunito:wght@600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{
+  --ink:#1d2b1f; --paper:#fff7e6; --gold:#f2b544; --leaf:#57b368; --deep:#14261e;
+  --surface:rgba(20,38,30,.82); --line:rgba(255,247,230,.22);
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;overscroll-behavior:none}
+body{font-family:'Nunito',system-ui,sans-serif;background:#2b1d3a;color:var(--paper);overflow:hidden}
+.font-display{font-family:'Fraunces',Georgia,serif}
+button{font-family:inherit;cursor:pointer}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(242,181,68,.55)}50%{box-shadow:0 0 0 12px rgba(242,181,68,0)}}
+.anim-floaty{animation:floaty 3.2s ease-in-out infinite}
+.anim-toast{animation:toastIn .35s ease both}
+.anim-pulse-glow{animation:pulseGlow 1.6s ease-in-out infinite}
