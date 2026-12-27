@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mirror House</title>
+<meta name="description" content="Enter a mansion where mirrors show different reality. Solve mirror puzzles, find hidden rooms, identify fake reflections and escape.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🪞 The Mirror House</div>
+<div>⏳ Trapped In <b id="timer">100</b>% &nbsp; 🧠 Sanity <b id="sanity">100</b> &nbsp; 🔑 Shards <b id="shards">0</b>/4
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<div id="scene">🏚️🪞</div>
+<h1 id="roomName">Entrance Hall</h1>
+<p id="roomDesc">Every wall is covered with mirrors. In one mirror, you entered. In another, you never came. In a third... you are smiling at yourself.</p>
+<p id="message">Look into mirrors carefully. Real reflections copy you. Fake ones don't.</p>
+
+<div class="actions">
+<button id="mirrorBtn" class="primary">🪞 Look in Mirror</button>
+<button id="searchBtn">🔍 Search Room</button>
+<button id="resetBtn">Restart</button>
+</div>
+
+<h2>🚪 Mansion Rooms</h2>
+<div id="rooms" class="cards"></div>
+
+<h2>🎒 Items & Clues</h2>
+<div id="inventory">Empty</div>
+
+<section id="fakeBox" class="hidden">
+<h2>👁️ Which Reflection Is REAL?</h2>
+<p id="fakeText">Three reflections stand before you. Only one copies your raised LEFT hand correctly.</p>
+<div class="actions" id="fakeChoices"></div>
+</section>
+
+<section id="puzzleBox" class="hidden">
+<h2>🪞 Mirror Word Puzzle</h2>
+<p>The mirror shows reversed writing. Type the REAL word:</p>
+<p id="reversedWord" class="reversed"></p>
+<input id="puzzleInput" placeholder="Type real word">
+<div class="actions">
+<button id="puzzleBtn" class="primary">Speak Word</button>
+<button id="closePuzzleBtn">Step Back</button>
+</div>
+</section>
+
+<h2>📜 House Log</h2>
+<div id="log"></div>
+</main>
+<script src="script.js"></script>
+</body></html>

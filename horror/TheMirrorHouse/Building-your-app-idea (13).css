@@ -1,0 +1,19 @@
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,Arial,sans-serif;background:radial-gradient(circle at top,#263238,#000 78%);color:#eceff1;text-align:center;min-height:100vh}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;background:#0009;font-family:Arial}
+.logo{font-size:24px;font-weight:900;color:#b2ebf2}main{max-width:920px;margin:auto;padding:16px 12px 40px}
+button{cursor:pointer;border:2px solid #4db6ac;background:#062a2a;color:#fff;padding:11px 15px;border-radius:12px;font-weight:700;font-family:Arial}
+button:disabled{opacity:.35}
+#scene{font-size:84px;padding:24px;background:linear-gradient(135deg,#ffffff18,#ffffff05);border:2px solid #b2ebf255;border-radius:20px}
+h1{color:#e0f7fa}#roomDesc{font-size:18px;line-height:1.6}
+#message{font-weight:800;color:#ffca28;min-height:28px;font-family:Arial}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.primary{background:#00695c}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.roomBtn{padding:16px}.roomBtn small{display:block;opacity:.65;margin-top:5px}
+.roomBtn.current{outline:3px solid #ffca28}.roomBtn.hiddenRoom{border-color:#ab47bc}
+#inventory,#log{background:#ffffff12;border-radius:14px;padding:14px;line-height:1.8;text-align:left}
+#fakeBox,#puzzleBox{background:#12051f;border:2px solid #7e57c2;border-radius:18px;padding:12px 18px 18px;margin:20px 0}
+.hidden{display:none}
+.reversed{font-size:36px;letter-spacing:8px;font-weight:900;color:#b2ebf2;transform:scaleX(-1)}
+input{font-size:22px;text-align:center;padding:10px;border-radius:12px;border:2px solid #4db6ac;background:#000;color:#fff;text-transform:uppercase}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
