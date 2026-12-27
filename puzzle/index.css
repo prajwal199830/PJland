@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#14102b; --bg2:#1e1845; --surface:#241d52; --surface2:#2e2566;
+  --ink:#f5f2ff; --muted:#b9b0e6; --line:#453a8a; --accent:#ffb703;
+  --good:#2ee6a8; --bad:#ff5d7a; --cell:#1a1440;
+}
+.arcade-light{
+  --bg:#fff6e9; --bg2:#ffe9f3; --surface:#ffffff; --surface2:#f3efff;
+  --ink:#2a1e5c; --muted:#6b5fa8; --line:#ddd2ff; --accent:#f59e0b;
+  --good:#059669; --bad:#e11d48; --cell:#efeaff;
+}
+html,body{margin:0;padding:0;}
+body{font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+button{cursor:pointer;font-family:inherit;}
+button:active{transform:scale(.96);}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .25s ease;}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floaty{animation:floaty 3s ease-in-out infinite;}
+@keyframes confetti{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(90px) rotate(360deg);opacity:0}}
