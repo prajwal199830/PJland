@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#120d0a;
+  --surface:#1e1610;
+  --surface2:#2a1e14;
+  --ink:#f3e5c8;
+  --muted:#c9ab7c;
+  --brass:#d9a441;
+  --copper:#b87333;
+  --teal:#2dd4bf;
+  --danger:#f87171;
+  --line:rgba(217,164,65,.35);
+}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overscroll-behavior:none;}
+*{box-sizing:border-box;}
+button{font-family:inherit;cursor:pointer;}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+.font-display{font-family:Georgia,'Palatino Linotype',serif;letter-spacing:.02em;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s ease 2;}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floaty{animation:floaty 2.4s ease-in-out infinite;}
