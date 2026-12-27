@@ -1,1 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horror Games — Play Free | Rise2King</title>
+<meta name="description" content="Play free horror games on Rise2King: Room 13, Don't Enter the Woods, Last Train, Mirror House, Signal Lost.">
+<meta name="theme-color" content="#080705">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;padding:0 22px;color:#fff;font-family:Arial,sans-serif;overflow-x:hidden;
+background:linear-gradient(#0a0a18 0%,#12081a 40%,#0a0508 75%,#030202 100%)}
 
+/* ===== HORROR BACKGROUND ===== */
+.horror-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.horror-bg svg{width:100%;height:100%;display:block}
+.lightning{position:absolute;inset:0;background:#cfd8ff;opacity:0;animation:lightning 7s linear infinite}
+@keyframes lightning{0%,92%,96%,100%{opacity:0}93%,95%{opacity:.28}}
+.fog{position:absolute;left:-20%;width:140%;height:130px;border-radius:50%;
+background:radial-gradient(ellipse,#ffffff33,transparent 70%);filter:blur(18px);
+animation:fogMove 14s ease-in-out infinite alternate}
+.fog.f1{bottom:6%}.fog.f2{bottom:22%;animation-delay:4s;opacity:.7}
+.fog.f3{bottom:42%;animation-delay:8s;opacity:.45}
+@keyframes fogMove{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.bat{position:absolute;font-size:30px;animation:batFly 13s linear infinite}
+.bat.b1{top:14%;left:-50px}
+.bat.b2{top:24%;left:-50px;animation-delay:4.5s;font-size:22px}
+.bat.b3{top:9%;left:-50px;animation-delay:8s;font-size:26px}
+@keyframes batFly{0%{transform:translate(0,0)}25%{transform:translate(28vw,-45px)}
+50%{transform:translate(55vw,25px)}75%{transform:translate(82vw,-35px)}
+100%{transform:translate(112vw,0)}}
+.ghost{position:absolute;font-size:46px;opacity:.75;animation:ghostFloat 6s ease-in-out infinite;
+filter:drop-shadow(0 0 16px #b39ddb)}
+.ghost.g1{left:6%;top:38%}
+.ghost.g2{right:7%;top:52%;animation-delay:2.5s;font-size:36px}
+@keyframes ghostFloat{0%,100%{transform:translateY(0) translateX(0)}
+50%{transform:translateY(-28px) translateX(14px)}}
+.eyes{position:absolute;font-size:20px;letter-spacing:6px;animation:eyesBlink 4s steps(1) infinite}
+.eyes.e1{left:14%;bottom:30%}.eyes.e2{right:16%;bottom:38%;animation-delay:1.7s}
+@keyframes eyesBlink{0%,88%,100%{opacity:1}90%,96%{opacity:0}}
+.spider{position:absolute;top:0;right:12%;font-size:34px;transform-origin:top center;
+animation:spiderDrop 8s ease-in-out infinite}
+@keyframes spiderDrop{0%,100%{transform:translateY(-10px)}50%{transform:translateY(120px)}}
+
+#scrollProgress{position:fixed;top:0;left:0;height:5px;width:0;z-index:50;
+background:linear-gradient(90deg,#4a148c,#e91e63,#ff1744);box-shadow:0 0 14px #e91e63}
+.king-guide{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;
+align-items:flex-end;gap:10px;max-width:min(340px,82vw)}
+.king-face{font-size:58px;line-height:1;filter:drop-shadow(0 8px 14px #000c);
+animation:kingBob 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes kingBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.king-bubble{position:relative;background:#fff8e1;color:#3a270e;border:2px solid #c49a4e;
+border-radius:16px;padding:12px 14px;font:600 14px/1.45 Arial;box-shadow:0 12px 28px #000a;transition:.25s}
+.king-bubble::before{content:"";position:absolute;left:-11px;bottom:16px;
+border:6px solid transparent;border-right-color:#fff8e1}
+.king-bubble b{color:#8b642b}
+.king-bubble.pop{transform:scale(1.06) rotate(-1deg)}
+.king-close{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border:none;
+border-radius:50%;background:#8b642b;color:#fff;cursor:pointer;font-weight:bold}
+.wrap{width:min(1120px,100%);margin:0 auto;position:relative;z-index:1}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid rgba(213,174,96,.2)}
+.logo{color:#e4c77f;font:bold 28px Georgia,serif;letter-spacing:2px;text-decoration:none;text-shadow:0 0 18px #ffca2866}
+.logo span{color:#fff}
+.crown{display:inline-block;margin-right:9px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+.back-btn{padding:11px 18px;border-radius:999px;border:2px solid #ffca28;color:#ffca28;
+font-size:12px;font-weight:900;letter-spacing:1px;text-decoration:none;transition:.2s;background:#0008}
+.back-btn:hover{background:#ffca28;color:#3a270e;transform:translateX(-4px)}
+.intro{text-align:center;padding:52px 10px 20px;position:relative}
+.float{position:absolute;font-size:34px;opacity:.85;animation:floaty 4s ease-in-out infinite}
+.float:nth-child(1){left:4%;top:35px}.float:nth-child(2){right:5%;top:55px;animation-delay:1s}
+.float:nth-child(3){left:13%;bottom:8px;animation-delay:1.8s;font-size:26px}
+.float:nth-child(4){right:14%;bottom:18px;animation-delay:.5s;font-size:26px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.eyebrow{color:#ce93d8;font-size:11px;letter-spacing:5px;margin-bottom:15px}
+h1{font:bold clamp(38px,7vw,64px) Georgia,serif;line-height:1.05;
+background:linear-gradient(90deg,#f3e5f5,#ce93d8,#e91e63,#ff1744,#f3e5f5);
+background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+animation:shineText 4s linear infinite}
+@keyframes shineText{to{background-position:220% center}}
+.intro p{color:#e3d5e8;font:16px/1.8 Georgia,serif;margin:16px auto 0;max-width:640px;text-shadow:0 2px 8px #000}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:#0009;border:1px solid rgba(206,147,216,.4);border-radius:14px;padding:13px 20px}
+.stat b{display:block;font-size:24px;color:#ff5252}.stat small{color:#bdb09a;letter-spacing:1px}
+.searchbar{max-width:560px;margin:28px auto 0;position:relative}
+.searchbar input{width:100%;padding:16px 20px 16px 50px;border-radius:999px;
+border:2px solid rgba(206,147,216,.5);background:#000c;color:#fff;font-size:16px;outline:none}
+.searchbar input:focus{border-color:#e91e63;box-shadow:0 0 22px #e91e6355}
+.searchbar span{position:absolute;left:19px;top:15px;font-size:19px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 0 32px;
+position:sticky;top:0;background:rgba(8,7,5,.94);z-index:5}
+.cat-nav a{padding:11px 16px;border:1px solid rgba(203,162,83,.45);border-radius:999px;
+background:#171108;color:#e7cc91;font-weight:bold;font-size:13px;text-decoration:none;transition:.2s}
+.cat-nav a:hover{transform:translateY(-2px)}
+.cat-nav a.active{background:linear-gradient(135deg,#4a148c,#e91e63);color:#fff;border-color:#e91e63}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:20px}
+.game-card{position:relative;overflow:hidden;min-height:225px;padding:26px 22px;display:flex;
+flex-direction:column;align-items:center;justify-content:center;text-align:center;
+border:1px solid rgba(206,147,216,.32);border-radius:16px;
+background:linear-gradient(145deg,rgba(38,16,48,.94),rgba(12,6,14,.96));
+box-shadow:0 12px 30px rgba(0,0,0,.5);transition:.25s;opacity:0;transform:translateY(24px)}
+.game-card.show{opacity:1;transform:translateY(0)}
+.game-card::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+background:linear-gradient(100deg,transparent,#ffffff22,transparent);transform:skewX(-20deg);transition:.55s}
+.game-card:hover{transform:translateY(-7px) scale(1.02);border-color:#e91e63;
+box-shadow:0 18px 38px #000a,0 0 24px #e91e6338}
+.game-card:hover::after{left:125%}
+.badge{position:absolute;top:13px;right:-30px;transform:rotate(38deg);background:#e91e63;color:#fff;
+font-size:10px;font-weight:900;letter-spacing:1px;padding:5px 34px}
+.badge.new{background:#00bfa5}
+.game-icon{font-size:48px;margin-bottom:16px;filter:drop-shadow(0 8px 12px #0009);transition:.25s}
+.game-card:hover .game-icon{transform:scale(1.18) rotate(-5deg)}
+.game-card h3{color:#f8bbd0;font:bold 22px Georgia,serif}
+.game-card p{color:#cdb8d4;font:13px/1.6 Georgia,serif;margin-top:10px}
+.play{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:999px;
+background:linear-gradient(135deg,#c2185b,#4a148c);color:#fff;font-size:11px;font-weight:900;
+letter-spacing:1.5px;text-decoration:none;box-shadow:0 7px 16px #0008;transition:.2s}
+.play:hover{transform:scale(1.07)}
+.no-result{display:none;text-align:center;color:#bdb09a;padding:45px 10px;font:18px Georgia,serif}
+.next-cat{text-align:center;padding:26px 0 10px}
+.next-cat a{display:inline-block;padding:15px 28px;border-radius:999px;text-decoration:none;background:#0009;
+border:2px solid #ff5722;color:#ffab91;font-weight:900;letter-spacing:1px;transition:.2s}
+.next-cat a:hover{background:#e64a19;color:#fff;box-shadow:0 0 24px #ff572266}
+footer{border-top:1px solid rgba(213,174,96,.16);margin-top:30px;padding:24px 0 90px;
+color:#c9bda0;text-align:center;font-size:12px;text-shadow:0 2px 6px #000}
+footer a{color:#e7cc91}
+#topBtn{position:fixed;right:18px;bottom:18px;z-index:9;width:50px;height:50px;border:none;border-radius:50%;
+background:linear-gradient(135deg,#c2185b,#4a148c);color:#fff;font-size:21px;cursor:pointer;display:none}
+@media(max-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}.float{display:none}
+.ghost.g2,.eyes.e2{display:none}}
+@media(max-width:700px){.king-face{font-size:44px}.king-bubble{font-size:13px}}
+@media(max-width:500px){body{padding:0 14px}header{height:70px}.logo{font-size:22px}
+.games{gap:12px}.game-card{min-height:190px;padding:18px 12px}.game-card h3{font-size:18px}.game-icon{font-size:37px}}
+</style>
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+
+<!-- 👻 HORROR BACKGROUND : haunted house + graveyard -->
+<div class="horror-bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- full moon -->
+    <circle cx="1180" cy="140" r="78" fill="#f5f0dc"/>
+    <circle cx="1180" cy="140" r="118" fill="#f5f0dc" opacity=".14"/>
+    <circle cx="1150" cy="115" r="14" fill="#ddd5b8"/>
+    <circle cx="1212" cy="165" r="10" fill="#ddd5b8"/>
+    <circle cx="1172" cy="182" r="7" fill="#ddd5b8"/>
+    <!-- stars -->
+    <g fill="#e1bee7">
+      <circle cx="150" cy="80" r="2.5"/><circle cx="380" cy="130" r="2"/><circle cx="620" cy="70" r="2.5"/>
+      <circle cx="860" cy="120" r="2"/><circle cx="520" cy="190" r="2"/><circle cx="90" cy="230" r="2"/>
+    </g>
+    <!-- dead trees -->
+    <g stroke="#050308" stroke-width="13" stroke-linecap="round" fill="none">
+      <path d="M150 760 L165 520 M165 600 L95 520 M165 565 L245 490 M165 520 L130 440 M165 520 L215 445"/>
+      <path d="M1300 770 L1285 540 M1285 620 L1355 545 M1285 585 L1205 510 M1285 540 L1320 460"/>
+    </g>
+    <!-- haunted house -->
+    <g fill="#0b0612">
+      <rect x="545" y="430" width="350" height="300"/>
+      <path d="M520 440 L720 300 L920 440Z"/>
+      <rect x="845" y="360" width="72" height="370"/>
+      <path d="M835 365 L881 275 L927 365Z"/>
+      <rect x="690" y="255" width="60" height="95"/>
+      <path d="M680 260 L720 195 L760 260Z"/>
+    </g>
+    <!-- crooked windows, one red -->
+    <g>
+      <rect x="600" y="490" width="46" height="64" fill="#ffca28" opacity=".9" transform="rotate(-3 623 522)"/>
+      <rect x="795" y="490" width="46" height="64" fill="#ff1744" opacity=".95" transform="rotate(3 818 522)"/>
+      <rect x="862" y="420" width="38" height="54" fill="#ffca28" opacity=".85"/>
+      <rect x="702" y="285" width="36" height="48" fill="#b39ddb" opacity=".9"/>
+      <rect x="600" y="610" width="46" height="64" fill="#263238"/>
+      <rect x="795" y="610" width="46" height="64" fill="#ffca28" opacity=".55" transform="rotate(-2 818 642)"/>
+    </g>
+    <!-- door -->
+    <path d="M685 730 L685 615 Q720 580 755 615 L755 730Z" fill="#1a0a12"/>
+    <circle cx="742" cy="678" r="5" fill="#ffca28"/>
+    <!-- ground -->
+    <path fill="#060309" d="M0 730 Q360 685 720 725 T1440 720 L1440 900 L0 900Z"/>
+    <!-- graveyard -->
+    <g fill="#1c1626">
+      <path d="M255 800 L255 735 Q282 712 309 735 L309 800Z"/>
+      <path d="M360 822 L360 762 Q384 742 408 762 L408 822Z"/>
+      <path d="M1035 812 L1035 748 Q1061 726 1087 748 L1087 812Z"/>
+      <path d="M1140 830 L1140 772 Q1163 753 1186 772 L1186 830Z"/>
+    </g>
+    <g fill="#2e2440" font-family="Georgia" font-size="17" text-anchor="middle">
+      <text x="282" y="762">RIP</text><text x="384" y="788">RIP</text>
+      <text x="1061" y="775">RIP</text><text x="1163" y="797">RIP</text>
+    </g>
+    <!-- crooked fence -->
+    <g fill="#0b0612">
+      <path d="M40 800 l10-58 10 58z"/><path d="M95 806 l10-64 10 64z"/>
+      <path d="M1330 802 l10-60 10 60z"/><path d="M1382 808 l10-66 10 66z"/>
+    </g>
+    <!-- pumpkin -->
+    <ellipse cx="490" cy="805" rx="34" ry="27" fill="#e65100"/>
+    <rect x="485" y="772" width="10" height="14" fill="#33691e"/>
+    <path d="M468 800 l12-9 2 15z M510 800 l-12-9-2 15z" fill="#ffca28"/>
+    <path d="M466 818 q24 14 48 0 l-8 10 h-32z" fill="#ffca28"/>
+  </svg>
+  <div class="lightning"></div>
+  <div class="fog f1"></div><div class="fog f2"></div><div class="fog f3"></div>
+  <div class="bat b1">🦇</div><div class="bat b2">🦇</div><div class="bat b3">🦇</div>
+  <div class="ghost g1">👻</div><div class="ghost g2">👻</div>
+  <div class="eyes e1">👀</div><div class="eyes e2">👀</div>
+  <div class="spider">🕷️</div>
+</div>
+
+<div class="king-guide" id="kingGuide">
+  <div class="king-face" id="kingFace">🫅</div>
+  <div class="king-bubble" id="kingBubble">
+    <button class="king-close" id="kingClose">×</button>
+    <span id="kingText">👻 <b>Shhh... Horror Kingdom.</b> Even I am scared. Scroll slowly ⬇️</span>
+  </div>
+</div>
+
+<div class="wrap">
+<header>
+  <a class="logo" href="../index.html"><span class="crown">👑</span>RISE<span>2</span>KING</a>
+  <a class="back-btn" href="../index.html">⬅ ALL GAMES</a>
+</header>
+
+<main>
+<section class="intro">
+  <div class="float">👻</div><div class="float">🦇</div><div class="float">🎃</div><div class="float">💀</div>
+  <div class="eyebrow">✦ HORROR GAMES ✦</div>
+  <h1>👻 Horror Games</h1>
+  <p>Enter if you dare. Room 13 is waiting... and something is watching you.</p>
+  <div class="stats">
+    <div class="stat"><b>5</b><small>GAMES</small></div>
+    <div class="stat"><b>100%</b><small>FREE TO PLAY</small></div>
+    <div class="stat"><b>0</b><small>DOWNLOAD</small></div>
+  </div>
+  <div class="searchbar"><span>🔍</span>
+    <input id="search" type="search" placeholder="Search horror games...">
+  </div>
+</section>
+
+<nav class="cat-nav">
+  <a href="../index.html">🏠 All Games</a>
+  <a href="../royal/index.html">👑 Royal</a>
+  <a href="../adventure/index.html">🗺️ Adventure</a>
+  <a href="../education/index.html">🎓 Education</a>
+  <a href="../strategy/index.html">♟️ Strategy</a>
+  <a href="index.html" class="active">👻 Horror</a>
+  <a href="../fighting/index.html">🥊 Fighting</a>
+  <a href="../racing/index.html">🏎️ Racing</a>
+  <a href="../puzzle/index.html">🧩 Puzzle</a>
+</nav>
+
+<div class="games" id="games">
+  <article class="game-card"><div class="badge">HOT</div><div class="game-icon">🚪</div><h3>Room 13</h3><p>Never open Room 13. Or do it.</p><a class="play" href="room-13.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🌲</div><h3>Don't Enter the Woods</h3><p>The trees are watching you.</p><a class="play" href="dont-enter-the-woods.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🚂</div><h3>Last Train</h3><p>The last train has no driver.</p><a class="play" href="last-train.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="game-icon">🪞</div><h3>Mirror House</h3><p>Your reflection moves on its own.</p><a class="play" href="mirror-house.html">▶ PLAY NOW</a></article>
+  <article class="game-card"><div class="badge new">NEW</div><div class="game-icon">📻</div><h3>Signal Lost</h3><p>No signal. No escape. Something near.</p><a class="play" href="signal-lost.html">▶ PLAY NOW</a></article>
+</div>
+
+<div class="no-result" id="noResult">😱 No horror game found. It found you instead.</div>
+
+<div class="next-cat">
+  <a href="../fighting/index.html">NEXT CATEGORY: 🥊 FIGHTING GAMES ➜</a>
+</div>
+</main>
+
+<footer>👑 <a href="../index.html">Rise2King</a> — Rise from nothing. Become the King.</footer>
+</div>
+
+<button id="topBtn">⬆️</button>
+
+<script>
+document.getElementById("search").addEventListener("input",function(){
+  const q=this.value.trim().toLowerCase();let visible=0;
+  document.querySelectorAll(".game-card").forEach(card=>{
+    const show=card.textContent.toLowerCase().includes(q);
+    card.style.display=show?"":"none";
+    if(show){visible++;card.classList.add("show")}
+  });
+  document.getElementById("noResult").style.display=visible?"none":"block";
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")});
+},{threshold:.12});
+document.querySelectorAll(".game-card").forEach(c=>observer.observe(c));
+
+const topBtn=document.getElementById("topBtn");
+topBtn.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+const kingText=document.getElementById("kingText");
+const kingBubble=document.getElementById("kingBubble");
+const progress=document.getElementById("scrollProgress");
+function setKingLine(html){
+  if(kingText.innerHTML===html)return;
+  kingText.innerHTML=html;
+  kingBubble.classList.add("pop");
+  setTimeout(()=>kingBubble.classList.remove("pop"),260);
+}
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const pct=max>0?scrollY/max:0;
+  progress.style.width=(pct*100)+"%";
+  topBtn.style.display=scrollY>600?"block":"none";
+  if(scrollY<250)
+    setKingLine("👻 <b>Shhh... Horror Kingdom.</b> Even I am scared. Scroll slowly ⬇️");
+  else if(pct>.9)
+    setKingLine("💀 <b>You survived all 5!</b> Now tap PLAY... if you dare 👑");
+  else if(pct>.45)
+    setKingLine("👀 Did you see those eyes? Something is watching...");
+},{passive:true});
+
+const TAP_LINES=[
+  "🚪 Room 13... I told you not to open it!",
+  "🌲 The woods whisper your name...",
+  "🪞 Check your mirror. Is it smiling?",
+  "🦇 Bats! Duck, warrior!",
+  "👻 Boo! ...Sorry. King joke."
+];
+document.getElementById("kingFace").onclick=()=>
+  setKingLine(TAP_LINES[Math.floor(Math.random()*TAP_LINES.length)]);
+document.getElementById("kingClose").onclick=()=>
+  document.getElementById("kingGuide").style.display="none";
+</script>
+</body>
+</html>
