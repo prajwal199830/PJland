@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turbo Kart – Crazy Circuit</title>
+<meta name="description" content="Colorful kart racing with characters, speed boosts, shields, traps, secret shortcuts and championship tournaments.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">🏎️ Turbo Kart</div>
+<div>🪙 Coins <b id="coins">0</b> &nbsp; 🏆 Cup <b id="cup">1</b>/3 &nbsp; 🏁 Race <b id="race">1</b>/3
+<button id="soundBtn">🔊</button></div></header>
+
+<main>
+<h2>😀 Choose Character</h2>
+<div id="characters" class="cards"></div>
+
+<div class="hud">
+<div>🏁 Lap<br><b id="lap">1</b>/3</div>
+<div>🏆 Position<br><b id="position">4</b>/4</div>
+<div>🚀 Speed<br><b id="speed">0</b></div>
+<div>🎁 Power-Up<br><b id="power">None</b></div>
+</div>
+<p>⭐ Championship Points: <b id="points">0</b> &nbsp; | &nbsp; 🛡️ Shield <b id="shield">OFF</b></p>
+
+<canvas id="game" width="440" height="560"></canvas>
+
+<p id="message">Press START. ← → steer, ↑ gas, SPACE use power-up!</p>
+
+<div class="actions">
+<button id="startBtn" class="primary">▶️ START RACE</button>
+<button id="pauseBtn">⏸️ Pause</button>
+</div>
+<div class="controls">
+<button id="leftBtn">⬅️</button>
+<button id="powerBtn" class="power">🎁 USE</button>
+<button id="gasBtn" class="gas">⛽ GAS</button>
+<button id="rightBtn">➡️</button>
+</div>
+<p><small>Grab 🎁 boxes for 🚀 Boost / 🛡️ Shield / 🍌 Banana. Avoid 🍌 traps & 🛢️ oil. Look for 🌈 rainbow shortcut ramp!</small></p>
+
+<h2>🏆 Championship Standings</h2>
+<div id="standings"></div>
+</main>
+<script src="script.js"></script>
+</body></html>
